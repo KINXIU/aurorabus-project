@@ -1,0 +1,190 @@
+/* =========================
+   aurorabus.css（首頁專用）
+   只作用在 .page-home
+   ========================= */
+
+/* ✅ 首頁 main 版面 */
+.aurorabuspage main{
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 18px 24px 40px;
+}
+
+/* =========================
+   五顆功能按鈕
+   ========================= */
+.aurorabuspage .busfunctions{
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin: 12px 0 18px;
+}
+
+.aurorabuspage .btn{
+  display: inline-grid;
+  place-items: center;
+
+  border: 2px solid rgba(255,255,255,.75);
+  background: rgba(255,255,255,.28);
+
+  color: purple;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 1px;
+
+  padding: 12px 20px;
+  border-radius: 14px;
+
+  box-shadow: inset 0 0 0 3px rgba(255,255,255,.35), 0 10px 18px rgba(0,0,0,.14);
+  transition: transform .12s ease;
+  line-height: 1.2;
+}
+
+.aurorabuspage .btn:active{ transform: scale(0.95); }
+
+/* =========================
+   三顆圓鈕
+   ========================= */
+.aurorabuspage .busrouteseatch{
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin: 22px 0 30px;
+  flex-wrap: wrap;
+}
+
+.aurorabuspage .route-btn{
+  width: 170px;
+  height: 170px;
+  border-radius: 50%;
+
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  font-weight: 900;
+  font-size: 33px;
+  line-height: 1.35;
+
+  color: purple;
+
+  border: 6px solid rgba(194,132,15,.92);
+  background: radial-gradient(circle at 35% 35%, #fff2c8 0 35%, #f2c55a 55%, #c8840f 100%);
+  box-shadow: inset 0 0 0 6px rgba(255,255,255,.35), 0 16px 30px rgba(0,0,0,.20);
+
+  transition: transform .12s ease;
+}
+
+.aurorabuspage .route-btn:active{ transform: scale(0.95); }
+
+/* =========================
+   公告 & 連結標題
+   ========================= */
+.aurorabuspage .section-title,
+.aurorabuspage .externallinks{
+  margin: 0 0 10px 0;
+  font-size: 36px;
+  font-weight: 1200;
+  color: blue;
+}
+
+/* =========================
+   公告表
+   ========================= */
+.aurorabuspage .busnewstop8{
+  background: rgba(255,255,255,.80);
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.14);
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.aurorabuspage .news-table{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+  text-align: center;
+}
+
+.aurorabuspage .news-table thead th{
+  font-size: 25px;
+  color: blue;
+  font-weight: 900;
+  text-align: center;
+}
+
+/* 內容（資料列）紅色 25px */
+.aurorabuspage .news-table tbody td{
+  font-size: 25px;
+  color: red;
+  font-weight: 900;
+  text-align: center;
+}
+
+.aurorabuspage .news-table tbody td{
+  padding: 10px;
+  border-bottom: 1px solid rgba(0,0,0,.08);
+  text-align: center;
+  vertical-align: middle;
+}
+
+/* ✅ 摘要欄置中對齊更好讀 */
+.aurorabuspage .news-table tbody td:nth-child(4){ text-align: center; }
+
+.aurorabuspage .news-more{
+  margin-top: 10px;
+  display: flex;
+  font-size: 20px;
+  justify-content: flex-end;
+}
+
+.aurorabuspage .busnews{ color: blue; font-weight: 900; }
+.aurorabuspage .busnews:hover{ text-decoration: underline; }
+
+/* =========================
+   相關連結
+   ========================= */
+.aurorabuspage .links{ margin-top: 24px; }
+
+.aurorabuspage .links-container{
+  background: rgba(255,255,255,.80);
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.14);
+  padding: 14px;
+
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.aurorabuspage .links-container button{
+  min-height: 46px;
+  border: 0;
+  cursor: pointer;
+  padding: 12px;
+  border-radius: 14px;
+
+  background: rgba(255,255,255,.65);
+
+  display: grid;
+  place-items: center;
+  text-align: center;
+
+  font-size: 18px;
+  color: green;
+  font-weight: 750;
+
+  transition: transform .12s ease;
+}
+
+.aurorabuspage .links-container button:active{ transform: scale(0.98); }
+
+/* RWD */
+@media (max-width: 720px){
+  .aurorabuspage main{ padding: 14px 14px 34px; }
+  .aurorabuspage .busrouteseatch{ gap: 18px; }
+  .aurorabuspage .route-btn{ width: 140px; height: 140px; font-size: 26px; }
+  .aurorabuspage .links-container{ grid-template-columns: 1fr; }
+}

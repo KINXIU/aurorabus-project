@@ -1,0 +1,51 @@
+/* 外層容器：控制整塊內容寬度 & 置中 */
+.ticketfee{
+  width: min(900px, 92vw);   /* ✅ 變窄就更靠中 */
+  margin: 0 auto;
+  padding: 24px 0 24px;
+}
+
+/*該頁面內容排版(一定要有)*/
+.page-ticketfee main{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* 每段：整段置中 */
+.fee-row{
+  display: grid;
+  grid-template-columns: 160px minmax(0, 680px); /* ✅ 左欄縮小、右欄限制最大寬 */
+  gap: 24px;
+
+  justify-content: center; /* ✅ 這行是關鍵：整段往中間靠 */
+  margin: 34px 0;
+}
+
+/* 左邊標籤：置中 */
+.fee-label{
+  text-align: center;
+  font-size: 30px;
+  color: purple;
+  font-weight: 800;
+}
+
+/* 右邊內容：置中（你說要全部水平置中） */
+.fee-text{
+  text-align: center;
+  font-size: 25px;
+  color: brown;
+  white-space: pre-wrap;
+}
+
+/* 手機：上下排 + 全部置中 */
+@media (max-width: 720px){
+  .fee-row{
+    grid-template-columns: 1fr;
+    gap: 12px;
+    margin: 22px 0;
+  }
+  .fee-label, .fee-text{
+    text-align: center;
+  }
+}

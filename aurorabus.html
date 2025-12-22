@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運 Aurora Bus</title>
+
+  <!-- 公用CSS + 同功能CSS -->
+  <link rel="stylesheet" href="aurorabuspublic.css">
+  <link rel="stylesheet" href="aurorabus.css">
+
+  <!-- 公用JS（選單）+ 公告資訊JS(首頁含有公告資訊) -->
+  <script src="aurorabusmenu.js" defer></script>
+  <script src="busnews/busnews.js" defer></script>
+</head>
+
+<!--body加上class，之後由同功能CSS一同設置排版-->
+<body class="aurorabuspage">
+
+  <!-- ===== 公用：遮罩 + 右側彈出式選單（不屬於背景，留在外層） ===== -->
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
+
+    <nav class="side-menu__nav" aria-label="主選單">
+      <a href="aurorabus.html">首頁</a>
+      <a href="timeseatch/timeseatch.html">時刻查詢</a>
+      <a href="ticketseatch/ticketseatch.html">票價查詢</a>
+
+      <div id="routeGroup" class="menu-group">
+        <button id="routeToggle" type="button" aria-expanded="false">路線</button>
+        <ul id="routeSub" aria-label="路線子選單">
+          <li><a href="/routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="/routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="/routeseatch/routeseatch.html?area=HWAS&style=highway">國道客運</a></li>
+        </ul>
+      </div>
+      <a href="lostfind/lostfind.html">失物招領</a>
+      <a href="busnews/busnews.html">公告資訊</a>
+      <a href="mainsta/mainsta.html">場站據點</a>
+      <a href="ticketfee/ticketfee.html">收費標準</a>
+    </nav>
+  </aside>
+
+  <!-- ✅ 背景範圍：鎖在這個容器內（全站都套用就每頁都包一層） -->
+  <div class="publicbackgroundcolor-bg">
+
+    <header id="Header">
+      <div class="header-wrap">
+        <img src="輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
+      </div>
+    </header>
+
+    <!--功能頁面實作區域-->
+    <main>
+      <!-- 你的首頁內容不變 -->
+      <section class="busfunctions">
+        <a href="timeseatch/timeseatch.html" class="btn">時刻查詢</a>
+        <a href="ticketseatch/ticketseatch.html" class="btn">票價查詢</a>
+        <a href="lostfind/lostfind.html" class="btn">失物招領</a>
+        <a href="mainsta/mainsta.html" class="btn">場站據點</a>
+        <a href="ticketfee/ticketfee.html" class="btn">收費標準</a>
+      </section>
+
+      <section class="busrouteseatch">
+        <a href="/routeseatch/routeseatch.html?area=NTP&style=city" class="route-btn">新北<br>市區公車</a>
+        <a href="/routeseatch/routeseatch.html?area=TY&style=city" class="route-btn">桃園<br>市區公車</a>
+        <a href="/routeseatch/routeseatch.html?area=HWAS&style=highway" class="route-btn">國道<br>客運</a>
+      </section>
+
+      <section class="news">
+        <h2 class="section-title">公告資訊</h2>
+        <div class="busnewstop8">
+          <table class="news-table">
+            <thead>
+              <tr>
+                <th>公告編號</th>
+                <th>發布日期</th>
+                <th>相關</th>
+                <th>摘要</th>
+              </tr>
+            </thead>
+            <tbody id="newsBodytop8"></tbody>
+          </table>
+        </div>
+        <div class="news-more">
+          <a href="busnews/busnews.html" class="busnews">更多公告</a>
+        </div>
+      </section>
+
+      <section class="links">
+        <h2 class="externallinks">相關連結</h2>
+        <div id="linksList" class="links-container">
+          <button type="button" data-url="https://www.metro.taipei/cp.aspx?n=CEF54168B23F73B4&s=BB3631329CC1A297">Tpass 基北北桃</button>
+          <button type="button" data-url="https://traffic.tycg.gov.tw/">Tpass 桃竹竹苗</button>
+          <button type="button" data-url="https://www.freeway.gov.tw/">國道高速公路局</button>
+          <button type="button" data-url="https://ebus.tycg.gov.tw/ebus/">桃園市公車動態查詢</button>
+          <button type="button" data-url="https://e-bus.ntpc.gov.tw/">新北市公車動態查詢</button>
+          <button type="button" data-url="https://tpmvo.thb.gov.tw/">臺北區監理所</button>
+          <button type="button" data-url="https://hmv.thb.gov.tw/">新竹區監理所</button>
+        </div>
+      </section>
+    </main>
+
+    <footer id="Footer">
+      <div class="footer-wrap">
+        <img src="輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

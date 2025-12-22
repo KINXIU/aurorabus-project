@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運票價查詢</title>
+
+  <link rel="stylesheet" href="../aurorabuspublic.css">
+  <link rel="stylesheet" href="ticketseatch.css">
+
+  <script src="../aurorabusmenu.js" defer></script>
+  <!-- 之後再接 ticketseatch.js -->
+</head>
+
+<body class="ticketseatchpage">
+  <!-- ===== 公用：遮罩 + 右側彈出式選單 ===== -->
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
+
+    <nav class="side-menu__nav" aria-label="主選單">
+      <a href="../aurorabus.html">首頁</a>
+      <a href="../timeseatch/timeseatch.html">時刻查詢</a>
+      <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
+
+      <div id="routeGroup" class="menu-group">
+        <button id="routeToggle" type="button" aria-expanded="false">路線</button>
+        <ul id="routeSub" aria-label="路線子選單">
+          <li><a href="/routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="/routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="/routeseatch/routeseatch.html?area=HWAS&style=highway">國道客運</a></li>
+        </ul>
+      </div>
+
+      <a href="../lostfind/lostfind.html">失物招領</a>
+      <a href="../busnews/busnews.html">公告資訊</a>
+      <a href="../mainsta/mainsta.html">場站據點</a>
+      <a href="../ticketfee/ticketfee.html">收費標準</a>
+    </nav>
+  </aside>
+
+  <div class="publicbackgroundcolor-bg">
+    <header id="Header">
+      <div class="header-wrap">
+        <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
+      </div>
+    </header>
+
+    <main class="ticket-main">
+      <section class="ticket-wrap">
+        <h1 class="page-title">票價查詢</h1>
+
+        <!-- 表單卡片（之後 JS 只要抓 id 填資料即可） -->
+        <section class="ticket-card" aria-label="票價查詢表單">
+
+          <div class="grid-2">
+            <!-- 左：路線 -->
+            <div class="field">
+              <div class="label">路線</div>
+              <select id="routeSelect" class="select">
+                <option value="">請選擇路線</option>
+              </select>
+            </div>
+
+            <!-- 右：行駛方向 -->
+            <div class="field">
+              <div class="label">行駛方向</div>
+
+              <div class="radio-row" role="radiogroup" aria-label="行駛方向">
+                <label class="radio-item">
+                  <input type="radio" name="direction" value="go" id="dirGo" disabled>
+                  <span>往</span>
+                </label>
+
+                <label class="radio-item">
+                  <input type="radio" name="direction" value="back" id="dirBack" disabled>
+                  <span>往</span>
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- 站點區間 -->
+          <div class="field">
+            <div class="label">站點區間</div>
+
+            <div class="grid-2 stops">
+              <select id="fromStop" class="select" disabled>
+                <option value="">請選擇上車站點</option>
+              </select>
+
+              <select id="toStop" class="select" disabled>
+                <option value="">請選擇下車站點</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 市民卡 -->
+          <div class="field">
+            <label class="citizencard" for="citizenCard">
+              <input id="citizenCard" type="checkbox" disabled>
+              <span>我有桃園市民卡</span>
+            </label>
+          </div>
+
+          <!-- ===== 查詢結果 ===== -->
+          <!--查詢結果標題-->
+          <h2 class="result-title">票價查詢結果</h2>
+          <!-- 結果區（先留空給 JS） -->
+          <section id="ticketResult" class="result" aria-live="polite">
+            <!-- JS：兩選單/站點/方向齊了再顯示 -->
+          </section>
+
+        </section>
+      </section>
+    </main>
+
+    <footer id="Footer">
+      <div class="footer-wrap">
+        <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

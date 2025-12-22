@@ -1,0 +1,250 @@
+/* ===============================
+   route.css（單一路線頁）
+   只作用在 .routepage
+   =============================== */
+
+/* 主區塊 */
+.routepage .route-main{
+  padding: 18px 24px 34px;
+}
+
+/* ===== 標題（往內縮） ===== */
+.routepage .page-title{
+  margin: 8px 0 14px;
+  padding-left: 100px;      /* 你要的「標題往內縮」 */
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+}
+.routepage .page-subtitle{
+  color: palevioletred;
+  font-size: 50px;
+  font-weight: 900;
+  margin-left: 10px;
+}
+
+/* ===== 主看板 ===== */
+.routepage .route-board{
+  margin: 18px auto 28px;
+  width: min(980px, 92%);
+  padding: 18px 18px 22px;
+  border-radius: 18px;
+  background: rgba(210, 160, 100, 0.55);
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+
+/* ✅ 1) 內容區文字全部往內縮（你要的） */
+.routepage .route-board > *{
+  padding-left: 40px;
+  padding-right: 40px;
+}
+
+/* ===== 操作按鈕 ===== */
+.routepage .route-actions{
+  display: flex;
+  gap: 16px;
+  justify-content: flex-start;
+  margin-bottom: 14px;
+}
+.routepage .action-btn{
+  min-width: 120px;
+  height: 44px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.65);
+  background: rgba(255,255,255,.45);
+  font-size: 22px;
+  font-weight: 900;
+  color: purple;
+  cursor: pointer;
+}
+.routepage .action-btn:hover{ filter: brightness(1.05); }
+
+/* ===== 共用標籤（置中） ===== */
+.routepage .label{
+  font-size: 36px;
+  font-weight: 900;
+  color: blue;
+  margin: 10px 0 8px;
+  text-align: center; /* ✅ 標題置中（包含重點站點這個標題） */
+}
+
+/* ===== 收費方式 ===== */
+.routepage .route-billing{
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px;
+  align-items: center;
+}
+.routepage .billing-text{
+  font-size: 36px;
+  font-weight: 900;
+  color: red;
+}
+
+/* ===== 路線簡圖 ===== */
+.routepage .map-wrap{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 6px;
+}
+.routepage #routeImg{
+  width: min(760px, 100%);
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: rgba(255,255,255,.25);
+}
+
+/* =======================================================
+   ✅ 2) 重點站點：只要內容、2x2、置中、可換行
+   ======================================================= */
+
+/* 清單 2x2 排列 */
+.routepage .key-list{
+  margin: 10px auto 0;
+  padding-left: 0;
+  list-style: none;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2欄 */
+  gap: 16px 40px;
+
+  justify-items: center;
+  align-items: start;
+
+  max-width: 900px;
+}
+
+/* 站點文字（只顯示站名） */
+.routepage .key-list li{
+  font-size: 25px;
+  font-weight: 900;
+  color: red;
+  text-align: center;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* ❌ 你說不要「捷運站點」等 label，就整個隱藏 */
+.routepage .key-list .k-label{
+  display: none;
+}
+
+/* =======================================================
+   ✅ 3) 公告區：欄位內容都置中、字級 25px
+   ======================================================= */
+
+/* 公告區（整體置中） */
+.routepage .route-news{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 表頭與列 */
+.routepage .news-head,
+.routepage .news-row{
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr .8fr 2fr;
+  gap: 12px;
+  align-items: center;
+  width: min(900px, 100%);
+}
+
+/* 表頭 */
+.routepage .news-head{
+  margin-top: 8px;
+  padding: 10px;
+  font-weight: 900;
+  color: blue;
+  text-align: center;
+  font-size: 25px; /* ✅ 表頭字級 */
+}
+
+/* 列容器 */
+.routepage .news-rows{
+  width: min(900px, 100%);
+  border-radius: 12px;
+  background: rgba(255,255,255,.15);
+  padding: 10px;
+}
+
+/* 每列 */
+.routepage .news-row{
+  padding: 10px;
+  font-weight: 900;
+  color: red;
+  text-align: center;
+  font-size: 25px; /* ✅ 內容字級 */
+}
+.routepage .news-row + .news-row{
+  border-top: 1px solid rgba(0,0,0,.12);
+}
+
+/* ✅ 強制每個欄位都置中（避免某欄被拉偏） */
+.routepage .news-head > div,
+.routepage .news-row > div{
+  text-align: center;
+}
+
+/* 公告連結 */
+.routepage .news-link{
+  color: red;
+  font-weight: 900;
+  text-decoration: none;
+}
+.routepage .news-link:hover{
+  text-decoration: underline;
+}
+
+/* 更多公告 */
+.routepage .more-news-wrap{
+  display: flex;
+  justify-content: flex-end;
+  width: min(900px, 100%);
+  margin-top: 10px;
+}
+.routepage .more-news{
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.45);
+  border: 2px solid rgba(255,255,255,.65);
+  font-size: 25px;
+  font-weight: 900;
+  color: purple;
+  text-decoration: none;
+}
+
+/* ===== RWD ===== */
+@media (max-width: 720px){
+  .routepage .route-board{
+    width: 94%;
+    padding: 14px;
+  }
+
+  /* 手機：內容縮排稍微小一點 */
+  .routepage .route-board > *{
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  /* 公告區：兩欄顯示 */
+  .routepage .news-head,
+  .routepage .news-row{
+    grid-template-columns: 1fr 1fr;
+  }
+
+  /* 摘要換到下一行（若你是用 div.summary 可留著） */
+  .routepage .news-row .summary{
+    grid-column: 1 / -1;
+  }
+
+  /* 重點站點：手機改成單欄更好讀 */
+  .routepage .key-list{
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+}

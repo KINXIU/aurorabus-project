@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運收費標準</title>
+
+  <!-- 公用CSS + 同功能CSS -->
+  <link rel="stylesheet" href="../aurorabuspublic.css">
+  <link rel="stylesheet" href="ticketfee.css">
+  <!-- 公用JS（選單）+ 同功能JS -->
+  <script src="../aurorabusmenu.js" defer></script>
+  <script src="ticketfee.js" defer></script>  <!-- 引用JS將TXT導出後再使用CSS設定排版樣式 -->
+</head>
+
+<!--body加上class，之後由同功能CSS一同設置排版-->
+<body class="ticketfeepage">
+
+  <!-- ===== 公用：遮罩 + 右側彈出式選單（不屬於背景，留在外層） ===== -->
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
+
+    <nav class="side-menu__nav" aria-label="主選單">
+      <a href="../aurorabus.html">首頁</a>
+      <a href="../timeseatch/timeseatch.html">時刻查詢</a>
+      <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
+
+      <div id="routeGroup" class="menu-group">
+        <button id="routeToggle" type="button" aria-expanded="false">路線</button>
+        <ul id="routeSub" aria-label="路線子選單">
+          <li><a href="/routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="/routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="/routeseatch/routeseatch.html?area=HWAS&style=highway">國道客運</a></li>
+      </div>
+
+      <a href="../lostfind/lostfind.html">失物招領</a>
+      <a href="../busnews/busnews.html">公告資訊</a>
+      <a href="../mainsta/mainsta.html">場站據點</a>
+      <a href="../ticketfee/ticketfee.html">收費標準</a>
+    </nav>
+  </aside>
+
+  <!-- ✅ 背景範圍：鎖在這個容器內（全站都套用就每頁都包一層） -->
+  <div class="publicbackgroundcolor-bg">
+
+    <header id="Header">
+      <div class="header-wrap">
+        <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
+      </div>
+    </header>
+
+    <!--功能頁面實作區域-->
+    <main>
+        <div id="ticketfee" class="ticketfee"></div>  <!-- 透過設置ID引用JS將TXT導出 -->
+    </main>
+
+    <footer id="Footer">
+      <div class="footer-wrap">
+        <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

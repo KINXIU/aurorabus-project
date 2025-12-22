@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運公告詳情</title>
+
+  <link rel="stylesheet" href="../../aurorabuspublic.css">
+  <link rel="stylesheet" href="../busnews.css">
+
+  <script src="../../aurorabusmenu.js" defer></script>
+  <script src="busnewssingle.js" defer></script>
+</head>
+
+<body class="busnewssinglepage">
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
+    <nav class="side-menu__nav" aria-label="主選單">
+      <a href="../../aurorabus.html">首頁</a>
+      <a href="../../timeseatch/timeseatch.html">時刻查詢</a>
+      <a href="../../ticketseatch/ticketseatch.html">票價查詢</a>
+      <div id="routeGroup" class="menu-group">
+        <button id="routeToggle" type="button" aria-expanded="false">路線</button>
+        <ul id="routeSub" aria-label="路線子選單">
+          <li><a href="/routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="/routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="/routeseatch/routeseatch.html?area=HWAS&style=highway">國道客運</a></li>
+        </ul>
+      </div>
+      <a href="../../lostfind/lostfind.html">失物招領</a>
+      <a href="../busnews.html">公告資訊</a>
+      <a href="../../mainsta/mainsta.html">場站據點</a>
+      <a href="../../ticketfee/ticketfee.html">收費標準</a>
+    </nav>
+  </aside>
+
+  <div class="publicbackgroundcolor-bg">
+    <header id="Header">
+      <div class="header-wrap">
+        <img src="../../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="news-page">
+        <h1 class="news-title page-title">公告資訊 <span id="pageNewsId" class="news-no"></span></h1>
+        <div class="board">
+          <div class="board-inner">
+
+            <div class="news-detail-grid">
+              <div class="detail-left">
+                <div class="k">公告編號</div>
+                <div class="k">發布日期</div>
+                <div class="k">相關</div>
+                <div class="k">摘要</div>
+              </div>
+
+              <div class="detail-right">
+                <div id="vId" class="v"></div>
+                <div id="vDate" class="v"></div>
+                <div id="vRelat" class="v"></div>
+                <div id="vSummary" class="v"></div>
+              </div>
+
+              <div class="detail-full">
+                <div class="k">詳細資訊</div>
+                <div id="vInfo" class="v v-info"></div>
+              </div>
+            </div>
+
+            <div class="detail-actions">
+              <a class="back-btn" href="../busnews.html">← 回公告列表</a>
+            </div>
+
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="Footer">
+      <div class="footer-wrap">
+        <img src="../../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

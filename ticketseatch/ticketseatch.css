@@ -1,0 +1,158 @@
+/* ===============================
+   ticketseatch.css（票價查詢）
+   只作用在 .ticketseatchpage
+   =============================== */
+
+.ticketseatchpage main{
+  padding: 18px 24px 34px;
+}
+
+/* 內容整體置中：標題仍靠左 */
+.ticketseatchpage .ticket-main{
+  display: flex;
+  justify-content: center;
+}
+
+.ticketseatchpage .ticket-wrap{
+  width: min(1100px, 92%);
+}
+
+/* 標題（靠左、往內縮） */
+.ticketseatchpage .page-title{
+  margin: 8px 0 18px;
+  padding-left: 10px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  text-align: left;
+}
+
+/* 卡片 */
+.ticketseatchpage .ticket-card{
+  border-radius: 18px;
+  padding: 22px 22px 26px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+}
+
+/* 欄位 */
+.ticketseatchpage .field{
+  margin-bottom: 18px;
+}
+
+.ticketseatchpage .label{
+  font-weight: 900;
+  color: blue;
+  margin-bottom: 10px;
+  font-size: 36px;
+}
+
+/* 兩欄版面 */
+.ticketseatchpage .grid-2{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 40px;
+  align-items: start;
+}
+
+.ticketseatchpage .grid-2.stops{
+  gap: 18px 40px;
+}
+
+/* 下拉選單 */
+.ticketseatchpage .select{
+  width: 100%;
+  max-width: 420px;
+  height: 52px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,.75);
+  background: rgba(255,255,255,.78);
+  font-size: 22px;
+  font-weight: 900;
+  padding: 0 16px;
+  outline: none;
+  cursor: pointer;
+}
+
+.ticketseatchpage .select:disabled{
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+/* 行駛方向（單選） */
+.ticketseatchpage .radio-row{
+  display: flex;
+  gap: 26px;
+  align-items: center;
+  height: 52px;
+}
+
+.ticketseatchpage .radio-item{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 900;
+  font-size: 30px;
+  color: blue;
+  user-select: none;
+  cursor: pointer;
+}
+
+.ticketseatchpage .radio-item input{
+  width: 25px;
+  height: 25px;
+  accent-color: blue;
+}
+
+/* 市民卡（避免你說的紫色/被選取感） */
+.ticketseatchpage .citizencard{
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 900;
+  font-size: 30px;
+  color: blue;
+  user-select: none;
+  cursor: pointer;
+}
+
+.ticketseatchpage #citizenCard{
+  width: 25px;
+  height: 25px;
+  accent-color: black;   /* 勾選顏色固定黑 */
+}
+
+/* ===== 時刻查詢結果標題 ===== */
+.ticketseatchpage .result-title{
+  margin: 36px 0 18px;
+  text-align: center;
+  font-size: 36px;      /* 你前面統一藍色標題 36px */
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+}
+
+/* ===== 結果內容區 ===== */
+.ticketseatchpage .result{
+  width: min(980px, 92%);
+  margin: 0 auto 40px;
+  padding: 26px 20px;
+  border-radius: 18px;
+  background-color: rosybrown;
+  min-height: 120px; /* 先撐高度，避免「什麼都沒有」的錯覺 */
+}
+
+/* RWD */
+@media (max-width: 900px){
+  .ticketseatchpage .grid-2{
+    grid-template-columns: 1fr;
+  }
+  .ticketseatchpage .select{
+    max-width: 100%;
+  }
+  .ticketseatchpage .radio-row{
+    height: auto;
+    padding: 6px 0;
+  }
+}

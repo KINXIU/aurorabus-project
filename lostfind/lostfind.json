@@ -1,0 +1,18 @@
+{
+    "失物招領": [
+        {
+            "lostfindID": "202512002",
+            "lostfinddate": "2025-12-09",
+            "finditems": "手機",
+            "itemsstyle": "金色，SAMSUNG S24",
+            "mainstaID": "NTP02"
+        },
+        {
+            "lostfindID": "202512001",
+            "lostfinddate": "2025-12-08",
+            "finditems": "錢包",
+            "itemsstyle": "黑色",
+            "mainstaID": "TY01"
+        }
+    ]
+}

@@ -1,0 +1,606 @@
+{
+    "路線資料集": [
+        {
+            "routeID": "752",
+            "routename": "平鎮-新北產業園區",
+            "routestart": "平鎮",
+            "routefinish": "新北產業園區",
+            "routearea": "TY",
+            "routestyle": "city",
+            "billing": "mlieage_TY",
+            "tickettype": "桃園市區公車里程計費",
+            "routeimg": "route/tycity/route752.png"
+        },
+        {
+            "routeID": "752A",
+            "routename": "平鎮-桃園長庚轉運站",
+            "routestart": "平鎮",
+            "routefinish": "桃園長庚轉運站",
+            "routearea": "TY",
+            "routestyle": "city",
+            "billing": "mlieage_TY",
+            "tickettype": "桃園市區公車里程計費",
+            "routeimg": "route/tycity/route752.png"
+        },
+        {
+            "routeID": "9021",
+            "routename": "汐止-平鎮",
+            "routestart": "汐止",
+            "routefinish": "平鎮",
+            "routearea": "HWAS",
+            "routestyle": "highway",
+            "billing": "mlieage",
+            "tickettype": "國道客運里程計費",
+            "routeimg": "route/HWAShighway/route9021.png"
+        },
+        {
+            "routeID": "973",
+            "routename": "蘆洲-汐止",
+            "routestart": "蘆洲",
+            "routefinish": "汐止",
+            "routearea": "NTP",
+            "routestyle": "city",
+            "billing": "stages_NTP",
+            "tickettype": "新北市區公車兩段票收費",
+            "routeimg": "route/ntpcity/route973.png"
+        }
+    ],
+    "路線站點": [
+        {
+            "routeID": "752",
+            "staname": "平鎮轉運站",
+            "keysta": 1
+        },
+        {
+            "routeID": "752",
+            "staname": "中壢分局",
+            "keysta": 2
+        },
+        {
+            "routeID": "752",
+            "staname": "捷運環北站",
+            "keysta": 3
+        },
+        {
+            "routeID": "752",
+            "staname": "捷運新北產業園區站(五工路)",
+            "keysta": 4
+        },
+        {
+            "routeID": "752",
+            "staname": "乙未保臺紀念公園",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "中央延平路口",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "中原路一",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "中港大排願景館",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "中華昌和街口",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "中壢公車站",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "中壢家商",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "中壢國中(中豐路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "平鎮區公所(中豐路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "行政院新莊聯合辦公大樓(中平路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "延平中山路口",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "昌平街口",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "泓毅客運平鎮一站",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "泓毅客運新莊一站",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "帝國大廈",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "思源新北大道路口",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "高公局",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "捷運老街溪站(中豐路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "捷運新莊副都心站(中央路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "捷運環北站(中豐北路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "第一製藥廠",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "復旦中學",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "興國市場",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "頭前國中",
+            "keysta": null
+        },
+        {
+            "routeID": "752",
+            "staname": "頭前國中(中原路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "平鎮轉運站",
+            "keysta": 1
+        },
+        {
+            "routeID": "752A",
+            "staname": "中壢分局",
+            "keysta": 2
+        },
+        {
+            "routeID": "752A",
+            "staname": "捷運環北站",
+            "keysta": 3
+        },
+        {
+            "routeID": "752A",
+            "staname": "桃園長庚轉運站",
+            "keysta": 4
+        },
+        {
+            "routeID": "752A",
+            "staname": "乙未保臺紀念公園",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "中央延平路口",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "中壢公車站",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "中壢家商",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "中壢國中(中豐路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "平鎮區公所(中豐路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "延平中山路口",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "泓毅客運平鎮一站",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "帝國大廈",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "捷運老街溪站(中豐路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "捷運環北站(中豐北路)",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "第一製藥廠",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "復旦中學",
+            "keysta": null
+        },
+        {
+            "routeID": "752A",
+            "staname": "興國市場",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "平鎮轉運站",
+            "keysta": 1
+        },
+        {
+            "routeID": "9021",
+            "staname": "中壢分局",
+            "keysta": 2
+        },
+        {
+            "routeID": "9021",
+            "staname": "遠東世界中心",
+            "keysta": 3
+        },
+        {
+            "routeID": "9021",
+            "staname": "汐止",
+            "keysta": 4
+        },
+        {
+            "routeID": "9021",
+            "staname": "乙未保台紀念公園",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "中壢國中(中豐路)",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "平鎮區公所(中豐路)",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "汐止行政中心",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "東方科學園區",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "泓毅客運平鎮一站",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "長安里",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "保安里",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "保新街",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "帝國大廈",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "高公局",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "國泰醫院",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "崇義高中(五堵車站)",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "捷運老街溪站(中豐路)",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "捷運環北站",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "捷運環北站(中豐北路)",
+            "keysta": null
+        },
+        {
+            "routeID": "9021",
+            "staname": "第一製藥廠",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "捷運蘆洲站",
+            "keysta": 1
+        },
+        {
+            "routeID": "973",
+            "staname": "捷運徐匯中學站",
+            "keysta": 2
+        },
+        {
+            "routeID": "973",
+            "staname": "東方科學園區",
+            "keysta": 3
+        },
+        {
+            "routeID": "973",
+            "staname": "汐止",
+            "keysta": 4
+        },
+        {
+            "routeID": "973",
+            "staname": "九芎街口",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "九芎廟",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "三和國中",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "民和公寓",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "民族路口",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "永平市場",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "永安里",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "汐止公園",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "汐止國小",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "汐止國中",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "汐科站北站",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "幸福市場",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "泓毅客運蘆洲站",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "空中大學(三民路)",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "長安里",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "長榮中原路口",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "長榮光明路口",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "長榮光華路口",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "長榮路",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "保安里",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "保長坑",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "保新街",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "厚德派出所",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "建和新村",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "徐匯中學",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "格致中學(三和路)",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "國泰醫院",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "崇義高中(五堵車站)",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "捷運三民高中站",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "捷運三和國中站",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "新台五路保新街口",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "溪墘",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "萬全市場",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "遠東世界中心",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "蘆洲區公所",
+            "keysta": null
+        },
+        {
+            "routeID": "973",
+            "staname": "鷺江國小(三民路)",
+            "keysta": null
+        }
+    ],
+    "路線公告": [
+        {
+            "newsID": "2025002",
+            "newsdate": "2025-12-07",
+            "relat": "752",
+            "summary": "752路線站點調整",
+            "information": "752路線公車自即日起，往新北產業園區方向增停中壢公車站，敬請多加利用本路線"
+        },
+        {
+            "newsID": "2025001",
+            "newsdate": "2025-12-04",
+            "relat": "973",
+            "summary": "973路線公車試營運",
+            "information": "973路線公車自即日起試營運，敬請多加利用本路線"
+        }
+    ]
+}

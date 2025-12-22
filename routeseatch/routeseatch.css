@@ -1,0 +1,99 @@
+/* 只影響路線查詢頁 */
+.routeseatchpage .routeseatch-main{
+  padding: 18px 24px 40px;
+}
+
+/* 標題 */
+.routeseatchpage .page-title{
+  padding-left: 160px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+}
+.routeseatchpage .page-subtitle{
+  color: hotpink;
+  margin-left: 20px;
+  font-size: 50px;
+}
+
+/* 整塊木板 */
+.route-board{
+  margin: 16px auto 0;
+  width: min(900px, 92%);
+  background-color:gold ;
+  border-radius: 18px;
+  padding: 24px 20px 30px;
+  box-shadow: 0 14px 28px rgba(0,0,0,.25);
+}
+
+/* 上下區塊 */
+.board-half{
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  row-gap: 26px;
+  align-items: center;
+}
+
+.board-half.top{
+  min-height: 240px;
+}
+
+.board-half.bottom{
+  min-height: 380px;
+  position: relative;
+}
+
+/* 中線 */
+.board-divider{
+  height: 2px;
+  margin: 18px 0;
+  background: rgba(0,0,0,.25);
+}
+
+/* 左側 1~9 */
+.category{
+  font-size: 42px;
+  font-weight: 900;
+  color: blue;
+  text-align: center;
+}
+
+/* 右側 JS 塞路線的位置 */
+.route-slot{
+  grid-column: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+/* 路線按鈕（JS 產生） */
+.route-btn{
+  min-width: 68px;
+  height: 44px;
+  padding: 10px 18px;
+  font-size: 26px;
+  font-weight: 900;
+  color: red;
+  background: rgba(255,255,255,.65);
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,.9);
+  cursor: pointer;
+  display: flex;                 /* 🔑 */
+  align-items: center;           /* 垂直置中 */
+  justify-content: center;       /* 水平置中 */
+}
+.routeseatchpage .subtitle-btn{
+  margin-left: 10px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.9);
+  background: rgba(255,255,255,.65);
+  font-weight: 900;
+  color: purple;
+  cursor: pointer;
+}
+.route-btn:hover,
+.subtitle-btn:hover{
+  background: rgba(255,255,255,.9);
+}
