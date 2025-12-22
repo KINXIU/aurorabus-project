@@ -1,13 +1,16 @@
-/* ===============================
-   ticketseatch.css（票價查詢）
-   只作用在 .ticketseatchpage
-   =============================== */
+/* ==========================================================================
+   ticketseatch.css
+   模組：票價查詢（ticketseatch.html）
+   作用範圍：.ticketseatchpage
+   排序原則：由上到下（骨架 → 標題 → 表單欄位 → 結果 → RWD）
+   ========================================================================== */
 
+/* 版面骨架 */
 .ticketseatchpage main{
   padding: 18px 24px 34px;
 }
 
-/* 內容整體置中：標題仍靠左 */
+/* 內容區：整體置中（標題仍靠左） */
 .ticketseatchpage .ticket-main{
   display: flex;
   justify-content: center;
@@ -17,7 +20,7 @@
   width: min(1100px, 92%);
 }
 
-/* 標題（靠左、往內縮） */
+/* 標題（左對齊 + 內縮） */
 .ticketseatchpage .page-title{
   margin: 8px 0 18px;
   padding-left: 10px;
@@ -28,7 +31,7 @@
   text-align: left;
 }
 
-/* 卡片 */
+/* 卡片容器 */
 .ticketseatchpage .ticket-card{
   border-radius: 18px;
   padding: 22px 22px 26px;
@@ -36,7 +39,7 @@
   box-shadow: 0 16px 30px rgba(0,0,0,.18);
 }
 
-/* 欄位 */
+/* 欄位區塊 */
 .ticketseatchpage .field{
   margin-bottom: 18px;
 }
@@ -48,7 +51,7 @@
   font-size: 36px;
 }
 
-/* 兩欄版面 */
+/* 兩欄版面（路線 / 站點） */
 .ticketseatchpage .grid-2{
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -60,7 +63,7 @@
   gap: 18px 40px;
 }
 
-/* 下拉選單 */
+/* 下拉選單（膠囊樣式） */
 .ticketseatchpage .select{
   width: 100%;
   max-width: 420px;
@@ -105,7 +108,7 @@
   accent-color: blue;
 }
 
-/* 市民卡（避免你說的紫色/被選取感） */
+/* 市民卡：勾選色固定黑（避免出現非預期的紫色選取感） */
 .ticketseatchpage .citizencard{
   display: inline-flex;
   align-items: center;
@@ -120,37 +123,41 @@
 .ticketseatchpage #citizenCard{
   width: 25px;
   height: 25px;
-  accent-color: black;   /* 勾選顏色固定黑 */
+  accent-color: black;
 }
 
-/* ===== 時刻查詢結果標題 ===== */
+/* 結果：標題 */
 .ticketseatchpage .result-title{
   margin: 36px 0 18px;
   text-align: center;
-  font-size: 36px;      /* 你前面統一藍色標題 36px */
+  font-size: 36px;
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
 }
 
-/* ===== 結果內容區 ===== */
+/* 結果：內容容器（JS 置入結果用） */
 .ticketseatchpage .result{
   width: min(980px, 92%);
   margin: 0 auto 40px;
   padding: 26px 20px;
   border-radius: 18px;
   background-color: rosybrown;
-  min-height: 120px; /* 先撐高度，避免「什麼都沒有」的錯覺 */
+  min-height: 120px;
 }
 
-/* RWD */
+/* --------------------------------------------------------------------------
+   RWD
+   -------------------------------------------------------------------------- */
 @media (max-width: 900px){
   .ticketseatchpage .grid-2{
     grid-template-columns: 1fr;
   }
+
   .ticketseatchpage .select{
     max-width: 100%;
   }
+
   .ticketseatchpage .radio-row{
     height: auto;
     padding: 6px 0;

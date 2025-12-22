@@ -1,13 +1,49 @@
-/* =========================
-   aurorabuspublic.css（重寫版）
-   Reset / 中間背景容器 / Header Footer / Overlay + SideMenu
-   + SideMenu 背景圖（不吃掉整頁）
-   ========================= */
+/* ==========================================================================
+   aurorabuspublic.css
+   模組：全站公用外框（背景容器 / Header&Footer / Overlay / 右側 SideMenu）
+   作用範圍：所有頁面（header/main/footer 外層共用結構）
+   依賴結構：
+     - .publicbackgroundcolor-bg：包住 header + main + footer 的內容容器
+     - .header-wrap / .footer-wrap：圖片外框（提供定位基準）
+     - .menu-btn：漢堡按鈕（固定疊在 header 圖上）
+     - .overlay：遮罩（關閉選單用）
+     - .side-menu：右側滑入式選單
+     - #routeGroup / #routeToggle / #routeSub：路線子選單（JS 控制 class / aria）
+   排序原則：由上到下（基礎 Reset → 變數 → 外框版面 → Header/Footer → Menu → Overlay → SideMenu → 子選單）
+   ========================================================================== */
 
-/* Reset */
+
+/* ==========================================================================
+   1) 基礎 Reset / 全域行為
+   ========================================================================== */
 *{ box-sizing: border-box; }
 html, body{ margin: 0; padding: 0; }
 
+body{
+  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", Arial, sans-serif;
+  line-height: 1.5;
+  color: #111;
+
+  /* 全站最外層背景（避免內容容器外面露白） */
+  background-color: white;
+}
+
+/* 連結：全站統一不加底線、沿用文字色 */
+a, a:hover, a:active, a:visited{
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 表單元素：跟著全站字體走 */
+button{ font: inherit; }
+
+/* 選單開啟時：鎖住背景捲動（JS 會加在 body） */
+body.no-scroll{ overflow: hidden; }
+
+
+/* ==========================================================================
+   2) 設計變數（SideMenu 字級 / 顏色）
+   ========================================================================== */
 :root{
   --menu-font-size: 25px;
   --menu-sub-font-size: 20px;
@@ -15,34 +51,23 @@ html, body{ margin: 0; padding: 0; }
   --menu-sub-color: orange;
 }
 
-body{
-  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", Arial, sans-serif;
-  line-height: 1.5;
-  color: #111;
 
-  /* ✅ 全站背景改回藍→綠（外側也不會白） */
-  background-color:white;
-}
-
-a, a:hover, a:active, a:visited{
-  color: inherit;
-  text-decoration: none; /* ✅ 任何連結都不要底線 */
-}
-
-button{ font: inherit; }
-body.no-scroll{ overflow: hidden; }
-
-/* 中間內容背景容器：每頁 header/main/footer 都包在這層 */
+/* ==========================================================================
+   3) 內容容器（中間漸層背景）
+   ========================================================================== */
+/* 每頁 header/main/footer 都包在這層：控制整站內容寬度 + 背景漸層 */
 .publicbackgroundcolor-bg{
   width: min(1200px, 100%);
   margin: 0 auto;
-  /* ✅ 內容區也維持原本漸層（你原本就這樣） */
   background: linear-gradient(90deg, #1aa6b8 0%, #5bc36b 100%);
 }
 
-/* Header / Footer 內的圖片：跟容器同寬縮放 */
+
+/* ==========================================================================
+   4) Header / Footer（圖片等比例縮放 + 提供定位基準）
+   ========================================================================== */
 .header-wrap, .footer-wrap{
-  position: relative;   /* ✅ 漢堡定位一定要靠這個 */
+  position: relative; /* 漢堡按鈕的定位基準 */
   width: 100%;
 }
 
@@ -52,13 +77,16 @@ body.no-scroll{ overflow: hidden; }
   height: auto;
 }
 
-/* ✅ 漢堡按鈕：永遠在 header 圖上面，不會跑出去 */
+
+/* ==========================================================================
+   5) 漢堡按鈕（固定疊在 header 圖上）
+   ========================================================================== */
 .menu-btn{
   position: absolute;
   right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 5; /* ✅ 保證蓋在圖片上 */
+  z-index: 5; /* 保證在 header 圖上層 */
 
   width: 52px;
   height: 52px;
@@ -74,12 +102,17 @@ body.no-scroll{ overflow: hidden; }
   line-height: 1;
   transition: transform .12s ease, box-shadow .12s ease;
 }
+
+/* 點按回饋：縮一下，像真的按到 */
 .menu-btn:active{
   transform: translateY(-50%) scale(0.92);
   box-shadow: 0 6px 10px rgba(0,0,0,.22);
 }
 
-/* Overlay + Side Menu：覆蓋整個視窗 */
+
+/* ==========================================================================
+   6) Overlay（遮罩：點外面關閉 SideMenu）
+   ========================================================================== */
 .overlay{
   position: fixed;
   inset: 0;
@@ -89,12 +122,17 @@ body.no-scroll{ overflow: hidden; }
   transition: opacity .2s ease;
   z-index: 9999;
 }
+
+/* 狀態：開啟 */
 .overlay.is-open{
   opacity: 1;
   pointer-events: auto;
 }
 
-/* ✅ Side Menu 本體 */
+
+/* ==========================================================================
+   7) SideMenu 本體（右側滑入 + 背景圖疊加）
+   ========================================================================== */
 .side-menu{
   position: fixed;
   top: 0;
@@ -113,7 +151,7 @@ body.no-scroll{ overflow: hidden; }
   overflow-y: auto;
   box-shadow: -18px 0 30px rgba(0,0,0,.18);
 
-  /* ✅ 背景圖用「疊圖」寫法：不需要 ::before，也不會意外蓋到整頁 */
+  /* 背景圖「疊圖」：上面加半透明白霧，避免字被背景吃掉 */
   background-image:
     linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)),
     url("../輔助檔案/html圖片素材/auroraindex.png");
@@ -121,8 +159,11 @@ body.no-scroll{ overflow: hidden; }
   background-position: center;
   background-repeat: no-repeat;
 }
+
+/* 狀態：開啟（滑入） */
 .side-menu.is-open{ transform: translateX(0); }
 
+/* 右上角關閉按鈕（X） */
 .side-menu__close{
   width: 44px;
   height: 44px;
@@ -134,14 +175,17 @@ body.no-scroll{ overflow: hidden; }
 }
 .side-menu__close:active{ transform: scale(0.92); }
 
-/* 選單 */
+
+/* ==========================================================================
+   8) SideMenu 主選單（連結 / 主要按鈕）
+   ========================================================================== */
 .side-menu__nav{
   margin-top: 14px;
   display: grid;
   gap: 10px;
 }
 
-/* 主選單按鈕（a / 路線toggle） */
+/* 主選單按鈕（a / 路線 toggle 共用外觀） */
 .side-menu__nav > a,
 #routeToggle{
   min-height: 56px;
@@ -157,12 +201,17 @@ body.no-scroll{ overflow: hidden; }
 
   transition: transform .1s ease, background-color .1s ease;
 }
+
 .side-menu__nav > a:hover,
 #routeToggle:hover{ background: rgba(238,241,251,.92); }
+
 .side-menu__nav > a:active,
 #routeToggle:active{ transform: scale(0.95); }
 
-/* 路線下拉 */
+
+/* ==========================================================================
+   9) 路線子選單（展開/收合）
+   ========================================================================== */
 .menu-group{ display: grid; gap: 8px; }
 
 #routeToggle{
@@ -173,7 +222,7 @@ body.no-scroll{ overflow: hidden; }
   padding: 0 38px;
 }
 
-/* 預設：上三角 */
+/* 展開指示箭頭（預設：上三角；展開：下三角） */
 #routeToggle::after{
   content: "▴";
   position: absolute;
@@ -185,17 +234,20 @@ body.no-scroll{ overflow: hidden; }
 }
 #routeToggle[aria-expanded="true"]::after{ content: "▾"; }
 
+/* 子選單：預設隱藏，JS 會在 #routeGroup 加上 .is-open */
 #routeSub{
   list-style: none;
   margin: 0;
   padding: 0;
   display: none;
 }
+
 #routeGroup.is-open #routeSub{
   display: grid;
   gap: 6px;
 }
 
+/* 子選單項目（第二層連結） */
 #routeSub a{
   min-height: 50px;
   display: grid;
@@ -210,5 +262,6 @@ body.no-scroll{ overflow: hidden; }
 
   transition: transform .1s ease, background-color .1s ease;
 }
+
 #routeSub a:hover{ background: rgba(229,233,251,.92); }
 #routeSub a:active{ transform: scale(0.95); }

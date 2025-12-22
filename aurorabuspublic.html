@@ -1,6 +1,17 @@
-<!-- ===== 公用：遮罩 + 右側彈出式選單 ===== -->
+<!-- ==========================================================================
+     [A 模組資訊]
+     檔案：aurorabuspublic.html
+     模組：公用外框元件（Overlay / SideMenu / Header / Footer）
+     作用範圍：全站共用（被各頁引用/複製使用）
+     原則：僅重寫註解為一致的「模組化註解」；不改動任何 HTML 結構 / 連結 / 文字 / ID / class / 屬性
+     ========================================================================== -->
+
+
+<!-- [B 公用 UI] Overlay：遮罩層（選單開啟時阻擋背景操作；點擊可關閉） -->
 <div id="overlay" class="overlay" aria-hidden="true"></div>
 
+
+<!-- [B 公用 UI] SideMenu：右側滑入式選單（由 aurorabusmenu.js 控制開/關/鎖捲動） -->
 <aside id="sideMenu" class="side-menu" aria-hidden="true">
   <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
 
@@ -17,13 +28,16 @@
         <li><a href="/routeseatch/routeseatch.html?area=HWAS&style=highway">國道客運</a></li>
       </ul>
     </div>
-      <a href="lostfind/lostfind.html">失物招領</a>
-      <a href="busnews/busnews.html">公告資訊</a>
-      <a href="mainsta/mainsta.html">場站據點</a>
-      <a href="ticketfee/ticketfee.html">收費標準</a>
+
+    <a href="lostfind/lostfind.html">失物招領</a>
+    <a href="busnews/busnews.html">公告資訊</a>
+    <a href="mainsta/mainsta.html">場站據點</a>
+    <a href="ticketfee/ticketfee.html">收費標準</a>
   </nav>
 </aside>
 
+
+<!-- [C 公用外框] Header：頁首圖 + 漢堡按鈕（#menuBtn） -->
 <header id="Header">
   <div class="header-wrap">
     <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
@@ -31,6 +45,8 @@
   </div>
 </header>
 
+
+<!-- [C 公用外框] Footer：頁尾圖 -->
 <footer id="Footer">
   <div class="footer-wrap">
     <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">

@@ -9,13 +9,23 @@
   <link rel="stylesheet" href="ticketseatch.css">
 
   <script src="../aurorabusmenu.js" defer></script>
-  <!-- 之後再接 ticketseatch.js -->
 </head>
 
 <body class="ticketseatchpage">
-  <!-- ===== 公用：遮罩 + 右側彈出式選單 ===== -->
+<!-- ==========================================================================
+     [A 模組資訊]
+     檔案：ticketseatch.html
+     模組：票價查詢－表單 + 結果區
+     作用範圍：.ticketseatchpage
+     原則：僅重寫註解為一致的「模組化註解」；不改動任何 HTML 結構 / 連結 / 文字 / ID / class / 屬性
+     ========================================================================== -->
+
+
+<!-- [B 公用 UI] Overlay：遮罩層（選單開啟時阻擋背景操作；點擊可關閉） -->
   <div id="overlay" class="overlay" aria-hidden="true"></div>
 
+
+<!-- [B 公用 UI] SideMenu：右側滑入式選單（由 aurorabusmenu.js 控制開/關/鎖捲動） -->
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
 
@@ -40,7 +50,11 @@
     </nav>
   </aside>
 
+
+<!-- [C 公用外框] 背景容器：全站漸層背景範圍（header + main + footer） -->
   <div class="publicbackgroundcolor-bg">
+
+<!-- [C 公用外框] Header：頁首圖 + 漢堡按鈕（#menuBtn） -->
     <header id="Header">
       <div class="header-wrap">
         <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
@@ -48,15 +62,13 @@
       </div>
     </header>
 
+<!-- [D 頁面主內容] 本頁功能實作區（各頁 JS/CSS 在此區運作） -->
     <main class="ticket-main">
       <section class="ticket-wrap">
         <h1 class="page-title">票價查詢</h1>
 
-        <!-- 表單卡片（之後 JS 只要抓 id 填資料即可） -->
         <section class="ticket-card" aria-label="票價查詢表單">
-
           <div class="grid-2">
-            <!-- 左：路線 -->
             <div class="field">
               <div class="label">路線</div>
               <select id="routeSelect" class="select">
@@ -64,7 +76,6 @@
               </select>
             </div>
 
-            <!-- 右：行駛方向 -->
             <div class="field">
               <div class="label">行駛方向</div>
 
@@ -82,7 +93,6 @@
             </div>
           </div>
 
-          <!-- 站點區間 -->
           <div class="field">
             <div class="label">站點區間</div>
 
@@ -97,7 +107,6 @@
             </div>
           </div>
 
-          <!-- 市民卡 -->
           <div class="field">
             <label class="citizencard" for="citizenCard">
               <input id="citizenCard" type="checkbox" disabled>
@@ -105,18 +114,15 @@
             </label>
           </div>
 
-          <!-- ===== 查詢結果 ===== -->
-          <!--查詢結果標題-->
           <h2 class="result-title">票價查詢結果</h2>
-          <!-- 結果區（先留空給 JS） -->
-          <section id="ticketResult" class="result" aria-live="polite">
-            <!-- JS：兩選單/站點/方向齊了再顯示 -->
-          </section>
+          <section id="ticketResult" class="result" aria-live="polite"></section>
+<!-- [E 資料注入] ticketseatch.js：在 #ticketResult 顯示票價結果 -->
 
         </section>
       </section>
     </main>
 
+<!-- [C 公用外框] Footer：頁尾圖 -->
     <footer id="Footer">
       <div class="footer-wrap">
         <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">

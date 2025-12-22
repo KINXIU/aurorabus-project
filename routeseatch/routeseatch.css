@@ -1,32 +1,40 @@
-/* 只影響路線查詢頁 */
+/* ==========================================================================
+   routeseatch.css
+   模組：路線查詢（routeseatch.html）
+   作用範圍：.routeseatchpage
+   排序原則：由上到下（骨架 → 標題 → 看板 → 分區 → 動態按鈕）
+   ========================================================================== */
+
+/* 版面骨架：主內容容器 */
 .routeseatchpage .routeseatch-main{
   padding: 18px 24px 40px;
 }
 
-/* 標題 */
+/* 標題（主標 + 副標） */
 .routeseatchpage .page-title{
   padding-left: 160px;
   font-size: 50px;
   font-weight: 900;
   color: blue;
 }
+
 .routeseatchpage .page-subtitle{
   color: hotpink;
   margin-left: 20px;
   font-size: 50px;
 }
 
-/* 整塊木板 */
+/* 看板（木板區） */
 .route-board{
   margin: 16px auto 0;
   width: min(900px, 92%);
-  background-color:gold ;
+  background-color: gold;
   border-radius: 18px;
   padding: 24px 20px 30px;
   box-shadow: 0 14px 28px rgba(0,0,0,.25);
 }
 
-/* 上下區塊 */
+/* 上 / 下半區：左側分類編號 + 右側路線容器 */
 .board-half{
   display: grid;
   grid-template-columns: 60px 1fr;
@@ -43,14 +51,14 @@
   position: relative;
 }
 
-/* 中線 */
+/* 中分隔線 */
 .board-divider{
   height: 2px;
   margin: 18px 0;
   background: rgba(0,0,0,.25);
 }
 
-/* 左側 1~9 */
+/* 左側分類（1~9） */
 .category{
   font-size: 42px;
   font-weight: 900;
@@ -58,7 +66,7 @@
   text-align: center;
 }
 
-/* 右側 JS 塞路線的位置 */
+/* 右側容器：JS 動態塞入路線按鈕 */
 .route-slot{
   grid-column: 2;
   display: flex;
@@ -79,10 +87,13 @@
   border-radius: 12px;
   border: 2px solid rgba(255,255,255,.9);
   cursor: pointer;
-  display: flex;                 /* 🔑 */
-  align-items: center;           /* 垂直置中 */
-  justify-content: center;       /* 水平置中 */
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
+
+/* 站點簡圖 / 其他子功能按鈕（若有） */
 .routeseatchpage .subtitle-btn{
   margin-left: 10px;
   padding: 6px 10px;
@@ -93,6 +104,8 @@
   color: purple;
   cursor: pointer;
 }
+
+/* 互動：hover 提升對比 */
 .route-btn:hover,
 .subtitle-btn:hover{
   background: rgba(255,255,255,.9);

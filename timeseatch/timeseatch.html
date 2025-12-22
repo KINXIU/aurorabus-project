@@ -5,20 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>阿偌亞客運時刻查詢</title>
 
-  <!-- 公用CSS + 同功能CSS -->
   <link rel="stylesheet" href="../aurorabuspublic.css">
   <link rel="stylesheet" href="timeseatch.css">
-  <!-- 公用JS（選單）+ 同功能JS -->
   <script src="../aurorabusmenu.js" defer></script>
   <script src="timeseatch.js" defer></script>
 </head>
 
-<!--body加上class，之後由同功能CSS一同設置排版-->
 <body class="timeseatchpage">
+<!-- ==========================================================================
+     [A 模組資訊]
+     檔案：timeseatch.html
+     模組：時刻查詢－表單 + 結果區
+     作用範圍：.timeseatchpage
+     原則：僅重寫註解為一致的「模組化註解」；不改動任何 HTML 結構 / 連結 / 文字 / ID / class / 屬性
+     ========================================================================== -->
 
-  <!-- ===== 公用：遮罩 + 右側彈出式選單（不屬於背景，留在外層） ===== -->
+
+<!-- [B 公用 UI] Overlay：遮罩層（選單開啟時阻擋背景操作；點擊可關閉） -->
   <div id="overlay" class="overlay" aria-hidden="true"></div>
 
+
+<!-- [B 公用 UI] SideMenu：右側滑入式選單（由 aurorabusmenu.js 控制開/關/鎖捲動） -->
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
 
@@ -43,9 +50,11 @@
     </nav>
   </aside>
 
-  <!-- ✅ 背景範圍：鎖在這個容器內（全站都套用就每頁都包一層） -->
+
+<!-- [C 公用外框] 背景容器：全站漸層背景範圍（header + main + footer） -->
   <div class="publicbackgroundcolor-bg">
 
+<!-- [C 公用外框] Header：頁首圖 + 漢堡按鈕（#menuBtn） -->
     <header id="Header">
       <div class="header-wrap">
         <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
@@ -53,7 +62,7 @@
       </div>
     </header>
 
-    <!--功能頁面實作區域-->
+<!-- [D 頁面主內容] 本頁功能實作區（各頁 JS/CSS 在此區運作） -->
     <main class="time-main">
       <h1 class="page-title time-title">時刻查詢</h1>
 
@@ -62,7 +71,6 @@
           <div class="filter-label">路線</div>
           <select id="routeSelect" class="filter-select">
             <option value="">請選擇路線</option>
-            <!-- JS 之後塞 -->
           </select>
         </div>
 
@@ -70,7 +78,6 @@
           <div class="filter-label">發車日</div>
           <select id="daySelect" class="filter-select">
             <option value="">請選擇發車日</option>
-            <!-- JS 之後塞 -->
           </select>
         </div>
       </section>
@@ -78,13 +85,12 @@
       <section class="time-result" aria-label="時刻查詢結果">
         <div class="result-title">時刻查詢結果</div>
 
-        <!-- ✅ 給 JS 塞：表格/卡片都行 -->
-        <div id="timeResultBox" class="result-box">
-          <!-- 先留空 -->
-        </div>
+        <div id="timeResultBox" class="result-box"></div>
+<!-- [E 資料注入] timeseatch.js：在 #timeResultBox 渲染時刻表結果 -->
       </section>
     </main>
 
+<!-- [C 公用外框] Footer：頁尾圖 -->
     <footer id="Footer">
       <div class="footer-wrap">
         <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">

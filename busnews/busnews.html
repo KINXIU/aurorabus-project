@@ -13,8 +13,20 @@
 </head>
 
 <body class="busnewspage">
+<!-- ==========================================================================
+     [A 模組資訊]
+     檔案：busnews.html
+     模組：公告資訊－列表頁（含分頁）
+     作用範圍：.busnewspage
+     原則：僅重寫註解為一致的「模組化註解」；不改動任何 HTML 結構 / 連結 / 文字 / ID / class / 屬性
+     ========================================================================== -->
+
+
+<!-- [B 公用 UI] Overlay：遮罩層（選單開啟時阻擋背景操作；點擊可關閉） -->
   <div id="overlay" class="overlay" aria-hidden="true"></div>
 
+
+<!-- [B 公用 UI] SideMenu：右側滑入式選單（由 aurorabusmenu.js 控制開/關/鎖捲動） -->
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
     <nav class="side-menu__nav" aria-label="主選單">
@@ -36,7 +48,10 @@
     </nav>
   </aside>
 
+
+<!-- [C 公用外框] 背景容器：全站漸層背景範圍（header + main + footer） -->
   <div class="publicbackgroundcolor-bg">
+<!-- [C 公用外框] Header：頁首圖 + 漢堡按鈕（#menuBtn） -->
     <header id="Header">
       <div class="header-wrap">
         <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
@@ -44,6 +59,7 @@
       </div>
     </header>
 
+<!-- [D 頁面主內容] 本頁功能實作區（各頁 JS/CSS 在此區運作） -->
     <main>
       <section class="news-page">
         <h1 class="news-title page-title">公告資訊<span id="newsNo" class="news-no"></span></h1>
@@ -59,7 +75,8 @@
                   <th>摘要</th>
                 </tr>
               </thead>
-              <tbody id="newsTbody"></tbody>  <!-- 由JS動態生成內容 -->
+              <tbody id="newsTbody"></tbody>
+<!-- [E 資料注入] busnews.js：在 #newsTbody 動態產生公告列（tr/td） -->
             </table>
           </div>
         </div>
@@ -75,6 +92,7 @@
       </section>
     </main>
 
+<!-- [C 公用外框] Footer：頁尾圖 -->
     <footer id="Footer">
       <div class="footer-wrap">
         <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">

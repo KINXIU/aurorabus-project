@@ -1,12 +1,16 @@
-/* =========================
+/* ==========================================================================
    lostfind.css
-   ========================= */
+   模組：失物招領（lostfind.html）
+   作用範圍：.lostfindpage
+   排序原則：由上到下（骨架 → 看板 → 表格 → 底部操作）
+   ========================================================================== */
 
+/* 版面骨架 */
 .lostfindpage main{
   padding: 18px 24px 30px;
 }
 
-/* 標題往內縮（你要求的） */
+/* 頁面標題（含內縮基準） */
 .lostfindpage .lf-title{
   margin: 12px 0 18px;
   padding-left: 14px;
@@ -15,7 +19,7 @@
   color: blue;
 }
 
-/* 外框 */
+/* 看板：外框 */
 .lostfindpage .lf-board{
   border-radius: 18px;
   padding: 10px;
@@ -23,24 +27,24 @@
   box-shadow: 0 16px 30px rgba(0,0,0,.18);
 }
 
-/* 公告板 */
+/* 看板：內層（內容容器） */
 .lostfindpage .lf-board-inner{
   position: relative;
   border-radius: 14px;
   padding: 26px;
   background: gold;
   min-height: 520px;
-  overflow-x: auto;
+  overflow-x: auto; /* 表格寬度保護 */
 }
 
-/* 表格 */
+/* 表格：基本設定 */
 .lostfindpage .lf-table{
   width: 100%;
   min-width: 980px;
   border-collapse: collapse;
 }
 
-/* 欄位名稱 */
+/* 表頭（欄位名稱） */
 .lostfindpage .lf-table thead th{
   font-size: 25px;
   font-weight: 900;
@@ -49,7 +53,7 @@
   padding: 14px 10px;
 }
 
-/* 資料內容 */
+/* 表身（資料內容） */
 .lostfindpage .lf-table tbody td{
   font-size: 25px;
   font-weight: 900;
@@ -58,7 +62,7 @@
   padding: 16px 10px;
 }
 
-/* 中線 */
+/* 中分隔線（視覺切割上下半部） */
 .lostfindpage .lf-divider{
   position: absolute;
   left: 0;
@@ -68,7 +72,7 @@
   background: rgba(0,160,170,.7);
 }
 
-/* 底部 */
+/* 底部：筆數資訊 + 翻頁按鈕 */
 .lostfindpage .lf-footer{
   margin-top: 14px;
   display: flex;
@@ -82,6 +86,7 @@
   color: blue;
 }
 
+/* 按鈕 */
 .lostfindpage .lf-btn{
   min-width: 130px;
   height: 46px;
@@ -91,11 +96,14 @@
   font-weight: 900;
   color: blue;
 }
+
 .lostfindpage .lf-btn:hover{
   background: rgba(255,255,255,.4);
   border-color: rgba(255,255,255,1);
   cursor: pointer;
 }
+
+/* 狀態：不可用（與其他頁面分頁按鈕一致） */
 .pager-btn:disabled{
   opacity: .35;
   cursor: not-allowed;

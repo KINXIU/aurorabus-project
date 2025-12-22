@@ -1,22 +1,29 @@
-/* ===============================
-   route.css（單一路線頁）
-   只作用在 .routepage
-   =============================== */
+/* ==========================================================================
+   route.css
+   模組：單一路線頁（route.html）
+   作用範圍：.routepage
+   排序原則：由上到下（骨架 → 標題 → 主看板 → 區塊內容 → RWD）
+   ========================================================================== */
 
-/* 主區塊 */
+/* --------------------------------------------------------------------------
+   主區塊（內容容器）
+   -------------------------------------------------------------------------- */
 .routepage .route-main{
   padding: 18px 24px 34px;
 }
 
-/* ===== 標題（往內縮） ===== */
+/* --------------------------------------------------------------------------
+   標題區（主標 + 副標）
+   -------------------------------------------------------------------------- */
 .routepage .page-title{
   margin: 8px 0 14px;
-  padding-left: 100px;      /* 你要的「標題往內縮」 */
+  padding-left: 100px;
   font-size: 50px;
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
 }
+
 .routepage .page-subtitle{
   color: palevioletred;
   font-size: 50px;
@@ -24,7 +31,9 @@
   margin-left: 10px;
 }
 
-/* ===== 主看板 ===== */
+/* --------------------------------------------------------------------------
+   主看板（木板區）
+   -------------------------------------------------------------------------- */
 .routepage .route-board{
   margin: 18px auto 28px;
   width: min(980px, 92%);
@@ -34,19 +43,22 @@
   box-shadow: 0 10px 30px rgba(0,0,0,.18);
 }
 
-/* ✅ 1) 內容區文字全部往內縮（你要的） */
+/* 內容左右內縮：統一看板內的文字邊界 */
 .routepage .route-board > *{
   padding-left: 40px;
   padding-right: 40px;
 }
 
-/* ===== 操作按鈕 ===== */
+/* --------------------------------------------------------------------------
+   操作按鈕（返回 / 其他操作）
+   -------------------------------------------------------------------------- */
 .routepage .route-actions{
   display: flex;
   gap: 16px;
   justify-content: flex-start;
   margin-bottom: 14px;
 }
+
 .routepage .action-btn{
   min-width: 120px;
   height: 44px;
@@ -58,37 +70,46 @@
   color: purple;
   cursor: pointer;
 }
+
 .routepage .action-btn:hover{ filter: brightness(1.05); }
 
-/* ===== 共用標籤（置中） ===== */
+/* --------------------------------------------------------------------------
+   區塊標籤（共用）
+   -------------------------------------------------------------------------- */
 .routepage .label{
   font-size: 36px;
   font-weight: 900;
   color: blue;
   margin: 10px 0 8px;
-  text-align: center; /* ✅ 標題置中（包含重點站點這個標題） */
+  text-align: center;
 }
 
-/* ===== 收費方式 ===== */
+/* --------------------------------------------------------------------------
+   收費方式
+   -------------------------------------------------------------------------- */
 .routepage .route-billing{
   display: grid;
   grid-template-columns: auto 1fr;
   gap: 10px;
   align-items: center;
 }
+
 .routepage .billing-text{
   font-size: 36px;
   font-weight: 900;
   color: red;
 }
 
-/* ===== 路線簡圖 ===== */
+/* --------------------------------------------------------------------------
+   路線簡圖
+   -------------------------------------------------------------------------- */
 .routepage .map-wrap{
   display: flex;
   justify-content: center;
   align-items: center;
   padding: 10px 0 6px;
 }
+
 .routepage #routeImg{
   width: min(760px, 100%);
   max-height: 500px;
@@ -97,18 +118,16 @@
   background: rgba(255,255,255,.25);
 }
 
-/* =======================================================
-   ✅ 2) 重點站點：只要內容、2x2、置中、可換行
-   ======================================================= */
-
-/* 清單 2x2 排列 */
+/* --------------------------------------------------------------------------
+   重點站點（清單 2x2、置中、可換行）
+   -------------------------------------------------------------------------- */
 .routepage .key-list{
   margin: 10px auto 0;
   padding-left: 0;
   list-style: none;
 
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr)); /* 2欄 */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px 40px;
 
   justify-items: center;
@@ -117,7 +136,6 @@
   max-width: 900px;
 }
 
-/* 站點文字（只顯示站名） */
 .routepage .key-list li{
   font-size: 25px;
   font-weight: 900;
@@ -128,23 +146,21 @@
   overflow-wrap: anywhere;
 }
 
-/* ❌ 你說不要「捷運站點」等 label，就整個隱藏 */
+/* 若前端仍存在「站點類別 label」，此處直接隱藏，避免干擾閱讀 */
 .routepage .key-list .k-label{
   display: none;
 }
 
-/* =======================================================
-   ✅ 3) 公告區：欄位內容都置中、字級 25px
-   ======================================================= */
-
-/* 公告區（整體置中） */
+/* --------------------------------------------------------------------------
+   路線公告（欄位內容置中、字級統一）
+   -------------------------------------------------------------------------- */
 .routepage .route-news{
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* 表頭與列 */
+/* 表頭 / 資料列：同一套欄寬配置 */
 .routepage .news-head,
 .routepage .news-row{
   display: grid;
@@ -161,7 +177,7 @@
   font-weight: 900;
   color: blue;
   text-align: center;
-  font-size: 25px; /* ✅ 表頭字級 */
+  font-size: 25px;
 }
 
 /* 列容器 */
@@ -178,13 +194,14 @@
   font-weight: 900;
   color: red;
   text-align: center;
-  font-size: 25px; /* ✅ 內容字級 */
+  font-size: 25px;
 }
+
 .routepage .news-row + .news-row{
   border-top: 1px solid rgba(0,0,0,.12);
 }
 
-/* ✅ 強制每個欄位都置中（避免某欄被拉偏） */
+/* 防呆：強制每個欄位都以置中為基準 */
 .routepage .news-head > div,
 .routepage .news-row > div{
   text-align: center;
@@ -196,6 +213,7 @@
   font-weight: 900;
   text-decoration: none;
 }
+
 .routepage .news-link:hover{
   text-decoration: underline;
 }
@@ -207,6 +225,7 @@
   width: min(900px, 100%);
   margin-top: 10px;
 }
+
 .routepage .more-news{
   padding: 10px 14px;
   border-radius: 10px;
@@ -218,31 +237,32 @@
   text-decoration: none;
 }
 
-/* ===== RWD ===== */
+/* --------------------------------------------------------------------------
+   RWD
+   -------------------------------------------------------------------------- */
 @media (max-width: 720px){
   .routepage .route-board{
     width: 94%;
     padding: 14px;
   }
 
-  /* 手機：內容縮排稍微小一點 */
   .routepage .route-board > *{
     padding-left: 18px;
     padding-right: 18px;
   }
 
-  /* 公告區：兩欄顯示 */
+  /* 公告：小螢幕改為兩欄 */
   .routepage .news-head,
   .routepage .news-row{
     grid-template-columns: 1fr 1fr;
   }
 
-  /* 摘要換到下一行（若你是用 div.summary 可留著） */
+  /* 摘要欄可在小螢幕獨占一行（若有 .summary） */
   .routepage .news-row .summary{
     grid-column: 1 / -1;
   }
 
-  /* 重點站點：手機改成單欄更好讀 */
+  /* 重點站點：手機改單欄更好讀 */
   .routepage .key-list{
     grid-template-columns: 1fr;
     max-width: 520px;

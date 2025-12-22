@@ -5,21 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>阿偌亞客運路線查詢</title>
 
-  <!-- 公用CSS + 同功能CSS -->
   <link rel="stylesheet" href="../../aurorabuspublic.css">
   <link rel="stylesheet" href="route.css">
 
-  <!-- 公用JS（選單）+ 同功能JS -->
   <script src="../../aurorabusmenu.js" defer></script>
   <script src="route.js" defer></script>
 </head>
 
-<!--body加上class，之後由同功能CSS一同設置排版-->
 <body class="routepage">
+<!-- ==========================================================================
+     [A 模組資訊]
+     檔案：route.html
+     模組：單一路線－收費/簡圖/重點站/路線公告
+     作用範圍：.routepage
+     原則：僅重寫註解為一致的「模組化註解」；不改動任何 HTML 結構 / 連結 / 文字 / ID / class / 屬性
+     ========================================================================== -->
 
-  <!-- ===== 公用：遮罩 + 右側彈出式選單（不屬於背景，留在外層） ===== -->
+
+<!-- [B 公用 UI] Overlay：遮罩層（選單開啟時阻擋背景操作；點擊可關閉） -->
   <div id="overlay" class="overlay" aria-hidden="true"></div>
 
+
+<!-- [B 公用 UI] SideMenu：右側滑入式選單（由 aurorabusmenu.js 控制開/關/鎖捲動） -->
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
 
@@ -44,9 +51,11 @@
     </nav>
   </aside>
 
-  <!-- ✅ 背景範圍：鎖在這個容器內（全站都套用就每頁都包一層） -->
+
+<!-- [C 公用外框] 背景容器：全站漸層背景範圍（header + main + footer） -->
   <div class="publicbackgroundcolor-bg">
 
+<!-- [C 公用外框] Header：頁首圖 + 漢堡按鈕（#menuBtn） -->
     <header id="Header">
       <div class="header-wrap">
         <img src="../../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
@@ -54,58 +63,56 @@
       </div>
     </header>
 
-    <!--功能頁面實作區域-->
+<!-- [D 頁面主內容] 本頁功能實作區（各頁 JS/CSS 在此區運作） -->
     <main class="route-main">
       <h1 class="page-title">路線查詢<span id="pageRouteTitle" class="page-subtitle"></span></h1>
 
-  <section class="route-board">
+      <section class="route-board">
 
-    <!-- 兩顆按鈕：你已經有就保留 id 一樣 -->
-    <div class="route-actions">
-      <button id="btnTime" type="button" class="action-btn">時刻查詢</button>
-      <button id="btnFare" type="button" class="action-btn">票價查詢</button>
-    </div>
+        <div class="route-actions">
+          <button id="btnTime" type="button" class="action-btn">時刻查詢</button>
+          <button id="btnFare" type="button" class="action-btn">票價查詢</button>
+        </div>
 
-    <!-- 收費方式 -->
-    <div class="route-billing">
-      <div class="label">收費方式</div>
-      <div id="billingText" class="billing-text"></div>
-    </div>
+        <div class="route-billing">
+          <div class="label">收費方式</div>
+          <div id="billingText" class="billing-text"></div>
+        </div>
 
-    <!-- 路線簡圖 -->
-    <div class="route-map">
-      <div class="label">路線簡圖</div>
-      <div class="map-wrap">
-        <img id="routeImg" alt="路線簡圖">
-      </div>
-    </div>
+        <div class="route-map">
+          <div class="label">路線簡圖</div>
+          <div class="map-wrap">
+            <img id="routeImg" alt="路線簡圖">
+          </div>
+        </div>
 
-    <!-- 重點站點 -->
-    <div class="route-keystops">
-      <div class="label">重點站點</div>
-      <ul id="keyStopList" class="key-list"></ul>
-    </div>
+        <div class="route-keystops">
+          <div class="label">重點站點</div>
+          <ul id="keyStopList" class="key-list"></ul>
+        </div>
 
-    <!-- 關於本路線公告 -->
-    <div class="route-news">
-      <div class="label">有關<span id="routeNoInNews"></span>的公告</div>
+        <div class="route-news">
+          <div class="label">有關<span id="routeNoInNews"></span>的公告</div>
 
-      <div class="news-head">
-        <div>公告編號</div>
-        <div>發布日期</div>
-        <div>相關</div>
-        <div>摘要</div>
-      </div>
+          <div class="news-head">
+            <div>公告編號</div>
+            <div>發布日期</div>
+            <div>相關</div>
+            <div>摘要</div>
+          </div>
 
-      <div id="newsRows" class="news-rows"></div>
+          <div id="newsRows" class="news-rows"></div>
+<!-- [E 資料注入] route.js：在 #newsRows 動態產生「路線相關公告」列 -->
 
-      <div class="more-news-wrap">
-        <a class="more-news" href="../../busnews/busnews.html">更多公告</a>
-      </div>
-    </div>
-    </section>
+          <div class="more-news-wrap">
+            <a class="more-news" href="../../busnews/busnews.html">更多公告</a>
+          </div>
+        </div>
+
+      </section>
     </main>
 
+<!-- [C 公用外框] Footer：頁尾圖 -->
     <footer id="Footer">
       <div class="footer-wrap">
         <img src="../../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
