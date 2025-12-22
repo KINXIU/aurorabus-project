@@ -177,8 +177,6 @@
   font-weight: 750;
 
   transition: transform .12s ease;
-  position: relative;
-  z-index: 5;
 }
 
 .aurorabuspage .links-container button:active{ transform: scale(0.98); }
