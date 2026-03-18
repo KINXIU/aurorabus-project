@@ -59,7 +59,7 @@ function verifyPassword($conn, $memberID, $password) {
   $row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
   if (!$row) return false;
 
-  return strval($row["memberpassword"]) === strval($password);
+  return password_verify(strval($password), strval($row["memberpassword"])); // BCRYPT 驗證
 }
 
 function unitLenHalfWidthRule($s) {
@@ -142,6 +142,7 @@ if ($action === "change_password") {
 
   if (!verifyPassword($conn, $memberID, $oldPwd)) out(false, "原密碼錯誤，密碼變更失敗");
 
+  $newPwd = password_hash($newPwd, PASSWORD_BCRYPT); // 新密碼雜湊
   $sql = "UPDATE dbo.[會員資料] SET memberpassword = ? WHERE memberID = ?";
   $stmt = sqlsrv_query($conn, $sql, [$newPwd, $memberID]);
   if ($stmt === false) out(false, "密碼變更失敗");

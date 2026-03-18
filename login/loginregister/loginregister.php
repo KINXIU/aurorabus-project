@@ -92,6 +92,7 @@ $sql = "
   VALUES (?, ?, ?, ?, ?, ?, ?)
 "; // INSERT 語句
 
+$memberpassword = password_hash($memberpassword, PASSWORD_BCRYPT); // 密碼雜湊（BCRYPT）
 $params = [ $memberID, $membername, $memberpassword, ($memberemail === "" ? null : $memberemail), ($birthdayISO === null ? null : $birthdayISO), $membersex, "A" ]; // 參數組
 
 $stmt3 = sqlsrv_query($conn, $sql, $params); // 執行 INSERT

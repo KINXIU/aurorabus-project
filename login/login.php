@@ -100,7 +100,7 @@ function try_login_member($conn, $memberID, $password) { // 會員登入查詢�
     if (!$row) return array("ok" => false, "code" => "BAD_CRED", "message" => "帳號或密碼錯誤"); // 查無帳號
 
     $dbPw = (string)($row["pw"] ?? ""); // DB 密碼
-    if ($dbPw !== (string)$password) return array("ok" => false, "code" => "BAD_CRED", "message" => "帳號或密碼錯誤"); // 密碼不符
+    if (!password_verify((string)$password, $dbPw)) return array("ok" => false, "code" => "BAD_CRED", "message" => "帳號或密碼錯誤"); // 密碼不符（BCRYPT 驗證）
 
     $purview = trim((string)($row["purview"] ?? "")); // 會員權限
     if ($purview === "B") return array("ok" => false, "code" => "MEMBER_DISABLED", "message" => "此會員帳號目前停用"); // 停用
@@ -137,7 +137,7 @@ function try_login_employee($conn, $employeeID, $password) { // 員工登入查�
     if (!$row) return array("ok" => false, "code" => "BAD_CRED", "message" => "帳號或密碼錯誤"); // 查無帳號
 
     $dbPw = (string)($row["pw"] ?? ""); // DB 密碼
-    if ($dbPw !== (string)$password) return array("ok" => false, "code" => "BAD_CRED", "message" => "帳號或密碼錯誤"); // 密碼不符
+    if (!password_verify((string)$password, $dbPw)) return array("ok" => false, "code" => "BAD_CRED", "message" => "帳號或密碼錯誤"); // 密碼不符（BCRYPT 驗證）
 
     return array( // 登入成功回傳資料
         "ok" => true,
