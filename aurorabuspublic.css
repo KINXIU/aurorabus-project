@@ -304,6 +304,16 @@ body.no-scroll { overflow: hidden; }
   text-overflow: ellipsis;
 }
 
+/* RWD 以上、@media 以前補充 */
+
+/* 帳戶入口鎖定狀態（未登入時） */
+#menumemberentry.is-disabled,
+a.is-disabled {
+  pointer-events: none;
+  cursor: not-allowed;
+  user-select: none;
+}
+
 /* ------------------------------
    RWD
 ------------------------------ */

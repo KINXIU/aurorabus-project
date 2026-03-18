@@ -133,7 +133,7 @@ document.addEventListener("DOMContentLoaded", () => { // 入口：DOM ready
     });
 
     const json = await res.json().catch(() => null); // 解析 JSON
-    if (!json) throw new Error("回應不是 JSON"); // 防呆：非 JSON
+    if (!json) throw new Error("回應值非為 JSON"); // 防呆：非 JSON
     return json; // 回傳結果
   }
 
@@ -168,8 +168,13 @@ document.addEventListener("DOMContentLoaded", () => { // 入口：DOM ready
         return; // 結束
       }
 
-      if (result?.code === "MEMBER_DISABLED") { // 會員停用
-        const ok = confirm(`${result.message || (idValue + " 已停用")}\n\n是否直接啟用並登入？`); // 啟用確認
+      if (result?.code === "MEMBER_DISABLED") { // 會員停權（C）
+        alert("您輸入的帳號已遭停權，請聯繫阿偌亞客運客服中心 (03)495-9758"); // 停權提示
+        return; // 結束
+      }
+
+      if (result?.code === "MEMBER_BANNED") { // 會員停用（B）
+        const ok = confirm(`${result.message || (idValue + " 目前屬於停用狀態'")}\n\n是否啟用並直接登入？`); // 啟用確認
         if (!ok) return; // 取消就結束
 
         const r2 = await postJSON(buildLoginPayload({ action: "enableMember", type: "member", idValue, password })); // 呼叫啟用
@@ -181,6 +186,11 @@ document.addEventListener("DOMContentLoaded", () => { // 入口：DOM ready
         }
 
         alert(r2?.message || "無法啟用會員，請聯繫阿偌亞客運客服中心 (03)495-9758"); // 啟用失敗提示
+        return; // 結束
+      }
+
+      if (result?.code === "EMPLOYEE_DISABLED") { // 員工停權（D）
+        alert("您輸入的帳號已遭停權，請聯繫阿偌亞客運客服中心 (03)495-9758"); // 停權提示
         return; // 結束
       }
 

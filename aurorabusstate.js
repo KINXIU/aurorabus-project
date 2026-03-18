@@ -30,7 +30,7 @@
   // ---------- DOM helpers ----------
   function qs(sel, root = document) { return root.querySelector(sel); }
 
-  // ---------- Avatar path rules (依你規格) ----------
+  // ---------- Avatar path rules  ----------
   // level1: 輔助檔案/...
   // level2: ../輔助檔案/...
   // level3: ../../輔助檔案/...
@@ -112,7 +112,7 @@
     st.auth.isLogin = true;
     st.auth.type = d.type === "employee" ? "employee" : "member";
 
-    // ✅ 兼容後端欄位命名（你目前 login.php 回傳的是 id/name 小寫）
+    // ✅ 兼容後端欄位命名（目前 login.php 回傳的是 id/name 小寫）
     // 也兼容其他可能命名：ID、memberID、employeeID…
     const pickedId =
       d.ID ?? d.id ?? d.memberID ?? d.employeeID ?? d.account ?? d.user_id ?? "";
@@ -169,13 +169,43 @@
     if (btnLogin) btnLogin.style.display = isLogin ? "none" : "";
     if (btnLogout) btnLogout.style.display = isLogin ? "" : "none";
 
+    // 1-1) 帳戶中心連結：依登入身份動態切換（HTML 只留 id，不寫死連結）
+    const memberEntry = qs("#menumemberentry");
+if (memberEntry) {
+  if (!isLogin) {
+    // 未登入 → 鎖住，不可點擊、不跳轉
+    memberEntry.removeAttribute("href");
+    memberEntry.dataset.feature = "locked";
+    delete memberEntry.dataset.system;
+    memberEntry.setAttribute("aria-label", "請先登入");
+    memberEntry.setAttribute("aria-disabled", "true");
+    memberEntry.classList.add("is-disabled");
+  } else if (type === "employee") {
+    // 員工登入 → APTS員工中心
+    memberEntry.href = url("APTS/APTSemployee/APTSemployee.html");
+    memberEntry.dataset.feature = "enterpriseSystem";
+    memberEntry.dataset.system = "APTS";
+    memberEntry.setAttribute("aria-label", "員工中心");
+    memberEntry.removeAttribute("aria-disabled");
+    memberEntry.classList.remove("is-disabled");
+  } else {
+    // 會員登入 → 會員中心
+    memberEntry.href = url("member/member.html");
+    memberEntry.dataset.feature = "memberCenter";
+    delete memberEntry.dataset.system;
+    memberEntry.setAttribute("aria-label", "會員中心");
+    memberEntry.removeAttribute("aria-disabled");
+    memberEntry.classList.remove("is-disabled");
+  }
+}
+
     // 2) 名稱
     if (nameEl) {
       if (!isLogin) nameEl.textContent = "訪客";
       else nameEl.textContent = name || ID || (type === "employee" ? "員工" : "會員");
     }
 
-    // 3) 頭像（依你規格 + ✅找不到就回退 null.png）
+    // 3) 頭像（依規格 + ✅找不到就回退 null.png）
     if (img) {
       // 先清掉上一輪可能殘留的錯誤處理，避免狀態切換時互相影響
       img.onerror = null;

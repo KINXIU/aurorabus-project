@@ -103,7 +103,8 @@ function try_login_member($conn, $memberID, $password) { // 會員登入查詢�
     if (!password_verify((string)$password, $dbPw)) return array("ok" => false, "code" => "BAD_CRED", "message" => "帳號或密碼錯誤"); // 密碼不符（BCRYPT 驗證）
 
     $purview = trim((string)($row["purview"] ?? "")); // 會員權限
-    if ($purview === "B") return array("ok" => false, "code" => "MEMBER_DISABLED", "message" => "此會員帳號目前停用"); // 停用
+    if ($purview === "C") return array("ok" => false, "code" => "MEMBER_DISABLED", "message" => "此會員帳號已遭停權"); // C 停權
+    if ($purview === "B") return array("ok" => false, "code" => "MEMBER_BANNED", "message" => "此會員帳號目前停用"); // B 停用
 
     return array( // 登入成功回傳資料
         "ok" => true,
@@ -139,6 +140,9 @@ function try_login_employee($conn, $employeeID, $password) { // 員工登入查�
     $dbPw = (string)($row["pw"] ?? ""); // DB 密碼
     if (!password_verify((string)$password, $dbPw)) return array("ok" => false, "code" => "BAD_CRED", "message" => "帳號或密碼錯誤"); // 密碼不符（BCRYPT 驗證）
 
+    $purview = trim((string)($row["purview"] ?? "")); // 員工權限
+    if ($purview === "D") return array("ok" => false, "code" => "EMPLOYEE_DISABLED", "message" => "此員工帳號已停權，請聯繫管理員"); // D 停權
+
     return array( // 登入成功回傳資料
         "ok" => true,
         "data" => array(
@@ -153,7 +157,7 @@ function try_login_employee($conn, $employeeID, $password) { // 員工登入查�
 function enable_member_B_to_A($conn, $memberID, $password) { // 啟用停用會員（B→A）
     $check = try_login_member($conn, $memberID, $password); // 先用同一套驗證
     if (($check["ok"] ?? false) === true) return array("ok" => true, "data" => $check["data"]); // 已可登入代表不需啟用
-    if (($check["code"] ?? "") !== "MEMBER_DISABLED") return array("ok" => false, "code" => $check["code"] ?? "ENABLE_FAIL", "message" => $check["message"] ?? "啟用失敗"); // 非停用狀態
+    if (($check["code"] ?? "") !== "MEMBER_BANNED") return array("ok" => false, "code" => $check["code"] ?? "ENABLE_FAIL", "message" => $check["message"] ?? "啟用失敗"); // 非停用狀態
 
     $sql = "UPDATE dbo.[會員資料] SET memberpurview = 'A' WHERE memberid = ?"; // 更新權限
     $stmt = sqlsrv_query($conn, $sql, array($memberID)); // 執行更新

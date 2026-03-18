@@ -81,6 +81,9 @@
     const sys = (el.getAttribute("data-system") || "").toUpperCase();
     const href = (el.getAttribute("href") || "").toLowerCase();
 
+    // ✅ 已被 state.js 標記為鎖住（未登入帳戶區）→ 靜默擋下，不跳轉不彈窗
+    if (feature === "locked") return "locked";
+
     // ✅ 會員中心入口（menu：帳戶那個 a）
     if (feature === "membercenter" || href.includes("/member/")) return "member";
 
@@ -108,10 +111,15 @@
     const need = getNeedFromEl(a);
     if (!need) return;
 
-    // ✅ 沒有 AuroraBusState：一律不放行（避免破洞）
+    // ✅ locked = 未登入帳戶區（state.js 已移除 href），靜默擋下不做任何事
+    if (need === "locked") {
+      e.preventDefault();
+      return;
+    }
+
+    // 沒有狀態模組時直接擋下，不顯示訊息
     if (!S()) {
       e.preventDefault();
-      alert("系統狀態模組未載入（AuroraBusState），請確認 aurorabusstate.js 已先於 aurorabusmenu.js 載入");
       return;
     }
 
@@ -120,55 +128,30 @@
     const isLogin = auth.isLogin === true;
     const type = auth.type || "guest";
 
-    // 導登入頁
-    const goLogin = () => {
-      try {
-        sessionStorage.setItem("loginRedirect", getHrefAbs(a));
-        sessionStorage.setItem("loginNeed", need);
-      } catch {}
-      location.href = S().getLoginUrl();
-    };
-
-    // ✅ 1) 未登入：只 alert，不要顯示「目前登入身分為員工/會員」這種鬼話
+    // 1) 未登入：直接鎖住，不跳任何訊息
     if (!isLogin) {
       e.preventDefault();
-
-      const msg =
-        need === "member"
-          ? "該頁面需登入會員帳號，按【確定】前往登入頁面"
-          : "該頁面需登入員工帳號，按【確定】前往登入頁面";
-
-      alert(msg);
-      goLogin();
       return;
     }
 
-    // ✅ 2) 已登入但身分不符：才用 confirm（有取消）
+    // 2) 已登入且符合身分：放行
     const ok =
       (need === "member" && type === "member") ||
       (need === "employee" && type === "employee");
 
-    if (ok) return; // 放行
+    if (ok) return;
 
+    // 3) 已登入但身分不符：直接擋住，不跳任何訊息
     e.preventDefault();
-
-    const msg =
-      need === "member"
-        ? "目前登入身分為員工，需登入會員帳號\n按【確定】前往登入頁面\n按【取消】停留在此頁面"
-        : "目前登入身分為會員，需登入員工帳號\n按【確定】前往登入頁面\n按【取消】停留在此頁面";
-
-    const go = confirm(msg);
-    if (!go) return;
-
-    // 記錄登入後回跳
-    goLogin();
+    alert("您的帳號沒有權限進入此頁面，請確認是否使用正確的入口或聯繫阿偌亞客運客服中心 (03)495-9758");
+    return;
   }
 
   function bindGates() {
     const { sideMenu } = getEls();
     if (!sideMenu) return;
 
-    // 只抓「可能需要守門」的連結
+    // 抓「可能需要守門」的連結，含無 href 的 locked 帳戶入口
     const links = qsa("a[data-feature], a[data-system], a[href]", sideMenu)
       .filter(a => !!getNeedFromEl(a));
 
