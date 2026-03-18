@@ -144,6 +144,18 @@
 .aurorabuspage .busnews{ color: blue; font-weight: 900; }
 .aurorabuspage .busnews:hover{ text-decoration: underline; }
 
+.aurorabuspage .news-table tbody a,
+.aurorabuspage .news-table tbody a:visited{
+  color: inherit;
+  font-weight: inherit;
+  text-decoration: none;
+}
+
+.aurorabuspage .news-table tbody a:hover,
+.aurorabuspage .news-table tbody a:focus-visible{
+  text-decoration: underline;
+}
+
 /* --------------------------------------------------------------------------
    首頁客運簡介
    -------------------------------------------------------------------------- */
