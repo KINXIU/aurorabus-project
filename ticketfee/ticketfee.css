@@ -1,68 +1,123 @@
 /* ==========================================================================
    ticketfee.css
-   模組：票價資訊頁（ticketfee.html）
-   作用範圍：.page-ticketfee（頁面骨架）與 .ticketfee（內容容器）
-   排序原則：由上到下（骨架 → 容器 → 行列 → RWD）
+   模組：ticketfee（ticketfee.html）
+   作用範圍：.ticketfeepage
    ========================================================================== */
 
-/* --------------------------------------------------------------------------
-   頁面骨架：讓內容區塊水平垂直置中
-   -------------------------------------------------------------------------- */
-.page-ticketfee main{
+.ticketfeepage main{
+  padding: 18px 24px 34px;
+}
+
+.ticketfeepage .ticket-main{
   display: flex;
   justify-content: center;
-  align-items: center;
 }
 
-/* --------------------------------------------------------------------------
-   內容容器：控制寬度 + 置中
-   -------------------------------------------------------------------------- */
-.ticketfee{
-  width: min(900px, 92vw);
+.ticketfeepage .ticket-wrap{
+  width: min(1100px, 92%);
+}
+
+.ticketfeepage .ticketfee-title{
+  margin: 8px 0 18px;
+  padding-left: 10px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  text-align: left;
+}
+
+.ticketfeepage .ticket-card{
+  border-radius: 18px;
+  padding: 22px 22px 26px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.ticketfeepage .ticketfee{
+  width: 100%;
+  max-width: 960px;
   margin: 0 auto;
-  padding: 24px 0 24px;
+  min-width: 0;
 }
 
-/* --------------------------------------------------------------------------
-   單段資訊：左標籤 / 右內容（整段置中）
-   -------------------------------------------------------------------------- */
-.fee-row{
-  display: grid;
-  grid-template-columns: 160px minmax(0, 680px);
-  gap: 24px;
-
-  justify-content: center;
-  margin: 34px 0;
+.ticketfeepage .ticketfee-pdf{
+  display: block;
+  width: 100%;
+  height: 920px;
+  border: none;
+  border-radius: 18px;
+  background: rgba(255,255,255,.85);
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
 }
 
-/* 左側標籤 */
-.fee-label{
+.ticketfeepage .ticketfee-error{
   text-align: center;
-  font-size: 30px;
-  color: purple;
-  font-weight: 800;
-}
-
-/* 右側文字內容 */
-.fee-text{
-  text-align: center;
+  color: black;
   font-size: 25px;
-  color: brown;
-  white-space: pre-wrap;
+  font-weight: 900;
+  padding: 22px 12px;
+  background: rgba(255,255,255,.6);
+  border-radius: 18px;
 }
 
-/* --------------------------------------------------------------------------
-   RWD
-   -------------------------------------------------------------------------- */
+.ticketfeepage .ticketfee-download{
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.ticketfeepage .ticketfee-download-link{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, yellowgreen, yellow);
+  color: purple;
+  font-size: 25px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 8px 16px rgba(0,0,0,.18);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.ticketfeepage .ticketfee-download-link:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(0,0,0,.22);
+  opacity: .95;
+}
+
+.ticketfeepage .ticketfee-download-link:active{
+  transform: translateY(0);
+}
+
 @media (max-width: 720px){
-  .fee-row{
-    grid-template-columns: 1fr;
-    gap: 12px;
-    margin: 22px 0;
+  .ticketfeepage main{
+    padding: 14px 14px 26px;
   }
 
-  .fee-label,
-  .fee-text{
+  .ticketfeepage .ticketfee-title{
+    font-size: 36px;
     text-align: center;
+    padding-left: 0;
+  }
+
+  .ticketfeepage .ticket-card{
+    padding: 16px 14px 20px;
+  }
+
+  .ticketfeepage .ticketfee-pdf{
+    height: 72vh;
+    min-height: 520px;
+  }
+
+  .ticketfeepage .ticketfee-download-link{
+    width: 100%;
+    max-width: 320px;
+    font-size: 20px;
   }
 }

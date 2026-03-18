@@ -8,11 +8,14 @@
   <link rel="stylesheet" href="aurorabuspublic.css">
   <link rel="stylesheet" href="aurorabus.css">
 
+  <script src="aurorabusstate.js" defer></script>
+  <script src="aurorabusgoback.js" defer></script>
   <script src="aurorabusmenu.js" defer></script>
   <script src="busnews/busnews.js" defer></script>
+  <script src="introduction/introduction.js" defer></script>
 </head>
 
-<body class="aurorabuspage">
+<body class="aurorabuspage" data-page="home" data-level="1"> <!--首頁為第一級-->
 <!-- ==========================================================================
      [A 模組資訊]
      檔案：aurorabus.html
@@ -31,22 +34,37 @@
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
 
     <nav class="side-menu__nav" aria-label="主選單">
+      <img src="輔助檔案/html圖片素材/auroralogo.png" class="menu-logo" alt="logo">
       <a href="aurorabus.html">首頁</a>
       <a href="timeseatch/timeseatch.html">時刻查詢</a>
       <a href="ticketseatch/ticketseatch.html">票價查詢</a>
 
       <div id="routeGroup" class="menu-group">
-        <button id="routeToggle" type="button" aria-expanded="false">路線</button>
+        <button id="routeToggle" type="button" aria-expanded="false">路線查詢</button>
         <ul id="routeSub" aria-label="路線子選單">
-          <li><a href="/routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
-          <li><a href="/routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
-          <li><a href="/routeseatch/routeseatch.html?area=HWAS&style=highway">國道客運</a></li>
+          <li><a href="routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="routeseatch/routeseatch.html?area=FB&style=freeway">國道客運</a></li>
         </ul>
       </div>
       <a href="lostfind/lostfind.html">失物招領</a>
       <a href="busnews/busnews.html">公告資訊</a>
       <a href="mainsta/mainsta.html">場站據點</a>
       <a href="ticketfee/ticketfee.html">收費標準</a>
+      <a href="introduction/introduction.html">客運簡介</a>
+      <a href="scope/scope.html">營運範圍</a>
+      <a href="ABN/ABN.html">客運須知</a>
+      <a href="APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">客運企業系統</a> 
+      <a href="AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a> 
+      <a href="AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a> 
+      <a href="login/login.html" id="btnlogin">登入/註冊</a>
+      <button id="btnlogout" type="button">登出</button>
+      <a href="member/member.html" id="menumemberentry" data-feature="memberCenter" aria-label="會員管理">
+        <div class="menu-account">
+          <img src="輔助檔案/account/guest.png" id="menuaccountimg" class="menu-accountimg" alt="accountimg">
+            <span id="menuaccount" class="menu-accounttext">訪客</span>
+        </div>
+      </a>
     </nav>
   </aside>
 
@@ -70,14 +88,28 @@
         <a href="lostfind/lostfind.html" class="btn">失物招領</a>
         <a href="mainsta/mainsta.html" class="btn">場站據點</a>
         <a href="ticketfee/ticketfee.html" class="btn">收費標準</a>
+        <a href="scope/scope.html" class="btn">營運範圍</a>
+        <a href="ABN/ABN.html" class="btn">客運須知</a>
+        <a href="AHPTTS/AHPTTS.html" class="btn" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a>
+        <a href="AHPTTBI/AHPTTBI.html" class="btn" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a>
       </section>
 
       <section class="busrouteseatch">
-        <a href="/routeseatch/routeseatch.html?area=NTP&style=city" class="route-btn">新北<br>市區公車</a>
-        <a href="/routeseatch/routeseatch.html?area=TY&style=city" class="route-btn">桃園<br>市區公車</a>
-        <a href="/routeseatch/routeseatch.html?area=HWAS&style=highway" class="route-btn">國道<br>客運</a>
+        <a href="routeseatch/routeseatch.html?area=NTP&style=city" class="route-btn">新北<br>市區公車</a>
+        <a href="routeseatch/routeseatch.html?area=TY&style=city" class="route-btn">桃園<br>市區公車</a>
+        <a href="routeseatch/routeseatch.html?area=FB&style=freeway" class="route-btn">國道<br>客運</a>
       </section>
 
+      <section class="home-introduction">
+        <h2 class="section-title">客運簡介</h2>
+          <div class="home-introduction-card">
+            <div id="homeIntroductionText" class="home-introduction-text">客運簡介載入中...</div>
+          </div>
+          <div class="home-introduction-more">
+            <a href="introduction/introduction.html" class="home-introduction-link">完整簡介</a>
+          </div>
+      </section>
+      
       <section class="news">
         <h2 class="section-title">公告資訊</h2>
         <div class="busnewstop8">
@@ -91,7 +123,6 @@
               </tr>
             </thead>
             <tbody id="newsBodytop8"></tbody>
-<!-- [E 資料注入] busnews.js：在 #newsBodytop8 動態產生首頁公告 Top（tr/td） -->
           </table>
         </div>
         <div class="news-more">

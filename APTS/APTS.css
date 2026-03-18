@@ -1,0 +1,49 @@
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：APTS.css
+用途：APTS.html（企業管理系統入口頁）之頁面主視覺排版與文字樣式
+作用範圍：
+- .APTSpagetitlewrap：Logo + 標題橫向置中排列
+- .APTStitlelogo：Logo 尺寸限制與等比縮放
+- .APTS-title / .APTS-text：標題與提示文字樣式
+概略流程：
+1) HTML 以 .APTSpagetitlewrap 包住 logo 與 h1
+2) 本檔提供 flex 置中、間距與字級色彩
+========================================================================== */
+
+.APTStitlelogo{
+  max-width: 150px;
+  max-height: 90px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.APTSpagetitlewrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 40px;
+  text-align: center;
+}
+
+.APTS-title{
+  font-size: 50px;
+  color: blue;
+  margin: 0;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.APTS-text{
+  font-size: 30px;
+  color: purple;
+  text-align: center;
+}
+.APTS-section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

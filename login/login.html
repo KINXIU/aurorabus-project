@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運登入頁面</title>
+
+  <link rel="stylesheet" href="../aurorabuspublic.css">
+  <link rel="stylesheet" href="login.css">
+  
+  <script src="../aurorabusstate.js" defer></script>
+  <script src="../aurorabusgoback.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+
+<body class="loginpage" data-page="login" data-level="2" data-parent-href="../aurorabus.html">
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：login.html
+頁面層級：第二級頁面（level=2）
+頁面定位：登入主頁（提供「會員入口 / 員工入口」切換）
+核心責任：
+- 提供登入 UI（帳號/密碼）與身份切換頁籤
+- 提供登入相關導覽（忘記密碼、註冊）
+- 提供返回上層操作（左箭頭）
+資料責任：
+- 本頁不直接連 DB、不處理驗證
+- 實際登入驗證由 login.js → login.php 負責
+========================================================================== -->
+
+<!-- ==========================================================================
+[B 公用模組] 全站外框容器（publicbackgroundcolor-bg）
+用途：
+- 套用全站背景與頁首/頁尾素材風格
+實作來源：
+- CSS：aurorabuspublic.css
+========================================================================== -->
+  <div class="publicbackgroundcolor-bg">
+
+    <!-- ==========================================================================
+    [B 公用模組] Header（gobackBtn + 頁首圖片）
+    用途：
+    - 提供返回鍵操作
+    - 顯示全站一致頁首素材
+    實作來源：
+    - JS：aurorabusgoback.js（返回規則）
+    - CSS：aurorabuspublic.css（header-wrap / header-img）
+    ========================================================================== -->
+    <header id="Header">
+      <div class="header-wrap">
+        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
+        <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
+      </div>
+    </header>
+
+    <main>
+      <!-- ==========================================================================
+      [C 本頁個別實作] 登入主內容區（login-page）
+      用途：
+      - 顯示登入標題、模板板塊、身份切換頁籤
+      - 提供登入表單（帳號/密碼）與按鈕區
+      資料綁定：
+      - login.js 讀取 #accountInput #passwordInput
+      - login.js 控制 #tabMember/#tabEmployee 與 #memberActions/#employeeActions 顯示狀態
+      ========================================================================== -->
+      <section class="login-page">
+        <div class="login-main">
+          <img src="../輔助檔案/html圖片素材/auroralogo.png" class="logintitlelogo" alt="logintitlelogo">
+          <h1 class="page-title">登入</h1>
+
+          <div class="board">
+            <div class="board-tabs" role="tablist" aria-label="登入類型切換">
+              <button id="tabMember" class="tab is-active" type="button" role="tab" aria-selected="true">
+                會員入口
+              </button>
+              <button id="tabEmployee" class="tab" type="button" role="tab" aria-selected="false">
+                員工入口
+              </button>
+            </div>
+
+            <div class="board-content">
+              <form id="loginForm" class="form" autocomplete="off">
+
+                <input class="autofill-bait" type="text" name="username" autocomplete="username">
+                <input class="autofill-bait" type="password" name="password" autocomplete="current-password">
+
+                <div class="row">
+                  <div class="label">帳號</div>
+                  <div>
+                    <input
+                      id="accountInput"
+                      class="input"
+                      type="text"
+                      inputmode="text"
+                      autocomplete="off"
+                      autocapitalize="off"
+                      spellcheck="false"
+                      name="ab_account_real"
+                      value=""
+                    >
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="label">密碼</div>
+
+                  <div class="pwd-wrap">
+                    <input id="passwordInput" class="input" type="password" autocomplete="new-password" name="ab_password_real" value="">
+                    <button id="togglePwdBtn" class="iconBtn" type="button" aria-pressed="false" aria-label="顯示或隱藏密碼">👁</button>
+                  </div>
+                </div>
+
+                <div id="memberActions" class="actions actions-3">
+                  <a href="loginforgetpassword/loginforgetpassword.html" class="btn" id="btnForgot">忘記密碼</a>
+                  <button class="btn" type="submit" id="btnLoginMember">登入</button>
+                  <a href="loginregister/loginregister.html" class="btn" id="btnRegister">註冊帳號</a>
+                </div>
+
+                <div id="employeeActions" class="actions actions-1 is-hidden">
+                  <button class="btn" type="submit" id="btnLoginEmployee">登入</button>
+                </div>
+
+                <div class="powered">Powered by <b>AURORA</b></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==========================================================================
+    [B 公用模組] Footer（頁尾圖片）
+    用途：
+    - 顯示全站一致頁尾素材
+    實作來源：
+    - CSS：aurorabuspublic.css（footer-wrap / footer-img）
+    ========================================================================== -->
+    <footer id="Footer">
+      <div class="footer-wrap">
+        <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

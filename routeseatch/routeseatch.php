@@ -1,14 +1,12 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>阿偌亞客運路線查詢</title>
-</head>
-<body>
 <?php
-// routeseatch.php
-// 匯出「路線查詢頁」所需 JSON：路線資料集 + 路線站點 + 路線公告
+/* ========================================================================== */ // 模組註解-框線
+/* [A 模組資訊] routeseatch.php | 路線查詢直送：路線資料集/站點/公告 */ // 模組註解-資訊
+/* 類型：資料輸出端點（SQL Server → PHP(導出之虛擬JSON)，直送 JS，不存實體檔） */ // 模組註解-類型
+/* 資料來源：資料庫「專題」｜資料表：dbo.[路線資料集]、dbo.[站點資訊]、dbo.[公告資訊]｜輸出 Key：路線資料集、路線站點、路線公告 */ // 模組註解-來源
+/* ========================================================================== */ // 模組註解-框線
+
+// ✅ 0. 回應格式：JSON（PHP(導出之虛擬JSON)，直送 JS，不存實體檔）
+header("Content-Type: application/json; charset=utf-8");
 
 // 1. 資料庫連線設定
 $serverName = "localhost\\SQLEXPRESS01";
@@ -21,14 +19,15 @@ $connectionInfo = [
 $conn = sqlsrv_connect($serverName, $connectionInfo);
 
 if ($conn === false) {
-    print_r(sqlsrv_errors());
-    exit("❌ 資料庫連線失敗\n");
+    echo json_encode([
+        "error" => "❌ 資料庫連線失敗",
+        "detail" => sqlsrv_errors()
+    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    exit;
 }
 
-/* =====================================================
- * 2. 路線資料集（含 tickettype + routeimg）
- *    來源：dbo.[路線資料集]
- * ===================================================== */
+// 2. SQL 查詢與資料整理
+// 2-1. 路線資料集（含 tickettype + routeimg）
 $sqlRoutes = "
     SELECT
         RTRIM(routeID) AS routeID,
@@ -48,22 +47,33 @@ $routes = [];
 $stmt = sqlsrv_query($conn, $sqlRoutes);
 
 if ($stmt === false) {
-    print_r(sqlsrv_errors());
-    exit("❌ 路線資料查詢失敗\n");
+    echo json_encode([
+        "error" => "❌ 路線資料查詢失敗",
+        "detail" => sqlsrv_errors()
+    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    exit;
 }
 
 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
-    $rid = $row["routeID"];
-    // 路線圖檔路徑（前端可直接拿來用）
-    $row["routeimg"] = "./img/routes/{$rid}.png";
+    $rid = trim((string)$row["routeID"]);
+
+    $area  = trim((string)($row["routearea"] ?? ""));
+    $style = trim((string)($row["routestyle"] ?? ""));
+
+    $folder = "";
+    if ($area === "NTP" && $style === "city")      $folder = "route/ntpcity/";
+    else if ($area === "TY" && $style === "city")  $folder = "route/tycity/";
+    else if ($area === "FB" && $style === "freeway") $folder = "route/FBfreeway/";
+    else $folder = "route/";
+
+    $row["routeimg"] = $folder . "route{$rid}.png";
+
     $routes[] = $row;
 }
+
 sqlsrv_free_stmt($stmt);
 
-/* =====================================================
- * 3. 路線站點資料（staname + keysta）
- *    來源：dbo.[站點資訊]
- * ===================================================== */
+// 2-2. 路線站點資料（staname + keysta）
 $sqlStops = "
     SELECT
         RTRIM(routeID) AS routeID,
@@ -82,19 +92,30 @@ $stops = [];
 $stmt = sqlsrv_query($conn, $sqlStops);
 
 if ($stmt === false) {
-    print_r(sqlsrv_errors());
-    exit("❌ 站點資料查詢失敗\n");
+    echo json_encode([
+        "error" => "❌ 站點資料查詢失敗",
+        "detail" => sqlsrv_errors()
+    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    exit;
 }
 
 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
+    $row["routeID"] = trim((string)($row["routeID"] ?? ""));
+
+    $k = $row["keysta"];
+    if ($k === null) {
+        $row["keysta"] = null;
+    } else {
+        $k = trim((string)$k);
+        $row["keysta"] = ($k === "" ? null : (int)$k);
+    }
+
     $stops[] = $row;
 }
+
 sqlsrv_free_stmt($stmt);
 
-/* =====================================================
- * 4. 路線公告（relat = routeID）
- *    來源：dbo.[公告資訊] + dbo.[路線資料集]
- * ===================================================== */
+// 2-3. 路線公告（relat = routeID）
 $sqlNews = "
     SELECT
         n.newsID,
@@ -112,38 +133,27 @@ $routeNews = [];
 $stmt = sqlsrv_query($conn, $sqlNews);
 
 if ($stmt === false) {
-    print_r(sqlsrv_errors());
-    exit("❌ 路線公告資料查詢失敗\n");
+    echo json_encode([
+        "error" => "❌ 路線公告資料查詢失敗",
+        "detail" => sqlsrv_errors()
+    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    exit;
 }
 
 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $routeNews[] = $row;
 }
-sqlsrv_free_stmt($stmt);
 
-// 關閉連線
+sqlsrv_free_stmt($stmt);
 sqlsrv_close($conn);
 
-/* =====================================================
- * 5. 組成總 JSON 並寫入 routeseatch.json
- * ===================================================== */
+// 3. 組成回傳結構（PHP(導出之虛擬JSON)）
 $result = [
     "路線資料集" => $routes,
     "路線站點"   => $stops,
     "路線公告"   => $routeNews
 ];
 
-$filePath = __DIR__ . "/routeseatch.json";
-
-file_put_contents(
-    $filePath,
-    json_encode($result, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT)
-);
-
-echo "✅ 路線查詢 JSON 已輸出：{$filePath}\n";
-echo "📄 路線數量：" . count($routes)    . "\n";
-echo "📄 站點筆數：" . count($stops)     . "\n";
-echo "📄 路線公告筆數：" . count($routeNews) . "\n";
+// 4. 輸出回應（header + json_encode）
+echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
 ?>
-</body>
-</html>

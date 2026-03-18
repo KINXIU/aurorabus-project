@@ -6,61 +6,117 @@
   <title>阿偌亞客運公告詳情</title>
 
   <link rel="stylesheet" href="../../aurorabuspublic.css">
-  <link rel="stylesheet" href="../busnews.css">
+  <link rel="stylesheet" href="busnewssingle.css">
 
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
   <script src="../../aurorabusmenu.js" defer></script>
   <script src="busnewssingle.js" defer></script>
 </head>
 
-<body class="busnewssinglepage">
+<body class="busnewssinglepage" data-level="3" data-parent-href="../busnews.html">
 <!-- ==========================================================================
-     [A 模組資訊]
-     檔案：busnewssingle.html
-     模組：公告資訊－單筆詳情頁
-     作用範圍：.busnewssinglepage
-     原則：僅重寫註解為一致的「模組化註解」；不改動任何 HTML 結構 / 連結 / 文字 / ID / class / 屬性
-     ========================================================================== -->
+[A 模組資訊]
+檔案名稱：busnewssingle.html
+頁面層級：第三級頁面（父層：busnews.html）
+頁面用途：公告資訊單筆詳情顯示頁
+頁面責任：
+- 提供公告詳情的欄位結構（編號、日期、相關、摘要、詳細資訊）
+- 提供返回公告列表的入口
+資料來源：
+- busnewssingle.js 解析 URL hash 取得公告編號
+- busnewssingle.js 讀取 busnews.php 的 JSON 後填入對應欄位
+========================================================================== -->
 
-
-<!-- [B 公用 UI] Overlay：遮罩層（選單開啟時阻擋背景操作；點擊可關閉） -->
+  <!-- ==========================================================================
+  [B 公用模組] Overlay 遮罩層
+  用途：側邊選單開啟時阻擋背景操作；點擊遮罩可關閉選單
+  實作來源：
+  - JS：aurorabusmenu.js
+  - CSS：aurorabuspublic.css
+  ========================================================================== -->
   <div id="overlay" class="overlay" aria-hidden="true"></div>
 
-
-<!-- [B 公用 UI] SideMenu：右側滑入式選單（由 aurorabusmenu.js 控制開/關/鎖捲動） -->
+  <!-- ==========================================================================
+  [B 公用模組] SideMenu 側邊選單
+  用途：提供全站導覽；顯示登入/帳號資訊；提供登出按鈕
+  實作來源：
+  - 行為控制：aurorabusmenu.js
+  - 登入狀態：aurorabusstate.js
+  - 樣式：aurorabuspublic.css
+  ========================================================================== -->
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
     <nav class="side-menu__nav" aria-label="主選單">
+      <img src="../../輔助檔案/html圖片素材/auroralogo.png" class="menu-logo" alt="logo">
       <a href="../../aurorabus.html">首頁</a>
       <a href="../../timeseatch/timeseatch.html">時刻查詢</a>
       <a href="../../ticketseatch/ticketseatch.html">票價查詢</a>
       <div id="routeGroup" class="menu-group">
-        <button id="routeToggle" type="button" aria-expanded="false">路線</button>
+        <button id="routeToggle" type="button" aria-expanded="false">路線查詢</button>
         <ul id="routeSub" aria-label="路線子選單">
-          <li><a href="/routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
-          <li><a href="/routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
-          <li><a href="/routeseatch/routeseatch.html?area=HWAS&style=highway">國道客運</a></li>
+          <li><a href="../../routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="../../routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="../../routeseatch/routeseatch.html?area=FB&style=freeway">國道客運</a></li>
         </ul>
       </div>
       <a href="../../lostfind/lostfind.html">失物招領</a>
       <a href="../busnews.html">公告資訊</a>
       <a href="../../mainsta/mainsta.html">場站據點</a>
       <a href="../../ticketfee/ticketfee.html">收費標準</a>
+      <a href="../../introduction/introduction.html">客運簡介</a>
+      <a href="../../scope/scope.html">營運範圍</a>
+      <a href="../../ABN/ABN.html">客運須知</a>
+      <a href="../../APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">客運企業系統</a>
+      <a href="../../AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a>
+      <a href="../../AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a>
+      <a href="../../login/login.html" id="btnlogin">登入/註冊</a>
+      <button id="btnlogout" type="button">登出</button>
+      <a href="../../member/member.html" id="menumemberentry" data-feature="memberCenter" aria-label="會員管理">
+        <div class="menu-account">
+          <img src="../../輔助檔案/account/guest.png" id="menuaccountimg" class="menu-accountimg" alt="accountimg">
+            <span id="menuaccount" class="menu-accounttext">訪客</span>
+        </div>
+      </a>
     </nav>
   </aside>
 
-
-<!-- [C 公用外框] 背景容器：全站漸層背景範圍（header + main + footer） -->
+  <!-- ==========================================================================
+  [B 公用模組] 全站背景容器
+  用途：包覆 Header / Main / Footer，提供全站背景視覺
+  實作來源：
+  - CSS：aurorabuspublic.css
+  ========================================================================== -->
   <div class="publicbackgroundcolor-bg">
 
-<!-- [C 公用外框] Header：頁首圖 + 漢堡按鈕（#menuBtn） -->
+    <!-- ==========================================================================
+    [B 公用模組] Header 頁首區
+    用途：顯示頁首圖片；提供返回鍵與選單按鈕
+    實作來源：
+    - 返回行為：aurorabusgoback.js（#gobackBtn + data-parent-href）
+    - 選單行為：aurorabusmenu.js（#menuBtn / #sideMenu / #overlay）
+    - 樣式：aurorabuspublic.css
+    ========================================================================== -->
     <header id="Header">
       <div class="header-wrap">
+        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
         <img src="../../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
         <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
       </div>
     </header>
 
-<!-- [D 頁面主內容] 本頁功能實作區（各頁 JS/CSS 在此區運作） -->
+    <!-- ==========================================================================
+    [C 本頁個別實作] 公告詳情顯示區
+    用途：
+    - 提供公告欄位顯示結構
+    - 由 JS 將資料寫入對應 DOM
+    資料寫入目標：
+    - #pageNewsId：標題顯示公告編號
+    - #vId / #vDate / #vRelat / #vSummary / #vInfo：公告內容欄位
+    實作來源：
+    - JS：busnewssingle.js（讀取資料並填入欄位）
+    - CSS：busnews.css（列表頁）、busnewssingle.css（單筆詳情頁樣式）
+    ========================================================================== -->
     <main>
       <section class="news-page">
         <h1 class="news-title page-title">公告資訊 <span id="pageNewsId" class="news-no"></span></h1>
@@ -86,10 +142,14 @@
                 <div class="k">詳細資訊</div>
                 <div id="vInfo" class="v v-info"></div>
               </div>
+              <div id="fileBlock" class="detail-full detail-files" style="display:none;">
+                <div class="k">附件下載</div>
+                <div id="vFiles" class="v v-files"></div>
+              </div>
             </div>
 
             <div class="detail-actions">
-              <a class="back-btn" href="../busnews.html">← 回公告列表</a>
+              <a class="back-btn" href="../busnews.html">回到公告列表</a>
             </div>
 
           </div>
@@ -97,12 +157,18 @@
       </section>
     </main>
 
-<!-- [C 公用外框] Footer：頁尾圖 -->
+    <!-- ==========================================================================
+    [B 公用模組] Footer 頁尾區
+    用途：顯示頁尾圖片
+    實作來源：
+    - CSS：aurorabuspublic.css
+    ========================================================================== -->
     <footer id="Footer">
       <div class="footer-wrap">
         <img src="../../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
       </div>
     </footer>
+
   </div>
 </body>
 </html>

@@ -1,0 +1,29 @@
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：AHPTTBI.css
+用途：AHPTTBI.html（國道客運訂票查詢入口頁）之主內容文字樣式
+作用範圍：.publicbackgroundcolor-bg 內的 .AHPTTBI-title / .AHPTTBI-text
+概略流程：
+1) HTML 以 publicbackgroundcolor-bg 包覆主內容
+2) 本檔針對標題與提示文字設定字級、顏色、對齊與間距
+========================================================================== */
+
+.publicbackgroundcolor-bg .AHPTTBI-title{
+  font-size: 50px;
+  color: blue;
+  padding-left: 20px;
+  text-align: left;
+  margin-top: 50px;
+}
+
+.publicbackgroundcolor-bg .AHPTTBI-text{
+  font-size: 30px;
+  color: purple;
+  text-align: center;
+  margin-top: 20px;
+}
+.publicbackgroundcolor-bg .AHPTTBI-section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}

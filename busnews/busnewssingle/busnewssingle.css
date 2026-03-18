@@ -1,144 +1,32 @@
-/* =========================
-   busnews.css
-   A) 列表頁：.busnewspage (busnews.html)
-   B) 詳情頁：.busnewsindexpage (busnewsindex.html)
-   ========================= */
+/* ========================================================================== 
+   [A 模組資訊] busnewssingle.css | 公告單筆頁樣式（busnewssingle.html）
+   功能：補強單筆頁的 grid/文字/返回按鈕樣式（若頁面未引用此檔，則不會生效）
+   作用範圍：.busnewssinglepage
+   概略流程：頁面載入 → 套用詳情 grid → 套用字級/間距 → RWD 調整
+   ========================================================================== */
 
-/* 通用：頁面標題往內縮（你說每頁都想內縮）
-   目前先套用在公告兩頁：page-title / news-title 都吃得到 */
-.page-title,
-.news-title{
+/* --------------------------------------------------------------------------
+   主要樣式（含版面骨架 / 標題 / 元件樣式）
+   -------------------------------------------------------------------------- */
+
+.busnewssinglepage .page-title,
+.busnewssinglepage .news-title{
   padding-left: 14px;
-}
-
-/* =========================================================
-   A) 列表頁 busnews.html
-   ========================================================= */
-.busnewspage main{
-  padding: 18px 24px 26px;
-}
-
-.busnewspage .page-title{
   margin: 10px 0 16px;
-  font-size: clamp(30px, 4vw, 52px);
+  font-size: 50px;
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
 }
 
-/* 公告板 */
-.busnewspage .board{
-  border-radius: 18px;
-  padding: 10px;
-  background: rgba(255,255,255,.18);
-  box-shadow: 0 16px 30px rgba(0,0,0,.18);
-}
-
-.busnewspage .board-inner{
-  border-radius: 14px;
-  padding: 22px 22px 28px;
-  background: gold;
-  min-height: 420px;
-  overflow-x: auto;
-}
-
-/* 表格 */
-.busnewspage .board-table{
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 860px;
-}
-
-.busnewspage .board-table th{
-  text-align: center;
-  padding: 10px 8px;
-  color: blue;
-  font-weight: 900;
-  font-size: 25px; /* ✅ 欄位 25px */
-}
-
-.busnewspage .board-table td{
-  padding: 10px 8px;
-  text-align: center;
-  vertical-align: middle;
-  font-size: 25px; /* ✅ 內容 25px */
-  color: orangered;
+.busnewssinglepage .page-title .news-no,
+.busnewssinglepage .news-title .news-no{
+  color: hotpink;
   font-weight: 900;
 }
 
-/* ✅ 摘要置中（你要的） */
-.busnewspage .board-table td:nth-child(4){
-  text-align: center;
-}
-
-/* 公告ID連結 */
-.busnewspage .news-id-link{
-  color: orangered;
-  font-weight: 900;
-  text-decoration: none;
-}
-.busnewspage .news-id-link:hover{ text-decoration: underline; }
-
-/* 分頁 */
-.busnewspage .news-footer{
-  margin-top: 16px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-}
-
-.busnewspage .news-count{
-  color: blue;
-  font-weight: 900;
-  font-size: 22px;
-  padding-left: 14px; /* ✅ 跟標題一致內縮 */
-}
-
-.busnewspage .pager{
-  display: flex;
-  gap: 12px;
-}
-
-.busnewspage .pager-btn{
-  min-width: 120px;
-  height: 46px;
-  border: 2px solid rgba(255,255,255,.7);
-  background: rgba(255,255,255,.25);
-  border-radius: 12px;
-  cursor: pointer;
-  font-weight: 900;
-  color: blue;
-  font-size: 18px;
-}
-.busnewspage .pager-btn:disabled{
-  opacity: .4;
-  cursor: not-allowed;
-}
-
-/* RWD */
-@media (max-width: 720px){
-  .busnewspage main{ padding: 14px 14px 22px; }
-  .busnewspage .news-footer{
-    flex-direction: column;
-    align-items: flex-start;
-  }
-}
-
-
-/* =========================================================
-   B) 詳情頁 busnewssingle.html
-   ========================================================= */
 .busnewssinglepage main{
   padding: 18px 24px 26px;
-}
-
-.busnewssinglepage .news-title{
-  margin: 10px 0 16px;
-  font-size: clamp(30px, 4vw, 52px);
-  font-weight: 900;
-  color: blue;
-  letter-spacing: 2px;
 }
 
 .busnewssinglepage .board{
@@ -151,11 +39,11 @@
 .busnewssinglepage .board-inner{
   border-radius: 14px;
   padding: 22px 22px 28px;
-  background: gold;
+  background: antiquewhite;
   min-height: 420px;
+  overflow-x: auto;
 }
 
-/* 左欄/右欄：同列對齊 + 置中 + 必要時換行 */
 .busnewssinglepage .news-detail-grid{
   width: min(980px, 92vw);
   margin: 0 auto;
@@ -164,7 +52,6 @@
   column-gap: 26px;
   row-gap: 14px;
   padding: 18px 6px;
-  overflow-x: auto;
 }
 
 .busnewssinglepage .detail-left,
@@ -175,7 +62,7 @@
 }
 
 .busnewssinglepage .detail-left .k{
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 900;
   color: blue;
   text-align: center;
@@ -186,7 +73,7 @@
 }
 
 .busnewssinglepage .detail-right .v{
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 900;
   color: orangered;
   text-align: center;
@@ -196,7 +83,6 @@
   word-break: break-word;
 }
 
-/* 詳細資訊：跨兩欄 */
 .busnewssinglepage .detail-full{
   grid-column: 1 / -1;
   margin-top: 10px;
@@ -206,7 +92,7 @@
 }
 
 .busnewssinglepage .detail-full .k{
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 900;
   color: blue;
   text-align: center;
@@ -214,7 +100,7 @@
 
 .busnewssinglepage .v-info{
   width: min(860px, 92vw);
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 900;
   color: orangered;
   text-align: center;
@@ -223,7 +109,6 @@
   word-break: break-word;
 }
 
-/* 返回按鈕 */
 .busnewssinglepage .detail-actions{
   margin-top: 14px;
   display: flex;
@@ -238,12 +123,77 @@
   font-size: 20px;
   font-weight: 900;
   color: blue;
+  text-decoration: none;
 }
 .busnewssinglepage .back-btn:hover{ text-decoration: underline; }
 
+/* --------------------------------------------------------------------------
+   RWD
+   -------------------------------------------------------------------------- */
+   
 @media (max-width: 720px){
   .busnewssinglepage main{ padding: 14px 14px 22px; }
-  .busnewssinglepage .news-detail-grid{
-    grid-template-columns: 1fr;
-  }
+  .busnewssinglepage .news-detail-grid{ grid-template-columns: 1fr; }
+}
+
+/* --------------------------------------------------------------------------
+   附件下載區
+   -------------------------------------------------------------------------- */
+
+.busnewssinglepage .detail-files{
+  justify-items: center;
+}
+
+.busnewssinglepage .v-files{
+  width: min(860px, 92vw);
+  display: grid;
+  gap: 18px;
+  justify-items: center;
+}
+
+.busnewssinglepage .file-item{
+  width: min(720px, 100%);
+  padding: 22px 18px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.55);
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+}
+
+.busnewssinglepage .file-name{
+  font-size: 25px;
+  font-weight: 900;
+  color: orangered;
+  line-height: 1.6;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.busnewssinglepage .file-link{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, yellowgreen, yellow);
+  color: purple;
+  font-size: 20px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 8px 16px rgba(0,0,0,.18);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.busnewssinglepage .file-link:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(0,0,0,.22);
+  opacity: .95;
+}
+
+.busnewssinglepage .file-link:active{
+  transform: translateY(0);
 }

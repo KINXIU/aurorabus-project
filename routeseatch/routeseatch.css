@@ -1,112 +1,127 @@
 /* ==========================================================================
    routeseatch.css
-   模組：路線查詢（routeseatch.html）
+   模組：routeseatch（routeseatch.html）
    作用範圍：.routeseatchpage
-   排序原則：由上到下（骨架 → 標題 → 看板 → 分區 → 動態按鈕）
+   排序原則：由上到下（骨架 → 標題 → 主要元件 → 資料顯示格式 → RWD）
    ========================================================================== */
 
-/* 版面骨架：主內容容器 */
-.routeseatchpage .routeseatch-main{
+/* --------------------------------------------------------------------------
+   主要樣式（含版面骨架 / 標題 / 元件樣式）
+   -------------------------------------------------------------------------- */
+.routeseatchpage .route-main{
   padding: 18px 24px 40px;
 }
 
-/* 標題（主標 + 副標） */
 .routeseatchpage .page-title{
-  padding-left: 160px;
+  margin: 8px 0 14px;
+  padding-left: 100px;
   font-size: 50px;
   font-weight: 900;
   color: blue;
+  letter-spacing: 2px;
+  line-height: 1.1;
 }
 
 .routeseatchpage .page-subtitle{
-  color: hotpink;
-  margin-left: 20px;
+  margin-left: 14px;
   font-size: 50px;
+  font-weight: 900;
+  color: hotpink;
 }
 
-/* 看板（木板區） */
-.route-board{
+.routeseatchpage .route-board{
   margin: 16px auto 0;
-  width: min(900px, 92%);
-  background-color: gold;
+  width: min(1100px, 92%);
+  background: gold;
   border-radius: 18px;
   padding: 24px 20px 30px;
   box-shadow: 0 14px 28px rgba(0,0,0,.25);
 }
 
-/* 上 / 下半區：左側分類編號 + 右側路線容器 */
-.board-half{
+.routeseatchpage .board-half.top{
   display: grid;
-  grid-template-columns: 60px 1fr;
-  row-gap: 26px;
-  align-items: center;
+  grid-template-columns: 70px 1fr;
+  column-gap: 14px;
+  row-gap: 22px;
+  align-items: start;
 }
 
-.board-half.top{
-  min-height: 240px;
-}
-
-.board-half.bottom{
-  min-height: 380px;
-  position: relative;
-}
-
-/* 中分隔線 */
-.board-divider{
-  height: 2px;
-  margin: 18px 0;
-  background: rgba(0,0,0,.25);
-}
-
-/* 左側分類（1~9） */
-.category{
-  font-size: 42px;
+.routeseatchpage .category{
+  font-size: 45px;
   font-weight: 900;
   color: blue;
   text-align: center;
+  line-height: 1;
+  padding-top: 6px;
 }
 
-/* 右側容器：JS 動態塞入路線按鈕 */
-.route-slot{
-  grid-column: 2;
+.routeseatchpage .route-slot{
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
-  align-items: flex-start;
+  align-items: center;
+  justify-content: flex-start;
+
+  min-height: 56px;
+  padding: 6px 6px;
 }
 
-/* 路線按鈕（JS 產生） */
-.route-btn{
-  min-width: 68px;
-  height: 44px;
-  padding: 10px 18px;
-  font-size: 26px;
-  font-weight: 900;
-  color: red;
-  background: rgba(255,255,255,.65);
-  border-radius: 12px;
-  border: 2px solid rgba(255,255,255,.9);
-  cursor: pointer;
-
-  display: flex;
+.routeseatchpage .route-btn{
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-}
 
-/* 站點簡圖 / 其他子功能按鈕（若有） */
-.routeseatchpage .subtitle-btn{
-  margin-left: 10px;
-  padding: 6px 10px;
-  border-radius: 10px;
+  min-height: 50px;
+  padding: 10px 18px;
+
+  border-radius: 12px;
   border: 2px solid rgba(255,255,255,.9);
   background: rgba(255,255,255,.65);
+
+  font-size: 30px;
   font-weight: 900;
-  color: purple;
+  color: red;
+
   cursor: pointer;
+  user-select: none;
+
+  transition: transform .1s ease, background-color .1s ease;
 }
 
-/* 互動：hover 提升對比 */
-.route-btn:hover,
-.subtitle-btn:hover{
+.routeseatchpage .route-btn:hover{
   background: rgba(255,255,255,.9);
+}
+
+.routeseatchpage .route-btn:active{
+  transform: scale(.95);
+}
+
+@media (max-width: 720px){
+  .routeseatchpage .route-main{
+    padding: 14px 14px 34px;
+  }
+
+  .routeseatchpage .page-title{
+    padding-left: 18px;
+    font-size: 40px;
+  }
+
+  .routeseatchpage .page-subtitle{
+    font-size: 40px;
+  }
+
+  .routeseatchpage .board-half.top{
+    grid-template-columns: 56px 1fr;
+    row-gap: 16px;
+  }
+
+  .routeseatchpage .category{
+    font-size: 34px;
+  }
+
+  .routeseatchpage .route-btn{
+    font-size: 24px;
+    min-height: 46px;
+    padding: 8px 14px;
+  }
 }

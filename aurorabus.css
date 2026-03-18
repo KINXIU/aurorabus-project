@@ -1,13 +1,18 @@
 /* ==========================================================================
    aurorabus.css
-   模組：首頁（aurorabus.html）
-   作用範圍：.aurorabuspage
-   排序原則：由上到下（骨架 → 功能入口 → 路線圓鈕 → 公告 → 外部連結 → RWD）
+   模組：aurorabus（全站）
+   作用範圍：.page
+   排序原則：由上到下（骨架 → 標題 → 主要元件 → 資料顯示格式 → RWD）
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   首頁：main 版面
+   主要樣式（含版面骨架 / 標題 / 元件樣式）
    -------------------------------------------------------------------------- */
+
+.aurorabuspage .goback-btn{  /* 首頁不應出現返回鍵 */
+  display: none;
+}
+
 .aurorabuspage main{
   max-width: 1280px;
   width: 100%;
@@ -15,9 +20,7 @@
   padding: 18px 24px 40px;
 }
 
-/* --------------------------------------------------------------------------
-   五顆功能按鈕（上方入口）
-   -------------------------------------------------------------------------- */
+
 .aurorabuspage .busfunctions{
   display: flex;
   justify-content: center;
@@ -35,7 +38,7 @@
 
   color: purple;
   font-weight: 900;
-  font-size: 20px;
+  font-size: 36px;
   letter-spacing: 1px;
 
   padding: 12px 20px;
@@ -48,9 +51,7 @@
 
 .aurorabuspage .btn:active{ transform: scale(0.95); }
 
-/* --------------------------------------------------------------------------
-   三顆圓鈕（路線查詢入口）
-   -------------------------------------------------------------------------- */
+
 .aurorabuspage .busrouteseatch{
   display: flex;
   justify-content: center;
@@ -69,7 +70,7 @@
   text-align: center;
 
   font-weight: 900;
-  font-size: 33px;
+  font-size: 36px;
   line-height: 1.35;
 
   color: purple;
@@ -83,9 +84,7 @@
 
 .aurorabuspage .route-btn:active{ transform: scale(0.95); }
 
-/* --------------------------------------------------------------------------
-   區塊標題：公告 / 外部連結
-   -------------------------------------------------------------------------- */
+
 .aurorabuspage .section-title,
 .aurorabuspage .externallinks{
   margin: 0 0 10px 0;
@@ -94,9 +93,7 @@
   color: blue;
 }
 
-/* --------------------------------------------------------------------------
-   公告表（首頁 Top8）
-   -------------------------------------------------------------------------- */
+
 .aurorabuspage .busnewstop8{
   background: rgba(255,255,255,.80);
   border-radius: 16px;
@@ -113,14 +110,15 @@
 }
 
 .aurorabuspage .news-table thead th{
-  font-size: 25px;
+  font-size: 30px;
   color: blue;
   font-weight: 900;
   text-align: center;
 }
 
+
 .aurorabuspage .news-table tbody td{
-  font-size: 25px;
+  font-size: 30px;
   color: red;
   font-weight: 900;
   text-align: center;
@@ -133,14 +131,13 @@
   vertical-align: middle;
 }
 
-/* 摘要欄：置中 */
+
 .aurorabuspage .news-table tbody td:nth-child(4){ text-align: center; }
 
-/* 更多公告 */
 .aurorabuspage .news-more{
   margin-top: 10px;
   display: flex;
-  font-size: 20px;
+  font-size: 25px;
   justify-content: flex-end;
 }
 
@@ -148,8 +145,48 @@
 .aurorabuspage .busnews:hover{ text-decoration: underline; }
 
 /* --------------------------------------------------------------------------
-   相關連結（外部網站）
+   首頁客運簡介
    -------------------------------------------------------------------------- */
+.aurorabuspage .home-introduction{
+  margin-top: 24px;
+}
+
+.aurorabuspage .home-introduction-card{
+  background: rgba(255,255,255,.80);
+  border-radius: 16px;
+  box-shadow: 0 10px 20px rgba(0,0,0,.14);
+  padding: 14px 16px;
+}
+
+.aurorabuspage .home-introduction-text{
+  font-size: 30px;
+  color: red;
+  font-weight: 900;
+  line-height: 1.9;
+  white-space: pre-wrap;
+  word-break: break-word;
+  text-align: left;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.aurorabuspage .home-introduction-more{
+  margin-top: 10px;
+  display: flex;
+  justify-content: flex-end;
+  font-size: 25px;
+}
+
+.aurorabuspage .home-introduction-link{
+  color: blue;
+  font-weight: 900;
+}
+
+.aurorabuspage .home-introduction-link:hover{
+  text-decoration: underline;
+}
+
+
 .aurorabuspage .links{ margin-top: 24px; }
 
 .aurorabuspage .links-container{
@@ -176,9 +213,9 @@
   place-items: center;
   text-align: center;
 
-  font-size: 18px;
+  font-size: 25px;
   color: green;
-  font-weight: 750;
+  font-weight: 900;
 
   transition: transform .12s ease;
 }
@@ -191,6 +228,10 @@
 @media (max-width: 720px){
   .aurorabuspage main{ padding: 14px 14px 34px; }
   .aurorabuspage .busrouteseatch{ gap: 18px; }
-  .aurorabuspage .route-btn{ width: 140px; height: 140px; font-size: 26px; }
+  .aurorabuspage .route-btn{ width: 140px; height: 140px; font-size: 25px; }
   .aurorabuspage .links-container{ grid-template-columns: 1fr; }
+  .aurorabuspage .home-introduction-text{
+    font-size: 15px;
+    line-height: 1.8;
+  }
 }

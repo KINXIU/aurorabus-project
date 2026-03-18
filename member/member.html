@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運會員管理</title>
+
+  <link rel="stylesheet" href="../aurorabuspublic.css">
+  <link rel="stylesheet" href="member.css">
+
+  <script src="../aurorabusstate.js" defer></script>
+  <script src="../aurorabusgoback.js" defer></script>
+  <script src="../aurorabusmenu.js" defer></script>
+  <script src="member.js" defer></script>
+  <script src="memberphotodisplay.js" defer></script>
+
+</head>
+
+<body class="memberpage" data-level="2" data-parent-href="../aurorabus.html">
+<!-- ==========================================================================
+     [A 模組資訊]
+     檔案：member.html
+     模組：會員資訊（會員管理）
+     作用範圍：.memberpage
+     原則：本頁 CSS 永遠只鎖 .memberpage；JS 負責互動與 alert；PHP 僅回 JSON 訊息
+     ========================================================================== -->
+
+  <!-- [B 公用 UI] Overlay：遮罩層 -->
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <!-- [B 公用 UI] SideMenu：右側滑入式選單 -->
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
+
+    <nav class="side-menu__nav" aria-label="主選單">
+      <img src="../輔助檔案/html圖片素材/auroralogo.png" class="menu-logo" alt="logo">
+      <a href="../aurorabus.html">首頁</a>
+      <a href="../timeseatch/timeseatch.html">時刻查詢</a>
+      <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
+
+      <div id="routeGroup" class="menu-group">
+        <button id="routeToggle" type="button" aria-expanded="false">路線查詢</button>
+        <ul id="routeSub" aria-label="路線子選單">
+          <li><a href="../routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=FB&style=highway">國道客運</a></li>
+        </ul>
+      </div>
+
+      <a href="../lostfind/lostfind.html">失物招領</a>
+      <a href="../busnews/busnews.html">公告資訊</a>
+      <a href="../mainsta/mainsta.html">場站據點</a>
+      <a href="../ticketfee/ticketfee.html">收費標準</a>
+      <a href="../introduction/introduction.html">客運簡介</a>
+      <a href="../scope/scope.html">營運範圍</a>
+      <a href="../ABN/ABN.html">客運須知</a>
+      <a href="../APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">客運企業系統</a>
+      <a href="../AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a>
+      <a href="../AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a>
+      <a href="../login/login.html" id="btnlogin">登入/註冊</a>
+      <button id="btnlogout" type="button">登出</button>
+      <a href="../member/member.html" id="menumemberentry" data-feature="memberCenter" aria-label="會員管理">
+        <div class="menu-account">
+          <img src="../輔助檔案/account/guest.png" id="menuaccountimg" class="menu-accountimg" alt="accountimg">
+            <span id="menuaccount" class="menu-accounttext">訪客</span>
+        </div>
+      </a>
+    </nav>
+  </aside>
+
+  <!-- [C 公用外框] 背景容器 -->
+  <div class="publicbackgroundcolor-bg">
+
+    <!-- [C 公用外框] Header -->
+    <header id="Header">
+      <div class="header-wrap">
+        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
+        <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
+      </div>
+    </header>
+
+    <!-- [D 頁面主內容] -->
+    <main class="member-main">
+      <h1 class="page-title">
+        會員管理 <span id="memberTitleName" class="page-subtitle">user</span>
+      </h1>
+
+      <!-- 右上角大頭貼（點擊預覽全清） -->
+      <button id="btnAvatarPreview" class="avatar-float" type="button" aria-label="查看大頭貼">
+        <img id="memberAvatar" class="avatar-img" src="../輔助檔案/account/member/null.png" alt="會員大頭貼">
+      </button>
+
+      <section class="member-board" aria-label="會員資訊面板">
+        <div class="board-grid">
+          <!-- 左：欄位 -->
+          <section class="member-fields" aria-label="會員基本資料">
+            <div class="field">
+              <div class="label">帳戶名稱</div>
+              <input id="memberName" class="input" type="text" value="user" disabled>
+            </div>
+
+            <div class="field">
+              <div class="label">生日</div>
+              <input id="memberBirthday" class="input" type="text" value="2000/01/01" disabled>
+            </div>
+
+            <div class="field">
+              <div class="label">性別</div>
+              <div class="select-wrap">
+                <select id="memberSex" class="select" disabled>
+                  <option value="男">男</option>
+                  <option value="女">女</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="label">電子信箱</div>
+              <input id="memberEmail" class="input input-email" type="text" value="user457@gmail.com" disabled>
+            </div>
+          </section>
+
+          <!-- 右：操作 -->
+          <aside class="member-actions" aria-label="帳戶操作">
+            <button id="btnChangePwd" class="action-btn" type="button" disabled>變更密碼</button>
+            <button id="btnChangeAvatar" class="action-btn" type="button" disabled>變更大頭貼</button>
+            <button id="btnDisableAccount" class="action-btn" type="button" disabled>停用帳戶</button>
+            <button id="btnDeleteAccount" class="action-btn" type="button" disabled>刪除帳戶</button>
+          </aside>
+        </div>
+
+        <!-- 下方規則說明 -->
+        <section class="member-note" aria-label="注意事項">
+          <ol class="note-list">
+            <li>停用或刪除帳戶須輸入密碼方可停用/刪除帳戶</li>
+            <li>變更電子信箱/密碼皆須輸入原密碼後方可變更電子信箱/密碼</li>
+          </ol>
+        </section>
+
+        <!-- 底部：儲存 / 編輯 -->
+        <div class="member-bottom">
+          <button id="btnSave" class="bottom-btn" type="button" disabled>儲存資訊</button>
+          <button id="btnEdit" class="bottom-btn" type="button">編輯資訊</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- [C 公用外框] Footer -->
+    <footer id="Footer">
+      <div class="footer-wrap">
+        <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- [E Modal] 大頭貼全清預覽（點空白 / X 關閉；JS 控制顯示） -->
+  <div id="avatarPreviewModal" class="m-modal is-hidden" aria-hidden="true">
+    <div class="m-backdrop" data-close="avatarPreview"></div>
+    <div class="m-card" role="dialog" aria-label="大頭貼預覽">
+      <button id="btnCloseAvatarPreview" class="m-close" type="button" aria-label="關閉">✕</button>
+      <div class="m-body">
+        <img id="avatarPreviewImg" class="m-avatar" src="../輔助檔案/account/member/null.png" alt="大頭貼全清預覽">
+      </div>
+    </div>
+  </div>
+
+  <!-- [E Modal] 大頭貼變更/裁切（70x70 區塊；JS 控制顯示） -->
+  <div id="avatarEditModal" class="m-modal is-hidden" aria-hidden="true">
+    <div class="m-backdrop" data-close="avatarEdit"></div>
+    <div class="m-card" role="dialog" aria-label="大頭貼變更">
+      <button id="btnCloseAvatarEdit" class="m-close" type="button" aria-label="關閉">✕</button>
+
+      <div class="m-body">
+        <div class="crop-wrap" aria-label="裁切預覽區">
+          <div class="crop-box">
+            <img id="avatarCropImg" class="crop-img" src="../輔助檔案/account/member/null.png" alt="裁切預覽">
+          </div>
+        </div>
+
+        <div class="crop-actions">
+          <button id="btnAvatarApply" class="crop-btn" type="button">變更圖片</button>
+
+          <label class="crop-btn file-btn" for="avatarFileInput">
+            選擇圖片
+            <input id="avatarFileInput" type="file" accept="image/png" hidden>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

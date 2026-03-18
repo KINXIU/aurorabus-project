@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運登入頁面-註冊會員帳號</title>
+
+  <link rel="stylesheet" href="../../aurorabuspublic.css">
+  <link rel="stylesheet" href="loginregister.css">
+
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
+  <script src="loginregister.js" defer></script>
+</head>
+
+<body class="loginregisterpage" data-page="loginregister" data-level="3" data-parent-href="../login.html">
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：loginregister.html
+頁面層級：第三級頁面（level=3）
+頁面定位：會員註冊頁（建立會員帳號）
+核心責任：
+- 提供註冊表單 UI（帳號/名稱/密碼/生日/郵件/性別）
+- 提供必填欄位標示（*）
+- 提供返回上層操作（左箭頭）
+資料責任：
+- 本頁只提供表單與欄位容器
+- 驗證規則與送出流程由 loginregister.js 負責
+- 註冊寫入 DB 由 loginregister.php 負責
+========================================================================== -->
+
+  <div class="publicbackgroundcolor-bg">
+    <!-- ==========================================================================
+    [B 公用模組] Header（gobackBtn + 頁首圖片）
+    用途：
+    - 提供返回鍵操作
+    - 顯示全站一致頁首素材
+    實作來源：
+    - JS：aurorabusgoback.js
+    - CSS：aurorabuspublic.css
+    ========================================================================== -->
+    <header id="Header">
+      <div class="header-wrap">
+        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
+        <img src="../../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
+      </div>
+    </header>
+
+    <main>
+      <!-- ==========================================================================
+      [C 本頁個別實作] 註冊主內容區（login-registerpage）
+      用途：
+      - 顯示註冊標題與表單模板
+      - 提供欄位 id 供 loginregister.js 綁定
+      DOM 綁定重點：
+      - #memberIdInput #memberNameInput #passwordInput #birthdayInput #emailInput #sexSelect
+      - #btnRegister 為送出按鈕
+      ========================================================================== -->
+      <section class="login-registerpage">
+        <div class="login-registermain">
+          <img src="../../輔助檔案/html圖片素材/auroralogo.png" class="logintitlelogo" alt="logintitlelogo">
+          <h1 class="page-title">註冊</h1>
+
+          <div class="board">
+            <div class="board-content">
+
+              <div class="fp-notice">
+                <p>信箱僅接受 gmail 或 yahoo 信箱</p>
+                <p>生日格式：YYYY/MM/DD（西元年）</p>
+              </div>
+
+              <form id="registerForm" class="form" autocomplete="off">
+                <input class="autofill-bait" type="text" name="username" autocomplete="username">
+                <input class="autofill-bait" type="password" name="password" autocomplete="current-password">
+
+                <div class="row">
+                  <div class="label">帳號<span class="req">*</span></div>
+                  <div>
+                    <input id="memberIdInput" class="input" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" name="memberID" value="" placeholder="6~12字半形字元">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="label">名稱<span class="req">*</span></div>
+                  <div>
+                    <input id="memberNameInput" class="input" type="text" autocomplete="off" name="membername" value="" placeholder="4~20字非特殊符號之半形字元">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="label">密碼<span class="req">*</span></div>
+                  <div>
+                    <div class="pwd-wrap">
+                      <input id="passwordInput" class="input" type="password" autocomplete="new-password" name="memberpassword" placeholder="8~20字半形字元">
+                      <button id="togglePwdBtn" class="iconBtn" type="button" aria-pressed="false" aria-label="顯示或隱藏密碼">👁</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="label">生日</div>
+                  <div>
+                    <input id="birthdayInput" class="input" type="text" inputmode="numeric" autocomplete="off" name="memberbirthday" value="" placeholder="YYYY/MM/DD">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="label">郵件</div>
+                  <div>
+                    <input id="emailInput" class="input" type="email" inputmode="email" autocomplete="off" name="memberemail" value="" placeholder="限 gmail / yahoo">
+                  </div>
+                </div>
+
+                <div class="row">
+                  <div class="label">性別<span class="req">*</span></div>
+                  <div>
+                    <select id="sexSelect" class="input" name="membersex" aria-label="性別(選填)">
+                      <option value="">請選擇</option>
+                      <option value="男">男</option>
+                      <option value="女">女</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="actions actions-1">
+                  <button class="btn" type="button" id="btnRegister">註冊</button>
+                </div>
+
+                <div class="powered">Powered by <b>AURORA</b></div>
+              </form>
+
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ==========================================================================
+    [B 公用模組] Footer（頁尾圖片）
+    用途：
+    - 顯示全站一致頁尾素材
+    實作來源：
+    - CSS：aurorabuspublic.css
+    ========================================================================== -->
+    <footer id="Footer">
+      <div class="footer-wrap">
+        <img src="../../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
+      </div>
+    </footer>
+
+  </div>
+</body>
+</html>

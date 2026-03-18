@@ -7,73 +7,93 @@
 
   <link rel="stylesheet" href="../aurorabuspublic.css">
   <link rel="stylesheet" href="ticketfee.css">
+
+  <script src="../aurorabusstate.js" defer></script>
+  <script src="../aurorabusgoback.js" defer></script>
   <script src="../aurorabusmenu.js" defer></script>
   <script src="ticketfee.js" defer></script>
 </head>
 
-<body class="ticketfeepage">
-<!-- ==========================================================================
-     [A 模組資訊]
-     檔案：ticketfee.html
-     模組：收費標準－文字內容頁（由JS匯入）
-     作用範圍：.ticketfeepage
-     原則：僅重寫註解為一致的「模組化註解」；不改動任何 HTML 結構 / 連結 / 文字 / ID / class / 屬性
-     ========================================================================== -->
-
-
-<!-- [B 公用 UI] Overlay：遮罩層（選單開啟時阻擋背景操作；點擊可關閉） -->
+<body class="ticketfeepage" data-level="2" data-parent-href="../aurorabus.html">
   <div id="overlay" class="overlay" aria-hidden="true"></div>
 
-
-<!-- [B 公用 UI] SideMenu：右側滑入式選單（由 aurorabusmenu.js 控制開/關/鎖捲動） -->
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
 
     <nav class="side-menu__nav" aria-label="主選單">
+      <img src="../輔助檔案/html圖片素材/auroralogo.png" class="menu-logo" alt="logo">
       <a href="../aurorabus.html">首頁</a>
       <a href="../timeseatch/timeseatch.html">時刻查詢</a>
       <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
 
       <div id="routeGroup" class="menu-group">
-        <button id="routeToggle" type="button" aria-expanded="false">路線</button>
+        <button id="routeToggle" type="button" aria-expanded="false">路線查詢</button>
         <ul id="routeSub" aria-label="路線子選單">
-          <li><a href="/routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
-          <li><a href="/routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
-          <li><a href="/routeseatch/routeseatch.html?area=HWAS&style=highway">國道客運</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=FB&style=freeway">國道客運</a></li>
+        </ul>
       </div>
 
       <a href="../lostfind/lostfind.html">失物招領</a>
       <a href="../busnews/busnews.html">公告資訊</a>
       <a href="../mainsta/mainsta.html">場站據點</a>
       <a href="../ticketfee/ticketfee.html">收費標準</a>
+      <a href="../introduction/introduction.html">客運簡介</a>
+      <a href="../scope/scope.html">營運範圍</a>
+      <a href="../ABN/ABN.html">客運須知</a>
+      <a href="../APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">客運企業系統</a>
+      <a href="../AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a>
+      <a href="../AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a>
+      <a href="../login/login.html" id="btnlogin">登入/註冊</a>
+      <button id="btnlogout" type="button">登出</button>
+      <a href="../member/member.html" id="menumemberentry" data-feature="memberCenter" aria-label="會員管理">
+        <div class="menu-account">
+          <img src="../輔助檔案/account/guest.png" id="menuaccountimg" class="menu-accountimg" alt="accountimg">
+          <span id="menuaccount" class="menu-accounttext">訪客</span>
+        </div>
+      </a>
     </nav>
   </aside>
 
-
-<!-- [C 公用外框] 背景容器：全站漸層背景範圍（header + main + footer） -->
   <div class="publicbackgroundcolor-bg">
-
-<!-- [C 公用外框] Header：頁首圖 + 漢堡按鈕（#menuBtn） -->
     <header id="Header">
       <div class="header-wrap">
+        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
         <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
         <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
       </div>
     </header>
 
-<!-- [D 頁面主內容] 本頁功能實作區（各頁 JS/CSS 在此區運作） -->
-    <main>
-      <div id="ticketfee" class="ticketfee"></div>
-<!-- [E 資料注入] ticketfee.js：在 #ticketfee 匯入 TXT/JSON 並渲染內容 -->
+    <main class="ticket-main">
+      <section class="ticket-wrap">
+        <h1 class="ticketfee-title">收費標準</h1>
+
+        <section class="ticket-card" aria-label="收費標準內容">
+          <div id="ticketfee" class="ticketfee">
+            <iframe
+              id="ticketfeeFrame"
+              class="ticketfee-pdf"
+              title="收費標準 PDF"
+              src=""
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div id="ticketfeeDownloadBlock" class="ticketfee-download" style="display:none;">
+            <a id="ticketfeeDownloadLink" class="ticketfee-download-link" href="#" target="_blank" download>
+              下載檔案
+            </a>
+          </div>
+        </section>
+      </section>
     </main>
 
-<!-- [C 公用外框] Footer：頁尾圖 -->
     <footer id="Footer">
       <div class="footer-wrap">
         <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
       </div>
     </footer>
-
   </div>
 </body>
 </html>

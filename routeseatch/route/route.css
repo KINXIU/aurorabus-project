@@ -1,20 +1,18 @@
 /* ==========================================================================
    route.css
-   模組：單一路線頁（route.html）
+   副模組：route（route.html）(主模組：routeseatch)
    作用範圍：.routepage
-   排序原則：由上到下（骨架 → 標題 → 主看板 → 區塊內容 → RWD）
+   排序原則：由上到下（骨架 → 標題 → 主要元件 → 資料顯示格式 → RWD）
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   主區塊（內容容器）
+   主要樣式（含版面骨架 / 標題 / 元件樣式）
    -------------------------------------------------------------------------- */
+
 .routepage .route-main{
   padding: 18px 24px 34px;
 }
 
-/* --------------------------------------------------------------------------
-   標題區（主標 + 副標）
-   -------------------------------------------------------------------------- */
 .routepage .page-title{
   margin: 8px 0 14px;
   padding-left: 100px;
@@ -22,36 +20,25 @@
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
+  line-height: 1.1;
 }
 
 .routepage .page-subtitle{
-  color: palevioletred;
+  margin-left: 14px;
   font-size: 50px;
   font-weight: 900;
-  margin-left: 10px;
+  color: palevioletred;
 }
 
-/* --------------------------------------------------------------------------
-   主看板（木板區）
-   -------------------------------------------------------------------------- */
 .routepage .route-board{
   margin: 18px auto 28px;
-  width: min(980px, 92%);
+  width: min(1100px, 92%);
   padding: 18px 18px 22px;
   border-radius: 18px;
-  background: rgba(210, 160, 100, 0.55);
+  background: gold;
   box-shadow: 0 10px 30px rgba(0,0,0,.18);
 }
 
-/* 內容左右內縮：統一看板內的文字邊界 */
-.routepage .route-board > *{
-  padding-left: 40px;
-  padding-right: 40px;
-}
-
-/* --------------------------------------------------------------------------
-   操作按鈕（返回 / 其他操作）
-   -------------------------------------------------------------------------- */
 .routepage .route-actions{
   display: flex;
   gap: 16px;
@@ -60,22 +47,30 @@
 }
 
 .routepage .action-btn{
-  min-width: 120px;
-  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 60px;
   border-radius: 10px;
   border: 2px solid rgba(255,255,255,.65);
   background: rgba(255,255,255,.45);
-  font-size: 22px;
+  font-size: 30px;
   font-weight: 900;
   color: purple;
   cursor: pointer;
+  user-select: none;
+  transition: transform .1s ease, background-color .1s ease;
 }
 
-.routepage .action-btn:hover{ filter: brightness(1.05); }
+.routepage .action-btn:hover{
+  background: rgba(255,255,255,.7);
+}
 
-/* --------------------------------------------------------------------------
-   區塊標籤（共用）
-   -------------------------------------------------------------------------- */
+.routepage .action-btn:active{
+  transform: scale(.95);
+}
+
 .routepage .label{
   font-size: 36px;
   font-weight: 900;
@@ -84,9 +79,6 @@
   text-align: center;
 }
 
-/* --------------------------------------------------------------------------
-   收費方式
-   -------------------------------------------------------------------------- */
 .routepage .route-billing{
   display: grid;
   grid-template-columns: auto 1fr;
@@ -100,9 +92,6 @@
   color: red;
 }
 
-/* --------------------------------------------------------------------------
-   路線簡圖
-   -------------------------------------------------------------------------- */
 .routepage .map-wrap{
   display: flex;
   justify-content: center;
@@ -111,33 +100,28 @@
 }
 
 .routepage #routeImg{
-  width: min(760px, 100%);
+  display: block;
+  width: 100%;
   max-height: 500px;
   object-fit: contain;
   border-radius: 10px;
   background: rgba(255,255,255,.25);
 }
 
-/* --------------------------------------------------------------------------
-   重點站點（清單 2x2、置中、可換行）
-   -------------------------------------------------------------------------- */
 .routepage .key-list{
   margin: 10px auto 0;
   padding-left: 0;
   list-style: none;
-
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px 40px;
-
   justify-items: center;
   align-items: start;
-
   max-width: 900px;
 }
 
 .routepage .key-list li{
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 900;
   color: red;
   text-align: center;
@@ -146,21 +130,12 @@
   overflow-wrap: anywhere;
 }
 
-/* 若前端仍存在「站點類別 label」，此處直接隱藏，避免干擾閱讀 */
-.routepage .key-list .k-label{
-  display: none;
-}
-
-/* --------------------------------------------------------------------------
-   路線公告（欄位內容置中、字級統一）
-   -------------------------------------------------------------------------- */
 .routepage .route-news{
   display: flex;
   flex-direction: column;
   align-items: center;
 }
 
-/* 表頭 / 資料列：同一套欄寬配置 */
 .routepage .news-head,
 .routepage .news-row{
   display: grid;
@@ -170,44 +145,35 @@
   width: min(900px, 100%);
 }
 
-/* 表頭 */
 .routepage .news-head{
   margin-top: 8px;
   padding: 10px;
   font-weight: 900;
   color: blue;
   text-align: center;
-  font-size: 25px;
+  font-size: 30px;
 }
 
-/* 列容器 */
 .routepage .news-rows{
   width: min(900px, 100%);
   border-radius: 12px;
   background: rgba(255,255,255,.15);
   padding: 10px;
+  min-height: 56px;
 }
 
-/* 每列 */
 .routepage .news-row{
   padding: 10px;
   font-weight: 900;
   color: red;
   text-align: center;
-  font-size: 25px;
+  font-size: 30px;
 }
 
 .routepage .news-row + .news-row{
   border-top: 1px solid rgba(0,0,0,.12);
 }
 
-/* 防呆：強制每個欄位都以置中為基準 */
-.routepage .news-head > div,
-.routepage .news-row > div{
-  text-align: center;
-}
-
-/* 公告連結 */
 .routepage .news-link{
   color: red;
   font-weight: 900;
@@ -218,51 +184,236 @@
   text-decoration: underline;
 }
 
-/* 更多公告 */
-.routepage .more-news-wrap{
+.routepage .more-newsandbtnbackseatch-wrap{
   display: flex;
   justify-content: flex-end;
+  gap: 10px;
   width: min(900px, 100%);
   margin-top: 10px;
 }
 
-.routepage .more-news{
+.routepage .route-action{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   padding: 10px 14px;
   border-radius: 10px;
   background: rgba(255,255,255,.45);
   border: 2px solid rgba(255,255,255,.65);
-  font-size: 25px;
+  font-size: 20px;
   font-weight: 900;
   color: purple;
-  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .1s ease, background-color .1s ease;
+}
+
+.routepage .route-action:hover{
+  background: rgba(255,255,255,.7);
+}
+
+.routepage .route-action:active{
+  transform: scale(.95);
 }
 
 /* --------------------------------------------------------------------------
-   RWD
+   路線簡圖預覽 Modal（遮罩 / X 同 member；下載按鈕同 scope）
    -------------------------------------------------------------------------- */
+.routepage .route-img-btn{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(760px, 100%);
+  padding: 0;
+  border: 2px solid rgba(255,255,255,.65);
+  border-radius: 16px;
+  background: rgba(255,255,255,.32);
+  box-shadow: 0 8px 18px rgba(0,0,0,.14);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.routepage .route-img-btn:disabled{
+  cursor: default;
+}
+
+.routepage .route-img-btn:focus-visible{
+  outline: 3px solid rgba(255,255,255,.85);
+  outline-offset: 8px;
+  border-radius: 16px;
+}
+
+.routepage .route-img-btn::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.14) 45%, rgba(255,255,255,0) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+
+.routepage .route-img-btn,
+.routepage .route-img-btn #routeImg{
+  cursor: pointer;
+}
+
+.routepage .route-img-btn #routeImg{
+  transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+}
+
+.routepage .route-img-btn:hover{
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.7);
+  border-color: rgba(255,255,255,.88);
+  box-shadow: 0 12px 22px rgba(0,0,0,.22);
+}
+
+.routepage .route-img-btn:hover::after{
+  opacity: 1;
+}
+
+.routepage .route-img-btn:hover #routeImg{
+  transform: scale(1.015);
+  filter: brightness(1.02);
+  opacity: .98;
+}
+
+.routepage .route-img-btn:active{
+  transform: scale(.98);
+}
+
+.routepage .route-modal{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.routepage .route-modal.is-hidden{
+  display: none;
+}
+
+.routepage .route-backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+}
+
+.routepage .route-card{
+  position: relative;
+  width: min(1100px, 94%);
+  margin: 50px auto 0;
+  background: rgba(255,255,255,.88);
+  border-radius: 18px;
+  box-shadow: 0 18px 36px rgba(0,0,0,.35);
+  padding: 18px 18px 24px;
+}
+
+.routepage .route-close{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(0,0,0,.15);
+  font-size: 22px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.routepage .route-modal-body{
+  padding-top: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
+.routepage .route-preview-img{
+  display: block;
+  width: min(980px, 100%);
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 18px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+
+.routepage .route-download{
+  display: flex;
+  justify-content: center;
+}
+
+.routepage .route-download-link{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, yellowgreen, yellow);
+  color: purple;
+  font-size: 25px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 8px 16px rgba(0,0,0,.18);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.routepage .route-download-link:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(0,0,0,.22);
+  opacity: .95;
+}
+
+.routepage .route-download-link:active{
+  transform: translateY(0);
+}
+
 @media (max-width: 720px){
+  .routepage .route-card{
+    width: 94%;
+    margin-top: 36px;
+    padding: 16px 14px 20px;
+  }
+
+  .routepage .route-preview-img{
+    max-height: 68vh;
+  }
+
+  .routepage .route-download-link{
+    width: 100%;
+    max-width: 320px;
+    font-size: 20px;
+  }
+
+  .routepage .route-main{
+    padding: 14px 14px 28px;
+  }
+
+  .routepage .page-title{
+    padding-left: 18px;
+    font-size: 40px;
+  }
+
+  .routepage .page-subtitle{
+    font-size: 40px;
+  }
+
   .routepage .route-board{
     width: 94%;
     padding: 14px;
   }
 
-  .routepage .route-board > *{
-    padding-left: 18px;
-    padding-right: 18px;
-  }
-
-  /* 公告：小螢幕改為兩欄 */
   .routepage .news-head,
   .routepage .news-row{
     grid-template-columns: 1fr 1fr;
   }
 
-  /* 摘要欄可在小螢幕獨占一行（若有 .summary） */
-  .routepage .news-row .summary{
-    grid-column: 1 / -1;
-  }
-
-  /* 重點站點：手機改單欄更好讀 */
   .routepage .key-list{
     grid-template-columns: 1fr;
     max-width: 520px;

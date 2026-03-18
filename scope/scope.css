@@ -1,0 +1,123 @@
+/* ==========================================================================
+   scope.css
+   模組：scope（scope.html）
+   作用範圍：.scopepage
+   ========================================================================== */
+
+.scopepage main{
+  padding: 18px 24px 34px;
+}
+
+.scopepage .scope-main{
+  display: flex;
+  justify-content: center;
+}
+
+.scopepage .scope-wrap{
+  width: min(1100px, 92%);
+}
+
+.scopepage .scope-title{
+  margin: 8px 0 18px;
+  padding-left: 10px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  text-align: left;
+}
+
+.scopepage .scope-card{
+  border-radius: 18px;
+  padding: 22px 22px 26px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.scopepage .scope{
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  min-width: 0;
+}
+
+.scopepage .scope-pdf{
+  display: block;
+  width: 100%;
+  height: 920px;
+  border: none;
+  border-radius: 18px;
+  background: rgba(255,255,255,.85);
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+
+.scopepage .scope-error{
+  text-align: center;
+  color: black;
+  font-size: 25px;
+  font-weight: 900;
+  padding: 22px 12px;
+  background: rgba(255,255,255,.6);
+  border-radius: 18px;
+}
+
+.scopepage .scope-download{
+  margin-top: 24px;
+  display: flex;
+  justify-content: center;
+}
+
+.scopepage .scope-download-link{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, yellowgreen, yellow);
+  color: purple;
+  font-size: 25px;
+  font-weight: 900;
+  text-decoration: none;
+  box-shadow: 0 8px 16px rgba(0,0,0,.18);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.scopepage .scope-download-link:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(0,0,0,.22);
+  opacity: .95;
+}
+
+.scopepage .scope-download-link:active{
+  transform: translateY(0);
+}
+
+@media (max-width: 720px){
+  .scopepage main{
+    padding: 14px 14px 26px;
+  }
+
+  .scopepage .scope-title{
+    font-size: 36px;
+    text-align: center;
+    padding-left: 0;
+  }
+
+  .scopepage .scope-card{
+    padding: 16px 14px 20px;
+  }
+
+  .scopepage .scope-pdf{
+    height: 72vh;
+    min-height: 520px;
+  }
+
+  .scopepage .scope-download-link{
+    width: 100%;
+    max-width: 320px;
+    font-size: 20px;
+  }
+}

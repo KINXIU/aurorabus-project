@@ -1,118 +1,101 @@
 /* ==========================================================================
    aurorabuspublic.css
-   模組：全站公用外框（背景容器 / Header&Footer / Overlay / 右側 SideMenu）
-   作用範圍：所有頁面（header/main/footer 外層共用結構）
-   依賴結構：
-     - .publicbackgroundcolor-bg：包住 header + main + footer 的內容容器
-     - .header-wrap / .footer-wrap：圖片外框（提供定位基準）
-     - .menu-btn：漢堡按鈕（固定疊在 header 圖上）
-     - .overlay：遮罩（關閉選單用）
-     - .side-menu：右側滑入式選單
-     - #routeGroup / #routeToggle / #routeSub：路線子選單（JS 控制 class / aria）
-   排序原則：由上到下（基礎 Reset → 變數 → 外框版面 → Header/Footer → Menu → Overlay → SideMenu → 子選單）
+   模組：aurorabuspublic（全站）
+   作用範圍：全站共用
+   排序原則：由上到下（骨架 → Header/Footer → Overlay/Menu → RWD）
    ========================================================================== */
 
+/* --------------------------------------------------------------------------
+   主要樣式（含版面骨架 / 標題 / 元件樣式）
+   -------------------------------------------------------------------------- */
 
-/* ==========================================================================
-   1) 基礎 Reset / 全域行為
-   ========================================================================== */
-*{ box-sizing: border-box; }
-html, body{ margin: 0; padding: 0; }
-
-body{
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
   font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", Arial, sans-serif;
   line-height: 1.5;
-  color: #111;
-
-  /* 全站最外層背景（避免內容容器外面露白） */
-  background-color: white;
+  color: #000;
+  background: #fff;
 }
+a, a:hover, a:active, a:visited { color: inherit; text-decoration: none; }
+button { font: inherit; }
+body.no-scroll { overflow: hidden; }
 
-/* 連結：全站統一不加底線、沿用文字色 */
-a, a:hover, a:active, a:visited{
-  color: inherit;
-  text-decoration: none;
-}
-
-/* 表單元素：跟著全站字體走 */
-button{ font: inherit; }
-
-/* 選單開啟時：鎖住背景捲動（JS 會加在 body） */
-body.no-scroll{ overflow: hidden; }
-
-
-/* ==========================================================================
-   2) 設計變數（SideMenu 字級 / 顏色）
-   ========================================================================== */
 :root{
-  --menu-font-size: 25px;
-  --menu-sub-font-size: 20px;
-  --menu-color: green;
-  --menu-sub-color: orange;
+  --menu-max-width: 420px;
+  --menu-min-width: 280px;
+
+  --btn-font: 26px;
+  --btn-radius: 14px;
+  --btn-bg: rgba(246,247,251,.88);
+
+  --menu-text-color: green;
+  --menu-text-size: 25px;
+
+  --submenu-text-color: orange;
+  --submenu-text-size: 20px;
+
+  --header-btn-size: 52px;
+  --header-btn-radius: 14px;
+  --header-btn-font: 26px;
+  --header-btn-gap: 16px;
+
+  --shadow-soft: 0 10px 18px rgba(0,0,0,.18);
+  --shadow-soft-active: 0 6px 10px rgba(0,0,0,.22);
 }
 
-
-/* ==========================================================================
-   3) 內容容器（中間漸層背景）
-   ========================================================================== */
-/* 每頁 header/main/footer 都包在這層：控制整站內容寬度 + 背景漸層 */
 .publicbackgroundcolor-bg{
   width: min(1200px, 100%);
   margin: 0 auto;
-  background: linear-gradient(90deg, #1aa6b8 0%, #5bc36b 100%);
+  background: linear-gradient(90deg,#1aa6b8 10%,#5bc36b 90%);
 }
 
-
-/* ==========================================================================
-   4) Header / Footer（圖片等比例縮放 + 提供定位基準）
-   ========================================================================== */
-.header-wrap, .footer-wrap{
-  position: relative; /* 漢堡按鈕的定位基準 */
+.header-wrap,
+.footer-wrap{
+  position: relative;
   width: 100%;
 }
 
-.header-img, .footer-img{
+.header-img,
+.footer-img{
   display: block;
   width: 100%;
   height: auto;
 }
 
-
-/* ==========================================================================
-   5) 漢堡按鈕（固定疊在 header 圖上）
-   ========================================================================== */
-.menu-btn{
+.menu-btn,
+.goback-btn{
   position: absolute;
-  right: 16px;
   top: 50%;
   transform: translateY(-50%);
-  z-index: 5; /* 保證在 header 圖上層 */
 
-  width: 52px;
-  height: 52px;
+  width: var(--header-btn-size);
+  height: var(--header-btn-size);
   border: 0;
-  border-radius: 14px;
+  border-radius: var(--header-btn-radius);
   cursor: pointer;
 
-  background: rgba(255,255,255,.92);
-  box-shadow: 0 10px 18px rgba(0,0,0,.18);
   display: grid;
   place-items: center;
-  font-size: 26px;
+
+  font-size: var(--header-btn-font);
   line-height: 1;
-  transition: transform .12s ease, box-shadow .12s ease;
+
+  background: rgba(255,255,255,.92);
+  box-shadow: var(--shadow-soft);
+
+  z-index: 5;
 }
 
-/* 點按回饋：縮一下，像真的按到 */
-.menu-btn:active{
-  transform: translateY(-50%) scale(0.92);
-  box-shadow: 0 6px 10px rgba(0,0,0,.22);
+.menu-btn{ right: var(--header-btn-gap); left: auto; }
+.goback-btn{ left: var(--header-btn-gap); right: auto; }
+
+.menu-btn:active,
+.goback-btn:active{
+  transform: translateY(-50%) scale(.92);
+  box-shadow: var(--shadow-soft-active);
 }
 
-
-/* ==========================================================================
-   6) Overlay（遮罩：點外面關閉 SideMenu）
-   ========================================================================== */
 .overlay{
   position: fixed;
   inset: 0;
@@ -122,26 +105,21 @@ body.no-scroll{ overflow: hidden; }
   transition: opacity .2s ease;
   z-index: 9999;
 }
-
-/* 狀態：開啟 */
 .overlay.is-open{
   opacity: 1;
   pointer-events: auto;
 }
 
-
-/* ==========================================================================
-   7) SideMenu 本體（右側滑入 + 背景圖疊加）
-   ========================================================================== */
+#sideMenu,
 .side-menu{
   position: fixed;
   top: 0;
   right: 0;
   height: 100vh;
 
-  width: 25vw;
-  min-width: 280px;
-  max-width: 420px;
+  width: min(90vw, var(--menu-max-width));
+  min-width: var(--menu-min-width);
+  max-width: var(--menu-max-width);
 
   transform: translateX(100%);
   transition: transform .22s ease;
@@ -149,21 +127,20 @@ body.no-scroll{ overflow: hidden; }
 
   padding: 18px 16px;
   overflow-y: auto;
+
   box-shadow: -18px 0 30px rgba(0,0,0,.18);
 
-  /* 背景圖「疊圖」：上面加半透明白霧，避免字被背景吃掉 */
   background-image:
-    linear-gradient(rgba(255,255,255,.35), rgba(255,255,255,.35)),
-    url("../輔助檔案/html圖片素材/auroraindex.png");
+    linear-gradient(rgba(255,255,255,.35),rgba(255,255,255,.35)),
+    url("輔助檔案/html圖片素材/auroraindex.png");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
 }
 
-/* 狀態：開啟（滑入） */
+#sideMenu.is-open,
 .side-menu.is-open{ transform: translateX(0); }
 
-/* 右上角關閉按鈕（X） */
 .side-menu__close{
   width: 44px;
   height: 44px;
@@ -173,58 +150,77 @@ body.no-scroll{ overflow: hidden; }
   background: rgba(241,243,248,.90);
   transition: transform .1s ease;
 }
-.side-menu__close:active{ transform: scale(0.92); }
+.side-menu__close:active{ transform: scale(.92); }
 
-
-/* ==========================================================================
-   8) SideMenu 主選單（連結 / 主要按鈕）
-   ========================================================================== */
 .side-menu__nav{
   margin-top: 14px;
   display: grid;
+  grid-template-columns: 1fr;
   gap: 10px;
+  align-items: center;
 }
 
-/* 主選單按鈕（a / 路線 toggle 共用外觀） */
+.side-menu__nav .menu-logo{
+  display: block;
+  max-width: 140px;
+  max-height: 80px;
+  width: auto;
+  height: auto;
+  margin: 0 auto 6px auto;
+}
+
 .side-menu__nav > a,
+.side-menu__nav > button,
 #routeToggle{
   min-height: 56px;
+  width: 100%;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  background: rgba(246,247,251,.88);
 
-  font-size: var(--menu-font-size);
-  color: var(--menu-color);
+  border: 0;
+  border-radius: 12px;
+  background: var(--btn-bg);
+
+  font-size: var(--menu-text-size);
+  color: var(--menu-text-color);
   font-weight: 700;
   text-align: center;
+
+  cursor: pointer;
+  user-select: none;
 
   transition: transform .1s ease, background-color .1s ease;
 }
 
 .side-menu__nav > a:hover,
-#routeToggle:hover{ background: rgba(238,241,251,.92); }
+.side-menu__nav > button:hover,
+#routeToggle:hover{
+  background: rgba(238,241,251,.92);
+}
 
 .side-menu__nav > a:active,
-#routeToggle:active{ transform: scale(0.95); }
+.side-menu__nav > button:active,
+#routeToggle:active{
+  transform: scale(.95);
+}
 
+.side-menu__nav > button:focus,
+.side-menu__nav > button:focus-visible{
+  outline: none;
+  box-shadow: none;
+}
 
-/* ==========================================================================
-   9) 路線子選單（展開/收合）
-   ========================================================================== */
-.menu-group{ display: grid; gap: 8px; }
+.menu-group{
+  display: grid;
+  gap: 8px;
+}
 
 #routeToggle{
-  width: 100%;
-  border: 0;
-  cursor: pointer;
   position: relative;
   padding: 0 38px;
 }
-
-/* 展開指示箭頭（預設：上三角；展開：下三角） */
 #routeToggle::after{
-  content: "▴";
+  content: "▾";
   position: absolute;
   right: 14px;
   top: 50%;
@@ -232,36 +228,95 @@ body.no-scroll{ overflow: hidden; }
   font-size: 18px;
   opacity: .8;
 }
-#routeToggle[aria-expanded="true"]::after{ content: "▾"; }
+#routeToggle[aria-expanded="true"]::after{ content: "▴"; }
 
-/* 子選單：預設隱藏，JS 會在 #routeGroup 加上 .is-open */
 #routeSub{
   list-style: none;
   margin: 0;
   padding: 0;
   display: none;
 }
-
 #routeGroup.is-open #routeSub{
   display: grid;
   gap: 6px;
 }
 
-/* 子選單項目（第二層連結） */
 #routeSub a{
   min-height: 50px;
   display: grid;
   place-items: center;
+
   border-radius: 10px;
   background: rgba(238,241,251,.88);
 
   font-weight: 650;
-  font-size: var(--menu-sub-font-size);
-  color: var(--menu-sub-color);
-  text-align: center;
+  font-size: var(--submenu-text-size);
+  color: var(--submenu-text-color);
 
+  text-align: center;
   transition: transform .1s ease, background-color .1s ease;
 }
-
 #routeSub a:hover{ background: rgba(229,233,251,.92); }
-#routeSub a:active{ transform: scale(0.95); }
+#routeSub a:active{ transform: scale(.95); }
+
+
+.menu-account{
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  gap: 12px;
+
+  width: 100%;
+  margin-top: 10px;
+  padding: 10px 12px;
+
+  border-radius: 14px;
+  background: rgba(246,247,251,.75);
+}
+
+.menu-account #menuaccountimg,
+.menu-account #menuaccounting,
+.menu-account .menu-accountimg,
+.menu-account .menu-accounting{
+  width: 70px;
+  height: 70px;
+  flex: 0 0 70px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-account #menuaccount,
+.menu-account .menu-accounttext,
+.menu-account .menu-aaccounttext{
+  flex: 1 1 auto;
+  min-width: 0;
+  width: auto;
+
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: blue;
+
+  text-align: center;   
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ------------------------------
+   RWD
+------------------------------ */
+@media (max-width: 720px){
+  :root{
+    --header-btn-gap: 12px;
+    --header-btn-size: 48px;
+    --header-btn-font: 24px;
+  }
+
+  .menu-account #menuaccount,
+  .menu-account .menu-accounttext,
+  .menu-account .menu-aaccounttext{
+    font-size: 24px;
+  }
+}

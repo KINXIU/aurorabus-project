@@ -1,0 +1,193 @@
+/* ==========================================================================
+   ABN.css
+   模組：ABN（ABN.html）
+   作用範圍：.ABNpage
+   風格：比照 busnews.css
+   ========================================================================== */
+
+.page-title{
+  padding-left: 18px;
+}
+
+.ABNpage main{
+  padding: 18px 24px 26px;
+}
+
+.ABNpage .ABN-main{
+  display: flex;
+  justify-content: center;
+}
+
+.ABNpage .abn-page{
+  width: min(1120px, 94%);
+}
+
+.ABNpage .abn-title{
+  margin: 10px 0 16px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+}
+
+/* --------------------------------------------------------------------------
+   類別切換（保留）
+   -------------------------------------------------------------------------- */
+.ABNpage .abn-tabs{
+  display: flex;
+  gap: 18px;
+  align-items: center;
+  margin: 0 0 18px;
+  flex-wrap: wrap;
+}
+
+.ABNpage .abn-tab{
+  min-width: 170px;
+  height: 58px;
+  border: 2px solid rgba(255,255,255,.7);
+  background: rgba(255,255,255,.25);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 900;
+  color: purple;
+  font-size: 30px;
+  box-shadow: 0 8px 14px rgba(0,0,0,.14);
+}
+
+.ABNpage .abn-tab:hover{
+  transform: translateY(-1px);
+}
+
+.ABNpage .abn-tab.is-active{
+  background: rgba(255,255,255,.45);
+  box-shadow: 0 10px 18px rgba(0,0,0,.18);
+}
+
+/* --------------------------------------------------------------------------
+   主表格區（比照 busnews）
+   -------------------------------------------------------------------------- */
+.ABNpage .board{
+  border-radius: 18px;
+  padding: 10px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+}
+
+.ABNpage .board-inner{
+  border-radius: 14px;
+  padding: 22px 22px 28px;
+  background: antiquewhite;
+  min-height: 420px;
+  overflow-x: auto;
+}
+
+.ABNpage .board-table{
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 860px;
+}
+
+.ABNpage .board-table th{
+  text-align: center;
+  padding: 10px 8px;
+  color: blue;
+  font-weight: 900;
+  font-size: 30px;
+}
+
+.ABNpage .board-table td{
+  padding: 10px 0;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 30px;
+  color: orangered;
+  font-weight: 900;
+}
+
+.ABNpage .board-table th:first-child,
+.ABNpage .board-table td:first-child{
+  width: 33.3333%;
+}
+
+.ABNpage .board-table th:last-child,
+.ABNpage .board-table td:last-child{
+  width: 66.6667%;
+}
+
+.ABNpage .abn-file-link{
+  color: orangered;
+  font-weight: 900;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.ABNpage .abn-file-link:hover{
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   頁尾資訊與分頁（比照 busnews）
+   -------------------------------------------------------------------------- */
+.ABNpage .news-footer{
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.ABNpage .news-count{
+  color: blue;
+  font-weight: 900;
+  font-size: 25px;
+}
+
+.ABNpage .pager{
+  display: flex;
+  gap: 12px;
+}
+
+.ABNpage .pager-btn{
+  min-width: 120px;
+  height: 46px;
+  border: 2px solid rgba(255,255,255,.7);
+  background: rgba(255,255,255,.25);
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 900;
+  color: blue;
+  font-size: 20px;
+}
+
+.ABNpage .pager-btn:disabled{
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   RWD
+   -------------------------------------------------------------------------- */
+@media (max-width: 720px){
+  .ABNpage main{
+    padding: 14px 14px 22px;
+  }
+
+  .ABNpage .abn-title{
+    font-size: 30px;
+  }
+
+  .ABNpage .abn-tabs{
+    justify-content: center;
+  }
+
+  .ABNpage .abn-tab{
+    min-width: 140px;
+    font-size: 20px;
+  }
+
+  .ABNpage .news-footer{
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

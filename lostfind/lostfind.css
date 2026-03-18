@@ -1,69 +1,71 @@
 /* ==========================================================================
    lostfind.css
-   模組：失物招領（lostfind.html）
+   模組：lostfind（lostfind.html）
    作用範圍：.lostfindpage
-   排序原則：由上到下（骨架 → 看板 → 表格 → 底部操作）
+   排序原則：由上到下（骨架 → 標題 → 主要元件 → 資料顯示格式 → RWD）
    ========================================================================== */
 
-/* 版面骨架 */
+/* --------------------------------------------------------------------------
+   主要樣式（含版面骨架 / 標題 / 元件樣式）
+   -------------------------------------------------------------------------- */
 .lostfindpage main{
   padding: 18px 24px 30px;
 }
 
-/* 頁面標題（含內縮基準） */
-.lostfindpage .lf-title{
+
+.lostfindpage .lostfind-title{
   margin: 12px 0 18px;
   padding-left: 14px;
-  font-size: 48px;
+  font-size: 50px;
   font-weight: 900;
   color: blue;
 }
 
-/* 看板：外框 */
-.lostfindpage .lf-board{
+
+.lostfindpage .lostfind-board{
   border-radius: 18px;
   padding: 10px;
   background: rgba(255,255,255,.18);
   box-shadow: 0 16px 30px rgba(0,0,0,.18);
 }
 
-/* 看板：內層（內容容器） */
-.lostfindpage .lf-board-inner{
+
+.lostfindpage .lostfind-board-inner{
   position: relative;
   border-radius: 14px;
   padding: 26px;
-  background: gold;
+  background: antiquewhite;
   min-height: 520px;
-  overflow-x: auto; /* 表格寬度保護 */
+  overflow-x: auto;
 }
 
-/* 表格：基本設定 */
-.lostfindpage .lf-table{
+
+.lostfindpage .lostfind-table{
   width: 100%;
   min-width: 980px;
   border-collapse: collapse;
 }
 
-/* 表頭（欄位名稱） */
-.lostfindpage .lf-table thead th{
-  font-size: 25px;
+
+.lostfindpage .lostfind-table thead th{
+  font-size: 30px;
   font-weight: 900;
   color: blue;
   text-align: center;
   padding: 14px 10px;
 }
 
-/* 表身（資料內容） */
-.lostfindpage .lf-table tbody td{
-  font-size: 25px;
+
+.lostfindpage .lostfind-table tbody td{
+  font-size: 30px;
   font-weight: 900;
   color: red;
   text-align: center;
   padding: 16px 10px;
 }
 
-/* 中分隔線（視覺切割上下半部） */
-.lostfindpage .lf-divider{
+
+.lostfindpage .lostfind-divider{
   position: absolute;
   left: 0;
   right: 0;
@@ -72,38 +74,35 @@
   background: rgba(0,160,170,.7);
 }
 
-/* 底部：筆數資訊 + 翻頁按鈕 */
-.lostfindpage .lf-footer{
+
+.lostfindpage .lostfind-footer{
   margin-top: 14px;
   display: flex;
   justify-content: space-between;
   align-items: center;
 }
 
-.lostfindpage .lf-count{
-  font-size: 24px;
+.lostfindpage .lostfind-count{
+  font-size: 25px;
   font-weight: 900;
   color: blue;
 }
 
-/* 按鈕 */
-.lostfindpage .lf-btn{
+.lostfindpage .lostfind-btn{
   min-width: 130px;
   height: 46px;
   border-radius: 12px;
   background: rgba(255,255,255,.25);
   border: 2px solid rgba(255,255,255,.7);
   font-weight: 900;
+  font-size: 20px;
   color: blue;
 }
-
-.lostfindpage .lf-btn:hover{
+.lostfindpage .lostfind-btn:hover{
   background: rgba(255,255,255,.4);
   border-color: rgba(255,255,255,1);
   cursor: pointer;
 }
-
-/* 狀態：不可用（與其他頁面分頁按鈕一致） */
 .pager-btn:disabled{
   opacity: .35;
   cursor: not-allowed;

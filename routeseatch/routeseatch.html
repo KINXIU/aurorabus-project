@@ -7,11 +7,14 @@
 
   <link rel="stylesheet" href="../aurorabuspublic.css">
   <link rel="stylesheet" href="routeseatch.css">
+  
+  <script src="../aurorabusstate.js" defer></script>
+  <script src="../aurorabusgoback.js" defer></script>
   <script src="../aurorabusmenu.js" defer></script>
   <script src="routeseatch.js" defer></script>
 </head>
 
-<body class="routeseatchpage">
+<body class="routeseatchpage" data-level="2" data-parent-href="../aurorabus.html"> <!--各主模組為第二級頁面，宣告父層路徑(即首頁)-->
 <!-- ==========================================================================
      [A 模組資訊]
      檔案：routeseatch.html
@@ -30,16 +33,17 @@
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
 
     <nav class="side-menu__nav" aria-label="主選單">
+      <img src="../輔助檔案/html圖片素材/auroralogo.png" class="menu-logo" alt="logo">
       <a href="../aurorabus.html">首頁</a>
       <a href="../timeseatch/timeseatch.html">時刻查詢</a>
       <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
 
       <div id="routeGroup" class="menu-group">
-        <button id="routeToggle" type="button" aria-expanded="false">路線</button>
+        <button id="routeToggle" type="button" aria-expanded="false">路線查詢</button>
         <ul id="routeSub" aria-label="路線子選單">
-          <li><a href="/routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
-          <li><a href="/routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
-          <li><a href="/routeseatch/routeseatch.html?area=HWAS&style=highway">國道客運</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=FB&style=freeway">國道客運</a></li>
         </ul>
       </div>
 
@@ -47,6 +51,20 @@
       <a href="../busnews/busnews.html">公告資訊</a>
       <a href="../mainsta/mainsta.html">場站據點</a>
       <a href="../ticketfee/ticketfee.html">收費標準</a>
+      <a href="../introduction/introduction.html">客運簡介</a>
+      <a href="../scope/scope.html">營運範圍</a>
+      <a href="../ABN/ABN.html">客運須知</a>
+      <a href="../APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">客運企業系統</a> 
+      <a href="../AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a> 
+      <a href="../AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a> 
+      <a href="../login/login.html" id="btnlogin">登入/註冊</a>
+      <button id="btnlogout" type="button">登出</button>
+      <a href="../member/member.html" id="menumemberentry" data-feature="memberCenter" aria-label="會員管理">
+        <div class="menu-account">
+          <img src="../輔助檔案/account/guest.png" id="menuaccountimg" class="menu-accountimg" alt="accountimg">
+          <span id="menuaccount" class="menu-accounttext">訪客</span>
+        </div>
+      </a>
     </nav>
   </aside>
 
@@ -57,6 +75,7 @@
 <!-- [C 公用外框] Header：頁首圖 + 漢堡按鈕（#menuBtn） -->
     <header id="Header">
       <div class="header-wrap">
+        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
         <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
         <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
       </div>

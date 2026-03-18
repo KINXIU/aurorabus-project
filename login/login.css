@@ -1,0 +1,243 @@
+/* ==========================================================================
+[A 模組註解]
+檔案名稱：login.css
+用途：登入頁（login.html）之版面與元件樣式（登入/員工切換、表單、按鈕、RWD）
+作用範圍：body.loginpage 底下之登入頁面 UI
+概略流程：
+1) 定義變數（顏色、陰影、圓角等）
+2) 建立登入頁骨架（.login-page / .login-main / .board）
+3) 建立切換頁籤（.board-tabs / .tab）
+4) 建立表單欄位（.row / .label / .input）
+5) 建立按鈕區（.actions / .btn）
+6) RWD 依螢幕寬度調整字級與排版
+========================================================================== */
+
+:root{
+  --bg:white;
+  --title:blue;
+
+  --wood1:#ead6b8;
+  --wood2:#d6b894;
+  --cork1:#caa06d;
+  --cork2:#b88d5b;
+
+  --tab1:#c9a66a;
+  --tab2:#b88e41;
+
+  --accent:purple;
+  --shadow: 0 14px 40px rgba(0,0,0,.25);
+  --r:18px;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  color:black;
+}
+
+.autofill-bait{
+  position:absolute;
+  left:-9999px;
+  top:-9999px;
+  width:1px;
+  height:1px;
+  opacity:0;
+  pointer-events:none;
+}
+
+.login-page{
+  min-height:100%;
+  background:linear-gradient(90deg,var(--bg1),var(--bg2));
+  padding:22px 18px 48px;
+}
+
+.login-main{
+  max-width:980px;
+  margin:26px auto 0;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:18px;
+}
+
+.logintitlelogo{
+  display:block;
+  max-width:175px;
+  max-height:110px;
+  width:auto;
+  height:auto;
+  margin:0 auto 12px auto;
+  object-fit: contain;
+}
+
+.page-title{
+  margin:10px 0 6px;
+  font-size:72px;
+  font-weight:1000;
+  color:var(--title);
+  letter-spacing:.35em;
+  text-indent:.35em;
+  text-shadow:0 5px 0 rgba(0,0,0,.12);
+  user-select:none;
+}
+
+.board{
+  width:min(860px,96vw);
+  border-radius:var(--r);
+  box-shadow:var(--shadow);
+  background:linear-gradient(135deg,var(--wood1),var(--wood2));
+  padding:18px;
+  position:relative;
+}
+.board::before{
+  content:"";
+  position:absolute;
+  inset:14px;
+  border-radius:calc(var(--r) - 6px);
+  border:10px solid rgba(255,255,255,.55);
+  pointer-events:none;
+}
+
+.board-tabs{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px;
+  position:relative;
+  z-index:1;
+  margin:6px 6px 12px;
+}
+
+.tab{
+  border:0;
+  padding:16px 14px;
+  font-size:44px;
+  font-weight:900;
+  letter-spacing:.12em;
+  color:var(--accent);
+  background:linear-gradient(90deg,var(--tab1),var(--tab2));
+  border-radius:12px;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.12);
+  cursor:pointer;
+}
+.tab.is-active{
+  outline:4px solid rgba(255,255,255,.7);
+  filter:brightness(1.07);
+}
+
+.board-content{
+  position:relative;
+  z-index:1;
+  border-radius:14px;
+  padding:26px 22px 18px;
+  background:radial-gradient(circle at top, rgba(255,255,255,.15), transparent 45%),
+             linear-gradient(160deg,var(--cork1),var(--cork2));
+}
+
+.form{width:min(680px,92%); margin:0 auto}
+
+.row{
+  display:grid;
+  grid-template-columns:140px 1fr;
+  align-items:center;
+  gap:12px;
+  margin:26px 0;
+}
+
+.label{
+  font-size:38px;
+  font-weight:900;
+  color:blue;
+  letter-spacing:.08em;
+}
+
+.input{
+  width:100%;
+  height:56px;
+  padding:10px 14px;
+  font-size:28px;
+  border-radius:8px;
+  border:3px solid rgba(0,0,0,.55);
+  background:white;
+  outline:none;
+  box-shadow:0 6px 0 rgba(0,0,0,.12);
+}
+
+.pwd-wrap{
+  display:grid;
+  grid-template-columns: 1fr 64px;
+  gap:10px;
+  align-items:center;
+}
+.iconBtn{
+  height:56px;
+  width:64px;
+  border-radius:10px;
+  border:3px solid rgba(0,0,0,.55);
+  background:rgba(255,255,255,.85);
+  cursor:pointer;
+  box-shadow:0 6px 0 rgba(0,0,0,.12);
+  font-size:22px;
+}
+.iconBtn:active{ transform: translateY(1px); }
+
+.actions{display:flex; justify-content:center; gap:18px; margin-top:34px}
+.actions-3 .btn{width:200px}
+.actions-1 .btn{width:240px}
+
+.btn{
+  height:62px;
+  border-radius:12px;
+  border:4px solid rgba(255,255,255,.75);
+  background:rgba(230,230,230,.55);
+  font-size:30px;
+  font-weight:900;
+  color: blue;
+  cursor:pointer;
+  box-shadow:0 10px 0 rgba(0,0,0,.18);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:0 16px;
+  text-decoration:none;
+}
+
+.btn,
+.btn:link,
+.btn:visited,
+.btn:hover,
+.btn:active{
+  color: blue;
+}
+
+.btn:active{
+  transform:translateY(2px);
+  box-shadow:0 8px 0 rgba(0,0,0,.16);
+}
+
+.powered{
+  margin-top:26px;
+  text-align:center;
+  font-size:18px;
+  color:rgba(0,0,0,.80);
+}
+.powered b{letter-spacing:.08em}
+
+.is-hidden{ display:none !important; }
+
+@media (max-width:820px){
+  .page-title{font-size:52px}
+  .tab{font-size:32px}
+  .label{font-size:28px}
+  .input{font-size:22px;height:50px}
+  .btn{font-size:22px;height:56px}
+  .row{grid-template-columns:110px 1fr; margin:18px 0}
+}
+@media (max-width:520px){
+  .actions{flex-direction:column}
+  .actions-3 .btn,.actions-1 .btn{width:min(280px,85%)}
+  .row{grid-template-columns:1fr}
+  .label{text-align:left}
+  .pwd-wrap{grid-template-columns: 1fr 56px;}
+}

@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運客運簡介</title>
+
+  <link rel="stylesheet" href="../aurorabuspublic.css">
+  <link rel="stylesheet" href="introduction.css">
+
+  <script src="../aurorabusstate.js" defer></script>
+  <script src="../aurorabusgoback.js" defer></script>
+  <script src="../aurorabusmenu.js" defer></script>
+  <script src="introduction.js" defer></script>
+</head>
+
+<body class="introductionpage" data-level="2" data-parent-href="../aurorabus.html">
+  <div id="overlay" class="overlay" aria-hidden="true"></div>
+
+  <aside id="sideMenu" class="side-menu" aria-hidden="true">
+    <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
+
+    <nav class="side-menu__nav" aria-label="主選單">
+      <img src="../輔助檔案/html圖片素材/auroralogo.png" class="menu-logo" alt="logo">
+      <a href="../aurorabus.html">首頁</a>
+      <a href="../timeseatch/timeseatch.html">時刻查詢</a>
+      <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
+
+      <div id="routeGroup" class="menu-group">
+        <button id="routeToggle" type="button" aria-expanded="false">路線查詢</button>
+        <ul id="routeSub" aria-label="路線子選單">
+          <li><a href="../routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
+          <li><a href="../routeseatch/routeseatch.html?area=FB&style=freeway">國道客運</a></li>
+        </ul>
+      </div>
+
+      <a href="../lostfind/lostfind.html">失物招領</a>
+      <a href="../busnews/busnews.html">公告資訊</a>
+      <a href="../mainsta/mainsta.html">場站據點</a>
+      <a href="../ticketfee/ticketfee.html">收費標準</a>
+      <a href="../introduction/introduction.html">客運簡介</a>
+      <a href="../scope/scope.html">營運範圍</a>
+      <a href="../ABN/ABN.html">客運須知</a>
+      <a href="../APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">客運企業系統</a>
+      <a href="../AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a>
+      <a href="../AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a>
+      <a href="../login/login.html" id="btnlogin">登入/註冊</a>
+      <button id="btnlogout" type="button">登出</button>
+      <a href="../member/member.html" id="menumemberentry" data-feature="memberCenter" aria-label="會員管理">
+        <div class="menu-account">
+          <img src="../輔助檔案/account/guest.png" id="menuaccountimg" class="menu-accountimg" alt="accountimg">
+          <span id="menuaccount" class="menu-accounttext">訪客</span>
+        </div>
+      </a>
+    </nav>
+  </aside>
+
+  <div class="publicbackgroundcolor-bg">
+    <header id="Header">
+      <div class="header-wrap">
+        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
+        <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
+        <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
+      </div>
+    </header>
+
+    <main class="introduction-main">
+      <section class="introduction-wrap">
+        <h1 class="introduction-title">客運簡介</h1>
+
+        <section class="introduction-card" aria-label="客運簡介內容">
+          <div id="introduction" class="introduction">
+            <iframe
+              id="introductionFrame"
+              class="introduction-pdf"
+              title="客運簡介 PDF"
+              src=""
+              loading="lazy">
+            </iframe>
+          </div>
+
+          <div id="introductionDownloadBlock" class="introduction-download" style="display:none;">
+            <a id="introductionDownloadLink" class="introduction-download-link" href="#" target="_blank" download>
+              下載客運簡介 PDF
+            </a>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <footer id="Footer">
+      <div class="footer-wrap">
+        <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
