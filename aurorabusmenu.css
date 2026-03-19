@@ -1,6 +1,6 @@
 /* ==========================================================================
-   aurorabuspublic.css
-   模組：aurorabuspublic（全站）
+   aurorabusmenu.css
+   模組：aurorabusmenu（全站）
    作用範圍：全站共用
    排序原則：由上到下（骨架 → Header/Footer → Overlay/Menu → RWD）
    ========================================================================== */
@@ -44,7 +44,7 @@ body.no-scroll { overflow: hidden; }
   --shadow-soft-active: 0 6px 10px rgba(0,0,0,.22);
 }
 
-.publicbackgroundcolor-bg{
+.menubackgroundcolor-bg{
   width: min(1200px, 100%);
   margin: 0 auto;
   background: linear-gradient(90deg,#1aa6b8 10%,#5bc36b 90%);

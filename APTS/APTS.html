@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>阿偌亞客運客運企業系統</title>
 
-  <link rel="stylesheet" href="../aurorabuspublic.css">
+  <link rel="stylesheet" href="../aurorabusmenu.css">
   <link rel="stylesheet" href="APTS.css">
 
   <script src="../aurorabusstate.js" defer></script>
@@ -33,7 +33,7 @@
   用途：側邊選單開啟時阻擋背景操作；點擊遮罩可關閉選單
   實作來源：
   - JS：aurorabusmenu.js
-  - CSS：aurorabuspublic.css
+  - CSS：aurorabusmenu.css
   ========================================================================== -->
   <div id="overlay" class="overlay" aria-hidden="true"></div>
 
@@ -43,7 +43,7 @@
   實作來源：
   - 行為控制：aurorabusmenu.js
   - 登入狀態：aurorabusstate.js
-  - 樣式：aurorabuspublic.css
+  - 樣式：aurorabusmenu.css
   ========================================================================== -->
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
@@ -111,9 +111,9 @@
   [B 公用模組] 全站背景容器
   用途：包覆 Header / Main / Footer，提供全站背景視覺
   實作來源：
-  - CSS：aurorabuspublic.css
+  - CSS：aurorabusmenu.css
   ========================================================================== -->
-  <div class="publicbackgroundcolor-bg">
+  <div class="menubackgroundcolor-bg">
 
     <!-- ==========================================================================
     [B 公用模組] Header 頁首區
@@ -121,7 +121,7 @@
     實作來源：
     - 返回行為：aurorabusgoback.js（#gobackBtn + data-parent-href）
     - 選單行為：aurorabusmenu.js（#menuBtn / #sideMenu / #overlay）
-    - 樣式：aurorabuspublic.css
+    - 樣式：aurorabusmenu.css
     ========================================================================== -->
     <header id="Header">
       <div class="header-wrap">
@@ -154,7 +154,7 @@
     [B 公用模組] Footer 頁尾區
     用途：顯示頁尾圖片
     實作來源：
-    - CSS：aurorabuspublic.css
+    - CSS：aurorabusmenu.css
     ========================================================================== -->
     <footer id="Footer">
       <div class="footer-wrap">
