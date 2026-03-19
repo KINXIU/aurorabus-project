@@ -1,6 +1,6 @@
 /* ========================================================================== */
 /* [A 模組資訊] aurorabusmenu.js | 全站共用：右側滑入式選單 + 入口守門 */
-/* 流程：menu/X/overlay/ESC 開關 → 路線下拉 → 受保護入口攔截(ticketing/APTS/member) */
+/* 流程：menu/X/overlay/ESC 開關 → 多組下拉（.menu-group） → 受保護入口攔截 */
 /* 依賴狀態：window.AuroraBusState（aurorabusstate.js） */
 /* 原則：不改 HTML 結構；避免重複綁定導致提示跳兩次 */
 /* ========================================================================== */
@@ -22,8 +22,6 @@
       sideMenu: qs("#sideMenu, .side-menu"),
       closeBtn: qs("#closeMenu, .side-menu__close, [data-action='closeMenu']"),
       overlay: qs("#overlay, .overlay"),
-      routeGroup: qs("#routeGroup"),
-      routeToggle: qs("#routeToggle"),
     };
   }
 
@@ -41,15 +39,43 @@
     document.body.classList.remove("no-scroll");
   }
 
-  function toggleRoute() {
-    const { routeGroup, routeToggle } = getEls();
-    if (!routeGroup || !routeToggle) return;
+  // 通用多組下拉：點擊某組時，其餘已開的自動關閉（手風琴效果）
+  function bindGroupToggles() {
+    const { sideMenu } = getEls();
+    if (!sideMenu) return;
 
-    const isOpen = routeGroup.classList.toggle("is-open");
-    routeToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    const groups = qsa(".menu-group", sideMenu);
+
+    groups.forEach(group => {
+      const toggle = qs(".menu-group__toggle", group);
+      if (!toggle || toggle.__AURORA_GROUP_BOUND__) return;
+      toggle.__AURORA_GROUP_BOUND__ = true;
+
+      if (!toggle.hasAttribute("aria-expanded")) {
+        toggle.setAttribute("aria-expanded", "false");
+      }
+
+      toggle.addEventListener("click", (e) => {
+        e.preventDefault();
+        const isOpen = group.classList.contains("is-open");
+
+        // 關閉所有其他已開的群組
+        groups.forEach(g => {
+          if (g !== group) {
+            g.classList.remove("is-open");
+            const t = qs(".menu-group__toggle", g);
+            if (t) t.setAttribute("aria-expanded", "false");
+          }
+        });
+
+        // 切換自己
+        group.classList.toggle("is-open", !isOpen);
+        toggle.setAttribute("aria-expanded", !isOpen ? "true" : "false");
+      });
+    });
   }
 
-  // ✅ 統一帳戶區 DOM：包成 .menu-account（讓 CSS 一致）
+  // 統一帳戶區 DOM：包成 .menu-account（讓 CSS 一致）
   function normalizeMenuAccountBlock() {
     const { sideMenu } = getEls();
     if (!sideMenu) return;
@@ -81,19 +107,17 @@
     const sys = (el.getAttribute("data-system") || "").toUpperCase();
     const href = (el.getAttribute("href") || "").toLowerCase();
 
-    // ✅ 已被 state.js 標記為鎖住（未登入帳戶區）→ 靜默擋下，不跳轉不彈窗
+    // 已被 state.js 標記為鎖住（未登入帳戶區）→ 靜默擋下，不跳轉不彈窗
     if (feature === "locked") return "locked";
 
-    // ✅ 會員中心入口（menu：帳戶那個 a）
+    // 會員中心入口
     if (feature === "membercenter" || href.includes("/member/")) return "member";
 
-    // ✅ 國道客運訂票系統：會員限定
+    // 國道客運訂票系統／查詢：會員限定
     if (feature === "ticketing" || sys === "AHPTTS" || href.includes("/ahptts/")) return "member";
+    if (sys === "AHPTTBI" || href.includes("/ahpttbi/")) return "member";
 
-    // ✅ 國道客運訂票查詢：會員限定
-    if (feature === "ticketing" || sys === "AHPTTBI" || href.includes("/ahpttbi/")) return "member";
-
-    // ✅ 客運企業系統：員工限定
+    // 客運企業系統：員工限定
     if (feature === "enterprisesystem" || sys === "APTS" || href.includes("/apts/")) return "employee";
 
     return null;
@@ -105,19 +129,19 @@
     try { return new URL(href, location.href).href; } catch { return href; }
   }
 
-  // ✅ 統一守門：先判斷「未登入」→ 再判斷「登入但身分不符」
+  // 統一守門
   function gateHandler(e) {
     const a = e.currentTarget;
     const need = getNeedFromEl(a);
     if (!need) return;
 
-    // ✅ locked = 未登入帳戶區（state.js 已移除 href），靜默擋下不做任何事
+    // locked = 未登入帳戶區（state.js 已移除 href），靜默擋下
     if (need === "locked") {
       e.preventDefault();
       return;
     }
 
-    // 沒有狀態模組時直接擋下，不顯示訊息
+    // 沒有狀態模組時直接擋下
     if (!S()) {
       e.preventDefault();
       return;
@@ -128,23 +152,35 @@
     const isLogin = auth.isLogin === true;
     const type = auth.type || "guest";
 
-    // 1) 未登入：直接鎖住，不跳任何訊息
+    // 未登入：alert 提示並導向登入頁
     if (!isLogin) {
       e.preventDefault();
+
+      const msg = need === "member"
+        ? "該頁面需登入會員帳號，按【確定】前往登入頁面"
+        : "該頁面需登入員工帳號，按【確定】前往登入頁面";
+
+      alert(msg);
+
+      try {
+        sessionStorage.setItem("loginRedirect", getHrefAbs(a));
+        sessionStorage.setItem("loginNeed", need);
+      } catch {}
+
+      location.href = S().getLoginUrl();
       return;
     }
 
-    // 2) 已登入且符合身分：放行
+    // 已登入且符合身分：放行
     const ok =
       (need === "member" && type === "member") ||
       (need === "employee" && type === "employee");
 
     if (ok) return;
 
-    // 3) 已登入但身分不符：直接擋住，不跳任何訊息
+    // 已登入但身分不符
     e.preventDefault();
     alert("您的帳號沒有權限進入此頁面，請確認是否使用正確的入口或聯繫阿偌亞客運客服中心 (03)495-9758");
-    return;
   }
 
   function bindGates() {
@@ -163,9 +199,10 @@
   }
 
   function init() {
-    const { menuBtn, closeBtn, overlay, routeToggle } = getEls();
+    const { menuBtn, closeBtn, overlay } = getEls();
 
     normalizeMenuAccountBlock();
+    bindGroupToggles();
 
     if (menuBtn) menuBtn.addEventListener("click", (e) => { e.preventDefault(); openMenu(); });
     if (closeBtn) closeBtn.addEventListener("click", (e) => { e.preventDefault(); closeMenu(); });
@@ -175,15 +212,11 @@
       if (e.key === "Escape") closeMenu();
     });
 
-    if (routeToggle) {
-      if (!routeToggle.hasAttribute("aria-expanded")) routeToggle.setAttribute("aria-expanded", "false");
-      routeToggle.addEventListener("click", (e) => { e.preventDefault(); toggleRoute(); });
-    }
-
     bindGates();
 
     window.addEventListener("AURORA_STATE_CHANGED", () => {
       normalizeMenuAccountBlock();
+      bindGroupToggles();
       bindGates();
     });
   }

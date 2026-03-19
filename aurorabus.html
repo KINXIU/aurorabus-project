@@ -11,6 +11,7 @@
   <script src="aurorabusstate.js" defer></script>
   <script src="aurorabusgoback.js" defer></script>
   <script src="aurorabusmenu.js" defer></script>
+  <script src="aurorabus.js" defer></script>
   <script src="busnews/busnews.js" defer></script>
   <script src="introduction/introduction.js" defer></script>
 </head>
@@ -39,24 +40,48 @@
       <a href="timeseatch/timeseatch.html">時刻查詢</a>
       <a href="ticketseatch/ticketseatch.html">票價查詢</a>
 
-      <div id="routeGroup" class="menu-group">
-        <button id="routeToggle" type="button" aria-expanded="false">路線查詢</button>
-        <ul id="routeSub" aria-label="路線子選單">
+      <!-- 路線查詢 ▼ -->
+      <div class="menu-group" data-group="route">
+        <button class="menu-group__toggle" type="button" aria-expanded="false">路線查詢</button>
+        <ul class="menu-group__sub" aria-label="路線子選單">
           <li><a href="routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
           <li><a href="routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
           <li><a href="routeseatch/routeseatch.html?area=FB&style=freeway">國道客運</a></li>
         </ul>
       </div>
-      <a href="lostfind/lostfind.html">失物招領</a>
-      <a href="busnews/busnews.html">公告資訊</a>
-      <a href="mainsta/mainsta.html">場站據點</a>
-      <a href="ticketfee/ticketfee.html">收費標準</a>
-      <a href="introduction/introduction.html">客運簡介</a>
-      <a href="scope/scope.html">營運範圍</a>
-      <a href="ABN/ABN.html">客運須知</a>
-      <a href="APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">客運企業系統</a> 
-      <a href="AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a> 
-      <a href="AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a> 
+
+      <!-- 旅客服務 ▼ -->
+      <div class="menu-group" data-group="passenger">
+        <button class="menu-group__toggle" type="button" aria-expanded="false">旅客服務</button>
+        <ul class="menu-group__sub" aria-label="旅客服務子選單">
+          <li><a href="lostfind/lostfind.html">失物招領</a></li>
+          <li><a href="busnews/busnews.html">公告資訊</a></li>
+        </ul>
+      </div>
+
+      <!-- 客運資訊 ▼ -->
+      <div class="menu-group" data-group="info">
+        <button class="menu-group__toggle" type="button" aria-expanded="false">客運資訊</button>
+        <ul class="menu-group__sub" aria-label="客運資訊子選單">
+          <li><a href="introduction/introduction.html">客運簡介</a></li>
+          <li><a href="scope/scope.html">營運範圍</a></li>
+          <li><a href="ABN/ABN.html">客運須知</a></li>
+          <li><a href="ticketfee/ticketfee.html">收費標準</a></li>
+          <li><a href="mainsta/mainsta.html">場站據點</a></li>
+        </ul>
+      </div>
+
+      <!-- 國道客運 ▼ -->
+      <div class="menu-group" data-group="freeway">
+        <button class="menu-group__toggle" type="button" aria-expanded="false">國道客運訂票</button>
+        <ul class="menu-group__sub" aria-label="國道客運子選單">
+          <li><a href="AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a></li>
+          <li><a href="AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a></li>
+        </ul>
+      </div>
+
+      <a href="APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">企業管理系統</a>
+
       <a href="login/login.html" id="btnlogin">登入/註冊</a>
       <button id="btnlogout" type="button">登出</button>
       <a href="" id="menumemberentry" aria-label="帳戶中心">  <!--href由state.js判斷登入身份-->
@@ -82,18 +107,37 @@
 
 <!-- [D 頁面主內容] 本頁功能實作區（各頁 JS/CSS 在此區運作） -->
     <main>
-      <section class="busfunctions">
-        <a href="timeseatch/timeseatch.html" class="btn">時刻查詢</a>
-        <a href="ticketseatch/ticketseatch.html" class="btn">票價查詢</a>
-        <a href="lostfind/lostfind.html" class="btn">失物招領</a>
-        <a href="mainsta/mainsta.html" class="btn">場站據點</a>
-        <a href="ticketfee/ticketfee.html" class="btn">收費標準</a>
-        <a href="scope/scope.html" class="btn">營運範圍</a>
-        <a href="ABN/ABN.html" class="btn">客運須知</a>
-        <a href="AHPTTS/AHPTTS.html" class="btn" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a>
-        <a href="AHPTTBI/AHPTTBI.html" class="btn" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a>
-      </section>
 
+      <!-- 橫向快捷導覽列 -->
+      <nav class="aurorabushome-topnav" aria-label="快捷導覽">
+        <a href="timeseatch/timeseatch.html" class="aurorabushome-topnav__item">時刻查詢</a>
+        <a href="ticketseatch/ticketseatch.html" class="aurorabushome-topnav__item">票價查詢</a>
+        <a href="lostfind/lostfind.html" class="aurorabushome-topnav__item">失物招領</a>
+
+        <!-- 客運資訊 ▼ -->
+        <div class="aurorabushome-topnav__group">
+          <button class="aurorabushome-topnav__item aurorabushome-topnav__toggle" type="button" aria-expanded="false">
+            客運資訊
+          </button>
+          <ul class="aurorabushome-topnav__dropdown" aria-label="客運資訊子選單">
+            <li><a href="scope/scope.html">營運範圍</a></li>
+            <li><a href="ABN/ABN.html">客運須知</a></li>
+            <li><a href="ticketfee/ticketfee.html">收費標準</a></li>
+            <li><a href="mainsta/mainsta.html">場站據點</a></li>
+          </ul>
+        </div>
+
+        <!-- 國道客運訂票 ▼ -->
+        <div class="aurorabushome-topnav__group">
+          <button class="aurorabushome-topnav__item aurorabushome-topnav__toggle" type="button" aria-expanded="false">
+            國道客運訂票
+          </button>
+          <ul class="aurorabushome-topnav__dropdown" aria-label="國道客運子選單">
+            <li><a href="AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a></li>
+            <li><a href="AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a></li>
+          </ul>
+        </div>
+      </nav>
       <section class="busrouteseatch">
         <a href="routeseatch/routeseatch.html?area=NTP&style=city" class="route-btn">新北<br>市區公車</a>
         <a href="routeseatch/routeseatch.html?area=TY&style=city" class="route-btn">桃園<br>市區公車</a>

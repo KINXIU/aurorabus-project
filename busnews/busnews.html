@@ -34,29 +34,55 @@
 
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
+
     <nav class="side-menu__nav" aria-label="主選單">
       <img src="../輔助檔案/html圖片素材/auroralogo.png" class="menu-logo" alt="logo">
       <a href="../aurorabus.html">首頁</a>
       <a href="../timeseatch/timeseatch.html">時刻查詢</a>
       <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
-      <div id="routeGroup" class="menu-group">
-        <button id="routeToggle" type="button" aria-expanded="false">路線查詢</button>
-        <ul id="routeSub" aria-label="路線子選單">
+
+      <!-- 路線查詢 ▼ -->
+      <div class="menu-group" data-group="route">
+        <button class="menu-group__toggle" type="button" aria-expanded="false">路線查詢</button>
+        <ul class="menu-group__sub" aria-label="路線子選單">
           <li><a href="../routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
           <li><a href="../routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
           <li><a href="../routeseatch/routeseatch.html?area=FB&style=freeway">國道客運</a></li>
         </ul>
       </div>
-      <a href="../lostfind/lostfind.html">失物招領</a>
-      <a href="../busnews/busnews.html">公告資訊</a>
-      <a href="../mainsta/mainsta.html">場站據點</a>
-      <a href="../ticketfee/ticketfee.html">收費標準</a>
-      <a href="../introduction/introduction.html">客運簡介</a>
-      <a href="../scope/scope.html">營運範圍</a>
-      <a href="../ABN/ABN.html">客運須知</a>
-      <a href="../APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">客運企業系統</a>
-      <a href="../AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a>
-      <a href="../AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a>
+
+      <!-- 旅客服務 ▼ -->
+      <div class="menu-group" data-group="passenger">
+        <button class="menu-group__toggle" type="button" aria-expanded="false">旅客服務</button>
+        <ul class="menu-group__sub" aria-label="旅客服務子選單">
+          <li><a href="../lostfind/lostfind.html">失物招領</a></li>
+          <li><a href="../busnews/busnews.html">公告資訊</a></li>
+        </ul>
+      </div>
+
+      <!-- 客運資訊 ▼ -->
+      <div class="menu-group" data-group="info">
+        <button class="menu-group__toggle" type="button" aria-expanded="false">客運資訊</button>
+        <ul class="menu-group__sub" aria-label="客運資訊子選單">
+          <li><a href="../introduction/introduction.html">客運簡介</a></li>
+          <li><a href="../scope/scope.html">營運範圍</a></li>
+          <li><a href="../ABN/ABN.html">客運須知</a></li>
+          <li><a href="../ticketfee/ticketfee.html">收費標準</a></li>
+          <li><a href="../mainsta/mainsta.html">場站據點</a></li>
+        </ul>
+      </div>
+
+      <!-- 國道客運 ▼ -->
+      <div class="menu-group" data-group="freeway">
+        <button class="menu-group__toggle" type="button" aria-expanded="false">國道客運訂票</button>
+        <ul class="menu-group__sub" aria-label="國道客運子選單">
+          <li><a href="../AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a></li>
+          <li><a href="../AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a></li>
+        </ul>
+      </div>
+
+      <a href="../APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">企業管理系統</a>
+
       <a href="../login/login.html" id="btnlogin">登入/註冊</a>
       <button id="btnlogout" type="button">登出</button>
       <a href="" id="menumemberentry" aria-label="帳戶中心">  <!--href由state.js判斷登入身份-->

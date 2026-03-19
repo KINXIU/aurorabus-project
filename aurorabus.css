@@ -235,6 +235,112 @@
 .aurorabuspage .links-container button:active{ transform: scale(0.98); }
 
 /* --------------------------------------------------------------------------
+   首頁橫向快捷導覽列
+   -------------------------------------------------------------------------- */
+
+.aurorabuspage .aurorabushome-topnav {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  flex-wrap: nowrap;
+
+  background: purple;
+  border-radius: 999px;
+  padding: 0 8px;
+  margin: 12px 0 18px;
+
+  position: relative;
+}
+
+.aurorabuspage .aurorabushome-topnav__item {
+  flex: 1 1 0;          /* 平分五等分 */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  text-align: center;
+
+  padding: 14px 8px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  font-size: 36px;
+  font-weight: 900;
+  color: yellow;
+  letter-spacing: 1px;
+
+  border-radius: 999px;
+  transition: background .15s ease;
+  user-select: none;
+}
+
+.aurorabuspage .aurorabushome-topnav__item:hover {
+  background: rgba(255,255,255,.18);
+}
+
+.aurorabuspage .aurorabushome-topnav__item:active {
+  background: rgba(255,255,255,.30);
+}
+
+/* 下拉箭頭 */
+.aurorabuspage .aurorabushome-topnav__toggle::after {
+  content: " ▼";
+  font-size: 15px;
+  opacity: .85;
+}
+.aurorabuspage .aurorabushome-topnav__toggle[aria-expanded="true"]::after {
+  content: " ▲";
+}
+
+/* 下拉群組容器 */
+.aurorabuspage .aurorabushome-topnav__group {
+  flex: 1 1 0;          /* 與其他項目平分 */
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+/* 下拉選單 */
+.aurorabuspage .aurorabushome-topnav__dropdown {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+  min-width: 160px;
+
+  background: purple;
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.22);
+  overflow: hidden;
+}
+
+.aurorabuspage .aurorabushome-topnav__group.is-open .aurorabushome-topnav__dropdown {
+  display: block;
+}
+
+.aurorabuspage .aurorabushome-topnav__dropdown li a {
+  display: block;
+  padding: 12px 20px;
+  font-size: 30px;
+  font-weight: 800;
+  color: white;
+  white-space: nowrap;
+  text-align: center;
+  transition: background .12s ease;
+}
+
+.aurorabuspage .aurorabushome-topnav__dropdown li a:hover {
+  background: rgba(255,255,255,.18);
+}
+
+/* --------------------------------------------------------------------------
    RWD
    -------------------------------------------------------------------------- */
 @media (max-width: 720px){

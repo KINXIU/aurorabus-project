@@ -14,8 +14,8 @@ html, body { margin: 0; padding: 0; }
 body {
   font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", Arial, sans-serif;
   line-height: 1.5;
-  color: #000;
-  background: #fff;
+  color: black;
+  background: white;
 }
 a, a:hover, a:active, a:visited { color: inherit; text-decoration: none; }
 button { font: inherit; }
@@ -32,7 +32,7 @@ body.no-scroll { overflow: hidden; }
   --menu-text-color: green;
   --menu-text-size: 25px;
 
-  --submenu-text-color: orange;
+  --submenu-text-color: blue;
   --submenu-text-size: 20px;
 
   --header-btn-size: 52px;
@@ -171,6 +171,7 @@ body.no-scroll { overflow: hidden; }
 
 .side-menu__nav > a,
 .side-menu__nav > button,
+.menu-group__toggle,
 #routeToggle{
   min-height: 56px;
   width: 100%;
@@ -194,18 +195,22 @@ body.no-scroll { overflow: hidden; }
 
 .side-menu__nav > a:hover,
 .side-menu__nav > button:hover,
+.menu-group__toggle:hover,
 #routeToggle:hover{
   background: rgba(238,241,251,.92);
 }
 
 .side-menu__nav > a:active,
 .side-menu__nav > button:active,
+.menu-group__toggle:active,
 #routeToggle:active{
   transform: scale(.95);
 }
 
 .side-menu__nav > button:focus,
-.side-menu__nav > button:focus-visible{
+.side-menu__nav > button:focus-visible,
+.menu-group__toggle:focus,
+.menu-group__toggle:focus-visible{
   outline: none;
   box-shadow: none;
 }
@@ -215,11 +220,13 @@ body.no-scroll { overflow: hidden; }
   gap: 8px;
 }
 
-#routeToggle{
+#routeToggle,
+.menu-group__toggle{
   position: relative;
   padding: 0 38px;
 }
-#routeToggle::after{
+#routeToggle::after,
+.menu-group__toggle::after{
   content: "▾";
   position: absolute;
   right: 14px;
@@ -228,20 +235,24 @@ body.no-scroll { overflow: hidden; }
   font-size: 18px;
   opacity: .8;
 }
-#routeToggle[aria-expanded="true"]::after{ content: "▴"; }
+#routeToggle[aria-expanded="true"]::after,
+.menu-group__toggle[aria-expanded="true"]::after{ content: "▴"; }
 
-#routeSub{
+#routeSub,
+.menu-group__sub{
   list-style: none;
   margin: 0;
   padding: 0;
   display: none;
 }
-#routeGroup.is-open #routeSub{
+#routeGroup.is-open #routeSub,
+.menu-group.is-open .menu-group__sub{
   display: grid;
   gap: 6px;
 }
 
-#routeSub a{
+#routeSub a,
+.menu-group__sub a{
   min-height: 50px;
   display: grid;
   place-items: center;
@@ -256,8 +267,10 @@ body.no-scroll { overflow: hidden; }
   text-align: center;
   transition: transform .1s ease, background-color .1s ease;
 }
-#routeSub a:hover{ background: rgba(229,233,251,.92); }
-#routeSub a:active{ transform: scale(.95); }
+#routeSub a:hover,
+.menu-group__sub a:hover{ background: rgba(229,233,251,.92); }
+#routeSub a:active,
+.menu-group__sub a:active{ transform: scale(.95); }
 
 
 .menu-account{
@@ -304,14 +317,18 @@ body.no-scroll { overflow: hidden; }
   text-overflow: ellipsis;
 }
 
-/* RWD 以上、@media 以前補充 */
-
-/* 帳戶入口鎖定狀態（未登入時） */
-#menumemberentry.is-disabled,
-a.is-disabled {
-  pointer-events: none;
-  cursor: not-allowed;
+/* ------------------------------
+   帳戶入口鎖定（未登入訪客）
+   用父層 wrapper 顯示禁止游標，內層 a 移除 href 後 pointer-events 自然失效
+------------------------------ */
+#menumemberentry.is-disabled{
+  cursor: default;
   user-select: none;
+}
+
+/* pointer-events:none 要加在 a 本身（href 已被移除，但以防萬一） */
+a.is-disabled{
+  pointer-events: none;
 }
 
 /* ------------------------------
