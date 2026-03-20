@@ -15,19 +15,19 @@
 
 .routepage .page-title{
   margin: 8px 0 14px;
-  padding-left: 100px;
   font-size: 50px;
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
   line-height: 1.1;
+  text-align: center;
 }
 
 .routepage .page-subtitle{
-  margin-left: 14px;
   font-size: 50px;
   font-weight: 900;
-  color: palevioletred;
+  color: hotpink;
+  text-align: center;
 }
 
 .routepage .route-board{
@@ -42,8 +42,9 @@
 .routepage .route-actions{
   display: flex;
   gap: 16px;
-  justify-content: flex-start;
+  justify-content: center;
   margin-bottom: 14px;
+  text-align: center;
 }
 
 .routepage .action-btn{
@@ -80,9 +81,9 @@
 }
 
 .routepage .route-billing{
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 10px;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
   align-items: center;
 }
 
@@ -90,6 +91,7 @@
   font-size: 36px;
   font-weight: 900;
   color: red;
+  text-align: center;
 }
 
 .routepage .map-wrap{
@@ -396,7 +398,6 @@
   }
 
   .routepage .page-title{
-    padding-left: 18px;
     font-size: 40px;
   }
 

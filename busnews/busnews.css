@@ -1,11 +1,10 @@
 /* ========================================================================== 
    [A 模組資訊] busnews.css | 公告資訊頁樣式（busnews.html）
    功能：
-   - 列表頁（busnews.html）：公告表格、分頁區塊
+   - 列表頁（busnews.html）：公告表格、篩選區塊、分頁區塊
    - 首頁 Top8（aurorabus.html 內嵌區）：公告 Top8 表格樣式
    - 單筆頁（busnewssingle.html）：公告詳情版面
    作用範圍：.aurorabuspage / .busnewspage / .busnewssinglepage
-   概略流程：頁面載入 → 套用版面骨架 → 套用表格/標題/按鈕樣式 → RWD 調整
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -53,11 +52,13 @@
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
+  text-align: center;
 }
 
 .busnewspage .news-title .news-no{
   color: hotpink;
   font-weight: 900;
+  text-align: center;
 }
 
 .busnewspage .board{
@@ -65,6 +66,112 @@
   padding: 10px;
   background: rgba(255,255,255,.18);
   box-shadow: 0 16px 30px rgba(0,0,0,.18);
+}
+
+.busnewspage .news-filter{
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 20px 16px 10px;
+  margin-bottom: 0;
+}
+
+.busnewspage .news-filter__group{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 180px;
+}
+
+.busnewspage .news-filter__label{
+  font-size: 36px;
+  font-weight: 900;
+  color: blue;
+  text-align: center;
+}
+
+.busnewspage .news-filter__input-wrap{
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.busnewspage .news-filter__input{
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,.88);
+  font-size: 25px;
+  font-weight: 900;
+  cursor: text;
+}
+
+.busnewspage .news-filter__input::placeholder{
+  color: rgba(0,0,200,.40);
+  font-weight: 700;
+}
+
+.busnewspage .news-filter__input[type="date"]{
+  padding: 0 12px;
+  color-scheme: light;
+  font-size: 25px;
+  font-weight: 900;
+  color: black !important;
+}
+
+.busnewspage .news-filter__input[type="date"]:not([data-has-value="true"]){
+  color: rgba(0,0,200,.45) !important;
+}
+
+.busnewspage .news-filter__input:focus{
+  box-shadow: 0 0 0 3px rgba(0,0,200,.25);
+}
+
+.busnewspage .news-filter__group--btn{
+  flex-direction: row;
+  align-items: flex-end;
+  gap: 10px;
+  min-width: unset;
+}
+
+.busnewspage .news-filter__search-btn,
+.busnewspage .news-filter__reset-btn{
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: none;
+  font-size: 20px;
+  font-weight: 900;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity .15s ease;
+}
+
+.busnewspage .news-filter__search-btn{ background: rgba(255,255,255,.65); color: blue; }
+.busnewspage .news-filter__reset-btn{ background: rgba(255,255,255,.65); color: blue; }
+.busnewspage .news-filter__search-btn:hover,
+.busnewspage .news-filter__reset-btn:hover{ text-decoration: underline; }
+
+.busnewspage .news-result-title{
+  text-align: center;
+  font-size: 36px;
+  font-weight: 900;
+  color: blue;
+  margin: 10px 0 8px;
+  letter-spacing: 2px;
+}
+
+.busnewspage .news-empty{
+  font-size: 30px;
+  font-weight: 900;
+  color: red;
+  text-align: center;
+  padding: 40px 0;
 }
 
 .busnewspage .board-inner{

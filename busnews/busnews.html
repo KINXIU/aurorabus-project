@@ -29,7 +29,6 @@
        3) Account/State：選單登入狀態與顯示（aurorabusstate.js + aurorabusmenu.js）
        4) 公用外框：.menubackgroundcolor-bg + header/footer 圖片（aurorabusmenu.css）
        ======================================================================= -->
-
   <div id="overlay" class="overlay" aria-hidden="true"></div>
 
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
@@ -110,12 +109,41 @@
          3) 分頁按鈕：#prevBtn / #nextBtn（busnews.js 綁定 click）
          4) 筆數顯示：#newsCount（busnews.js 於 render 更新文案）
          ===================================================================== -->
-
     <main>
       <section class="news-page">
         <h1 class="news-title page-title">公告資訊<span id="newsNo" class="news-no"></span></h1>
 
         <div class="board">
+          <div class="news-filter">
+            <div class="news-filter__group">
+              <label class="news-filter__label" for="filterDate">發布日期</label>
+              <div class="news-filter__input-wrap">
+                <input type="date" id="filterDate" class="news-filter__input" placeholder="yyyy/mm/dd">
+              </div>
+            </div>
+
+            <div class="news-filter__group">
+              <label class="news-filter__label" for="filterRoute">相關</label>
+              <div class="news-filter__input-wrap">
+                <input type="text" id="filterRoute" class="news-filter__input" placeholder="輸入路線編號">
+              </div>
+            </div>
+
+            <div class="news-filter__group">
+              <label class="news-filter__label" for="filterSummary">摘要</label>
+              <div class="news-filter__input-wrap">
+                <input type="text" id="filterSummary" class="news-filter__input" placeholder="輸入摘要關鍵字">
+              </div>
+            </div>
+
+            <div class="news-filter__group news-filter__group--btn">
+              <button id="filterSearchBtn" type="button" class="news-filter__search-btn">查詢</button>
+              <button id="filterResetBtn"  type="button" class="news-filter__reset-btn">重置</button>
+            </div>
+          </div>
+
+          <h2 class="news-result-title">公告資訊篩選結果</h2>
+          
           <div class="board-inner">
             <table class="board-table" aria-label="公告列表">
               <thead>

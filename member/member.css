@@ -16,12 +16,12 @@
 
 .memberpage .page-title{
   margin: 8px 0 14px;
-  padding-left: 100px;
   font-size: 50px;
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
   line-height: 1.1;
+  text-align: center;
 }
 
 .memberpage .page-subtitle{
@@ -29,6 +29,7 @@
   font-size: 50px;
   font-weight: 900;
   color: hotpink;
+  text-align: center;
 }
 
 .memberpage .avatar-float{

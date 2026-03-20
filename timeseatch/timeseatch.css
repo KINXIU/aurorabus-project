@@ -25,6 +25,7 @@
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
+  text-align: center;
 }
 
 .timeseatchpage .time-card{
@@ -49,6 +50,7 @@
   color: blue;
   margin: 0 0 10px;
   padding-left: 6px;
+  text-align: center;
 }
 
 .timeseatchpage .filter-select{
@@ -58,11 +60,12 @@
   border-radius: 999px;
   border: 2px solid rgba(255,255,255,.75);
   background: rgba(255,255,255,.78);
-  font-size: 20px;
+  font-size: 25px;
   font-weight: 900;
   padding: 0 16px;
   outline: none;
   cursor: pointer;
+
 }
 
 .timeseatchpage .filter-select:disabled{

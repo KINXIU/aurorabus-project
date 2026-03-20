@@ -28,16 +28,19 @@
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
+  text-align: center;
 }
 
 /* --------------------------------------------------------------------------
-   類別切換（保留）
+   類別切換（在框內，置中）
    -------------------------------------------------------------------------- */
 .ABNpage .abn-tabs{
   display: flex;
   gap: 18px;
   align-items: center;
-  margin: 0 0 18px;
+  justify-content: center;  /* 置中 */
+  padding: 18px 16px 10px;  /* 框內上下留白 */
+  margin: 0;
   flex-wrap: wrap;
 }
 

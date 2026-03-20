@@ -110,6 +110,37 @@
         <h1 class="lostfind-title">失物招領</h1>
 
         <div class="lostfind-board">
+
+          <!-- 篩選查詢列（在框內） -->
+          <div class="lostfind-filter">
+            <div class="lostfind-filter__group">
+              <label class="lostfind-filter__label" for="filterDate">遺失日期</label>
+              <div class="lostfind-filter__input-wrap">
+                <input type="date" id="filterDate" class="lostfind-filter__input" placeholder="yyyy/mm/dd">
+              </div>
+            </div>
+
+            <div class="lostfind-filter__group">
+              <label class="lostfind-filter__label" for="filterItem">遺失物品</label>
+              <div class="lostfind-filter__input-wrap">
+                <input type="text" id="filterItem" class="lostfind-filter__input" placeholder="輸入物品名稱">
+              </div>
+            </div>
+
+            <div class="lostfind-filter__group">
+              <label class="lostfind-filter__label" for="filterStyle">物品特徵</label>
+              <div class="lostfind-filter__input-wrap">
+                <input type="text" id="filterStyle" class="lostfind-filter__input" placeholder="輸入特徵描述">
+              </div>
+            </div>
+
+            <div class="lostfind-filter__group lostfind-filter__group--btn">
+              <button id="filterSearchBtn" type="button" class="lostfind-filter__search-btn">查詢</button>
+              <button id="filterResetBtn"  type="button" class="lostfind-filter__reset-btn">重置</button>
+            </div>
+          </div>
+
+          <h2 class="lostfind-result-title">失物招領篩選結果</h2>
           <div class="lostfind-board-inner">
             <table class="lostfind-table">
               <thead>

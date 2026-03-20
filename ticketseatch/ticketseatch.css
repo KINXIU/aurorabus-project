@@ -28,7 +28,7 @@
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
-  text-align: left;
+  text-align: center;
 }
 
 .ticketseatchpage .ticket-card{
@@ -47,6 +47,7 @@
   color: blue;
   margin-bottom: 10px;
   font-size: 36px;
+  text-align: center;
 }
 
 .ticketseatchpage .grid-2{
@@ -67,20 +68,23 @@
   border-radius: 999px;
   border: 2px solid rgba(255,255,255,.75);
   background: rgba(255,255,255,.78);
-  font-size: 22px;
+  font-size: 25px;
   font-weight: 900;
   padding: 0 16px;
   outline: none;
+  display: block;      
+  margin: 0 auto;      
   cursor: pointer;
 }
 
 .ticketseatchpage .select:disabled{
   opacity: .55;
-  cursor: not-allowed;
+  cursor: default; 
 }
 
 .ticketseatchpage .radio-row{
   display: flex;
+  justify-content: center;
   gap: 26px;
   align-items: center;
   height: 52px;
@@ -94,30 +98,47 @@
   font-size: 30px;
   color: blue;
   user-select: none;
-  cursor: pointer;
+  cursor: pointer; 
 }
 
 .ticketseatchpage .radio-item input{
   width: 25px;
   height: 25px;
   accent-color: blue;
+  cursor: pointer;
 }
 
 .ticketseatchpage .citizencard{
-  display: inline-flex;
+  display: flex;          
+  justify-content: center; 
+  width: fit-content;      
+  margin: 0 auto;          
+
   align-items: center;
   gap: 12px;
   font-weight: 900;
   font-size: 30px;
   color: blue;
   user-select: none;
-  cursor: pointer;
+  cursor: pointer; 
 }
 
 .ticketseatchpage #citizenCard{
   width: 25px;
   height: 25px;
   accent-color: black;
+  cursor: pointer;
+}
+
+.ticketseatchpage .radio-item:has(input:disabled),
+.ticketseatchpage .citizencard:has(input:disabled) {
+  opacity: 0.55;
+  cursor: default; 
+}
+
+.ticketseatchpage .radio-item input:disabled,
+.ticketseatchpage #citizenCard:disabled {
+  cursor: default;
 }
 
 .ticketseatchpage .result-title{

@@ -14,19 +14,19 @@
 
 .routeseatchpage .page-title{
   margin: 8px 0 14px;
-  padding-left: 100px;
   font-size: 50px;
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
   line-height: 1.1;
+  text-align: center;
 }
 
 .routeseatchpage .page-subtitle{
-  margin-left: 14px;
   font-size: 50px;
   font-weight: 900;
   color: hotpink;
+  text-align: center;
 }
 
 .routeseatchpage .route-board{
@@ -96,13 +96,21 @@
   transform: scale(.95);
 }
 
+.routeseatchpage .route-notice{
+  margin: 14px auto 0;
+  width: min(1100px, 92%);
+  font-size: 25px;
+  font-weight: 900;
+  color: blue;
+  text-align: center;
+}
+
 @media (max-width: 720px){
   .routeseatchpage .route-main{
     padding: 14px 14px 34px;
   }
 
   .routeseatchpage .page-title{
-    padding-left: 18px;
     font-size: 40px;
   }
 

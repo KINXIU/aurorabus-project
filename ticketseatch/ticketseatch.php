@@ -21,7 +21,8 @@ $conn = sqlsrv_connect($serverName, $connectionInfo);
 if ($conn === false) {
   echo json_encode([
     "error" => "DB_CONNECT_FAILED",
-    "message" => "資料庫連線失敗"
+    "message" => "資料庫連線失敗",
+    "db_error" => sqlsrv_errors() // ✅ 顯示底層連線錯誤
   ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
   exit;
 }
@@ -39,7 +40,7 @@ $routeOrder = "
 function fetchAll($conn, string $sql, callable $mapRow): array {
   $stmt = sqlsrv_query($conn, $sql);
   if ($stmt === false) {
-    return [null, sqlsrv_errors()];
+    return [null, sqlsrv_errors()]; // ✅ 捕捉 SQL 錯誤
   }
 
   $rows = [];
@@ -51,12 +52,17 @@ function fetchAll($conn, string $sql, callable $mapRow): array {
   return [$rows, null];
 }
 
-function failAndExit($conn, string $code, string $message): void {
+// ✅ 升級：如果失敗，直接把資料庫的真實錯誤 ($dbErr) 吐給前端看！
+function failAndExit($conn, string $code, string $message, $dbErr = null): void {
   if ($conn) sqlsrv_close($conn);
-  echo json_encode([
+  $res = [
     "error" => $code,
     "message" => $message
-  ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+  ];
+  if ($dbErr) {
+    $res["db_error"] = $dbErr;
+  }
+  echo json_encode($res, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
   exit;
 }
 
@@ -74,7 +80,8 @@ $sqlRoutes = "
     routearea,
     routestyle,
     billing,
-    tickettype
+    tickettype,
+    feetickettype
   FROM dbo.[路線資料集]
   WHERE routeID IS NOT NULL
   ORDER BY {$routeOrder}
@@ -89,13 +96,14 @@ $sqlRoutes = "
     "routearea"   => $r["routearea"],
     "routestyle"  => $r["routestyle"],
     "billing"     => $r["billing"],
-    "tickettype"  => $r["tickettype"]
+    "tickettype"  => $r["tickettype"],
+    "feetickettype" => $r["feetickettype"]
   ];
 });
-if ($routes === null) failAndExit($conn, "ROUTES_QUERY_FAILED", "路線資料查詢失敗");
+if ($routes === null) failAndExit($conn, "ROUTES_QUERY_FAILED", "路線資料查詢失敗", $err);
 
 
-// 2-2 站點資訊
+// 2-2 站點資訊 (✅ 精簡 ORDER BY，拔除多餘的 TRY_CONVERT)
 $sqlStops = "
   SELECT
     RTRIM(routeID) AS routeID,
@@ -105,22 +113,20 @@ $sqlStops = "
     keysta
   FROM dbo.[站點資訊]
   WHERE routeID IS NOT NULL
-  ORDER BY
-    {$routeOrder},
-    TRY_CONVERT(int, stainno) ASC,
-    stainno ASC
+  AND stainno IS NOT NULL
+  ORDER BY {$routeOrder}, stainno ASC
 ";
 
 [$stops, $err] = fetchAll($conn, $sqlStops, function ($r) {
   return [
     "routeID"  => $r["routeID"],
     "staname"  => $r["staname"],
-    "stainno"  => ($r["stainno"]  !== null) ? (int)$r["stainno"] : null,
-    "staoutno" => ($r["staoutno"] !== null) ? (int)$r["staoutno"] : null,
-    "keysta"   => ($r["keysta"] !== null && $r["keysta"] !== "") ? (int)$r["keysta"] : null
+    "stainno"  => is_numeric($r["stainno"])  ? (int)$r["stainno"]  : null,
+    "staoutno" => is_numeric($r["staoutno"]) ? (int)$r["staoutno"] : null,
+    "keysta"   => is_numeric($r["keysta"])   ? (int)$r["keysta"]   : null
   ];
 });
-if ($stops === null) failAndExit($conn, "STOPS_QUERY_FAILED", "站點資料查詢失敗");
+if ($stops === null) failAndExit($conn, "STOPS_QUERY_FAILED", "站點資料查詢失敗", $err);
 
 
 // 2-3 順行票價表
@@ -136,27 +142,22 @@ $sqlForward = "
     FBfare
   FROM dbo.[路線順行方向票價表]
   WHERE routeID IS NOT NULL
-  ORDER BY
-    {$routeOrder},
-    TRY_CONVERT(int, stainstartno) ASC,
-    TRY_CONVERT(int, stainfinishno) ASC,
-    stainstartno ASC,
-    stainfinishno ASC
+  ORDER BY {$routeOrder}, stainstartno ASC, stainfinishno ASC
 ";
 
 [$forwardFares, $err] = fetchAll($conn, $sqlForward, function ($r) {
   return [
     "routeID"         => $r["routeID"],
-    "stainstartno"    => ($r["stainstartno"]  !== null) ? (int)$r["stainstartno"] : null,
-    "stainfinishno"   => ($r["stainfinishno"] !== null) ? (int)$r["stainfinishno"] : null,
-    "stainkm"         => ($r["stainkm"] !== null) ? (float)$r["stainkm"] : null,
+    "stainstartno"    => is_numeric($r["stainstartno"])  ? (int)$r["stainstartno"]  : null,
+    "stainfinishno"   => is_numeric($r["stainfinishno"]) ? (int)$r["stainfinishno"] : null,
+    "stainkm"         => is_numeric($r["stainkm"]) ? (float)$r["stainkm"] : null,
     "stastartstages"  => $r["stastartstages"],
     "stafinishstages" => $r["stafinishstages"],
     "stabuffer"       => $r["stabuffer"],
-    "FBfare"        => ($r["FBfare"] !== null) ? (int)$r["FBfare"] : null
+    "FBfare"          => is_numeric($r["FBfare"]) ? (int)$r["FBfare"] : null
   ];
 });
-if ($forwardFares === null) failAndExit($conn, "FORWARD_QUERY_FAILED", "順行票價查詢失敗");
+if ($forwardFares === null) failAndExit($conn, "FORWARD_QUERY_FAILED", "順行票價查詢失敗", $err);
 
 
 // 2-4 逆行票價表
@@ -172,32 +173,27 @@ $sqlBackward = "
     FBfare
   FROM dbo.[路線逆行方向票價表]
   WHERE routeID IS NOT NULL
-  ORDER BY
-    {$routeOrder},
-    TRY_CONVERT(int, staoutstartno) ASC,
-    TRY_CONVERT(int, staoutfinishno) ASC,
-    staoutstartno ASC,
-    staoutfinishno ASC
+  ORDER BY {$routeOrder}, staoutstartno ASC, staoutfinishno ASC
 ";
 
 [$backwardFares, $err] = fetchAll($conn, $sqlBackward, function ($r) {
   return [
     "routeID"         => $r["routeID"],
-    "staoutstartno"   => ($r["staoutstartno"]  !== null) ? (int)$r["staoutstartno"] : null,
-    "staoutfinishno"  => ($r["staoutfinishno"] !== null) ? (int)$r["staoutfinishno"] : null,
-    "staoutkm"        => ($r["staoutkm"] !== null) ? (float)$r["staoutkm"] : null,
+    "staoutstartno"   => is_numeric($r["staoutstartno"])  ? (int)$r["staoutstartno"]  : null,
+    "staoutfinishno"  => is_numeric($r["staoutfinishno"]) ? (int)$r["staoutfinishno"] : null,
+    "staoutkm"        => is_numeric($r["staoutkm"]) ? (float)$r["staoutkm"] : null,
     "stastartstages"  => $r["stastartstages"],
     "stafinishstages" => $r["stafinishstages"],
     "stabuffer"       => $r["stabuffer"],
-    "FBfare"        => ($r["FBfare"] !== null) ? (int)$r["FBfare"] : null
+    "FBfare"          => is_numeric($r["FBfare"]) ? (int)$r["FBfare"] : null
   ];
 });
-if ($backwardFares === null) failAndExit($conn, "BACKWARD_QUERY_FAILED", "逆行票價查詢失敗");
+if ($backwardFares === null) failAndExit($conn, "BACKWARD_QUERY_FAILED", "逆行票價查詢失敗", $err);
 
 sqlsrv_close($conn);
 
 // ------------------------------
-// 3) 統一輸出（⚠️ key 不改）
+// 3) 統一輸出
 // ------------------------------
 $result = [
   "路線資料集"  => $routes,
@@ -205,9 +201,6 @@ $result = [
   "順行票價表"  => $forwardFares,
   "逆行票價表"  => $backwardFares
 ];
-
-// 若你要方便肉眼檢查，可把下一行改成 JSON_PRETTY_PRINT（但正式版不需要）
-// echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT);
 
 echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 ?>
