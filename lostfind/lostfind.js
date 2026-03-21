@@ -169,7 +169,7 @@ document.addEventListener("DOMContentLoaded", async () => { // 入口：DOM 完�
 
   } catch (err) { // 載入失敗
     console.error("失物招領載入失敗：", err);
-    tbody.innerHTML = `<tr><td colspan="4">失物招領資料載入失敗</td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="5">失物招領資料載入失敗</td></tr>`;
     if (countEl) countEl.textContent = "失物招領載入失敗";
     setDisabled(prevBtn, true);
     setDisabled(nextBtn, true);
