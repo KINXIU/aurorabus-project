@@ -25,7 +25,7 @@ if ($conn === false) { // 若連線失敗 //
     exit; // 結束程式 //
 } // 連線失敗 if 結束 //
 
-// ✅ SQL：失物招領 + 場站資訊（抓中文站名） //
+// SQL：失物招領 + 場站資訊（抓中文站名） //
 $sql = " 
     SELECT
         RTRIM(l.lostfindID) AS lostfindID,                              -- 失物招領編號（去尾空白）
@@ -33,7 +33,7 @@ $sql = "
         l.finditems,                                                   -- 拾得物品
         l.itemsstyle,                                                  -- 物品類別
         RTRIM(l.mainstaID) AS mainstaID,                                -- 場站代號（去尾空白）
-        RTRIM(ms.mainstaname) AS mainstaname                            -- ✅ 場站中文名（去尾空白）
+        RTRIM(ms.mainstaname) AS mainstaname                            -- 場站中文名（去尾空白）
     FROM dbo.[失物招領] AS l
     INNER JOIN dbo.[場站資訊] AS ms
         ON RTRIM(l.mainstaID) = RTRIM(ms.mainstaID)                     -- 用 mainstaID 關聯（雙方去尾空白避免對不到）
