@@ -5,7 +5,7 @@
 /* 資料來源：資料庫「專題」｜資料表：dbo.[場站資訊]｜輸出 Key：場站資訊 */ // 模組註解-來源
 /* ========================================================================== */ // 模組註解-框線
 
-// ✅ 0. 回應格式：JSON（PHP(導出之虛擬JSON)，直送 JS，不存實體檔）
+// 0. 回應格式：JSON（PHP(導出之虛擬JSON)，直送 JS，不存實體檔）
 header("Content-Type: application/json; charset=utf-8");
 
 // 1. 資料庫連線設定
@@ -26,17 +26,18 @@ if ($conn === false) {
     exit;
 }
 
-// 2. SQL 查詢與資料整理
+// 2. SQL 查詢與資料整理（代理主鍵 id 為 PK，mainstaID 為 UK）
 $sql = "
-    SELECT 
-        RTRIM(mainstaID) AS mainstaID,
+    SELECT
+        id,        
+        RTRIM(mainstaID)    AS mainstaID,
         mainstaname,
         mainstaaddress,
         mainstatel,
         iframeurl
     FROM dbo.[場站資訊]
     WHERE mainstaID IS NOT NULL
-    ORDER BY mainstaID
+    ORDER BY id                     
 ";
 
 $stmt = sqlsrv_query($conn, $sql);

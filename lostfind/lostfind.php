@@ -2,7 +2,7 @@
 /* ========================================================================== */ // 模組註解-框線
 /* [A 模組資訊] lostfind.php | 失物招領直送：失物招領清單（含場站中文） */ // 模組註解-資訊
 /* 類型：資料輸出端點（SQL Server → PHP(導出之虛擬JSON)，直送 JS，不存實體檔） */ // 模組註解-類型
-/* 資料來源：dbo.[失物招領] LEFT JOIN dbo.[場站資訊]（mainstaID → mainstaname） */ // 模組註解-來源
+/* 資料來源：dbo.[失物招領] LEFT JOIN dbo.[場站資訊]（失物招領.mainstaID varchar = 場站資訊.mainstaID varchar） */ // 模組註解-來源
 /* 輸出 Key：失物招領 */ // 模組註解-輸出
 /* ========================================================================== */ // 模組註解-框線
 
@@ -25,18 +25,19 @@ if ($conn === false) { // 若連線失敗 //
     exit; // 結束程式 //
 } // 連線失敗 if 結束 //
 
-// SQL：失物招領 + 場站資訊（抓中文站名） //
-$sql = " 
+// SQL：失物招領 -> 場站資訊(LEFT JOIN) //
+$sql = "
     SELECT
-        RTRIM(l.lostfindID) AS lostfindID,                              -- 失物招領編號（去尾空白）
-        CONVERT(VARCHAR(10), l.lostfinddate, 23) AS lostfinddate,       -- 日期 yyyy-mm-dd
-        l.finditems,                                                   -- 拾得物品
-        l.itemsstyle,                                                  -- 物品類別
-        RTRIM(l.mainstaID) AS mainstaID,                                -- 場站代號（去尾空白）
-        RTRIM(ms.mainstaname) AS mainstaname                            -- 場站中文名（去尾空白）
+        l.id                                        AS id,           
+        RTRIM(l.lostfindID)                         AS lostfindID,    
+        CONVERT(VARCHAR(10), l.lostfinddate, 23)    AS lostfinddate,   
+        l.finditems,                                                  
+        l.itemsstyle,                                                  
+        RTRIM(ms.mainstaID)                         AS mainstaID,    
+        RTRIM(ms.mainstaname)                       AS mainstaname   
     FROM dbo.[失物招領] AS l
-    INNER JOIN dbo.[場站資訊] AS ms
-        ON RTRIM(l.mainstaID) = RTRIM(ms.mainstaID)                     -- 用 mainstaID 關聯（雙方去尾空白避免對不到）
+    LEFT JOIN dbo.[場站資訊] AS ms
+        ON RTRIM(l.mainstaID) = RTRIM(ms.mainstaID)
     WHERE l.lostfindID IS NOT NULL
     ORDER BY l.lostfinddate DESC, l.lostfindID DESC
 "; // SQL 字串結束 //
@@ -54,8 +55,8 @@ if ($stmt === false) { // 若查詢失敗 //
 $lostfind = []; // 準備存放結果陣列 //
 
 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) { // 逐筆抓資料（關聯陣列） //
-    // 若場站資訊沒對到，mainstaname 可能會是 null，這裡給一個保底字串更好看 //
-    if (!isset($row["mainstaname"]) || $row["mainstaname"] === null || $row["mainstaname"] === "") { // 判斷中文站名是否空 //
+    // LEFT JOIN：找不到場站時 mainstaname 為 NULL，補保底字串 //
+    if (empty($row["mainstaname"])) { // 判斷中文站名是否空/null //
         $row["mainstaname"] = "（未知場站）"; // 保底顯示 //
     } // 保底 if 結束 //
 
@@ -70,4 +71,4 @@ $result = [ // 組合回傳 JSON 結構 //
 ]; // result 結束 //
 
 echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT); // 輸出 JSON（保留中文 + 美化） //
-?> 
+?>

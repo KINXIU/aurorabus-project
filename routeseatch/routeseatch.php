@@ -115,7 +115,7 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
 sqlsrv_free_stmt($stmt);
 
-// 2-3. 路線公告（relat = routeID）
+// 2-3. 路線公告（relat = routeID）(LEFT JOIN)
 $sqlNews = "
     SELECT
         n.newsID,
@@ -124,7 +124,7 @@ $sqlNews = "
         n.summary,
         n.information
     FROM dbo.[公告資訊] AS n
-    INNER JOIN dbo.[路線資料集] AS r
+    LEFT JOIN dbo.[路線資料集] AS r
         ON TRY_CONVERT(VARCHAR(50), n.relat) = RTRIM(r.routeID)
     ORDER BY n.newsdate DESC, n.newsID DESC
 ";
