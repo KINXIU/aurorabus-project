@@ -219,7 +219,7 @@ body{
 .powered{
   margin-top:26px;
   text-align:center;
-  font-size:18px;
+  font-size:20px;
   color:rgba(0,0,0,.80);
 }
 .powered b{letter-spacing:.08em}
@@ -227,11 +227,11 @@ body{
 .is-hidden{ display:none !important; }
 
 @media (max-width:820px){
-  .page-title{font-size:52px}
-  .tab{font-size:32px}
-  .label{font-size:28px}
-  .input{font-size:22px;height:50px}
-  .btn{font-size:22px;height:56px}
+  .page-title{font-size:45px}
+  .tab{font-size:30px}
+  .label{font-size:30px}
+  .input{font-size:25px;height:50px}
+  .btn{font-size:20px;height:56px}
   .row{grid-template-columns:110px 1fr; margin:18px 0}
 }
 @media (max-width:520px){

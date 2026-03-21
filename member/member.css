@@ -342,8 +342,8 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 820px){
   .memberpage .member-main{ padding: 14px 14px 40px; }
-  .memberpage .page-title{ padding-left: 18px; font-size: 40px; }
-  .memberpage .page-subtitle{ font-size: 40px; }
+  .memberpage .page-title{ padding-left: 18px; font-size: 45px; }
+  .memberpage .page-subtitle{ font-size: 45px; }
 
   .memberpage .avatar-float{
     right: 16px;
@@ -359,10 +359,10 @@
   }
 
   .memberpage .field{ grid-template-columns: 130px 1fr; }
-  .memberpage .label{ font-size: 25px; text-align: center; }
+  .memberpage .label{ font-size: 30px; text-align: center; }
 
   .memberpage .input,
-  .memberpage .select{ height: 52px; font-size: 20px; }
+  .memberpage .select{ height: 52px; font-size: 25px; }
 
   .memberpage .input,
   .memberpage .select-wrap{ margin-left: 20px; }

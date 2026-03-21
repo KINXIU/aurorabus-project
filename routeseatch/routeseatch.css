@@ -111,11 +111,11 @@
   }
 
   .routeseatchpage .page-title{
-    font-size: 40px;
+    font-size: 45px;
   }
 
   .routeseatchpage .page-subtitle{
-    font-size: 40px;
+    font-size: 30px;
   }
 
   .routeseatchpage .board-half.top{
@@ -124,11 +124,11 @@
   }
 
   .routeseatchpage .category{
-    font-size: 34px;
+    font-size: 30px;
   }
 
   .routeseatchpage .route-btn{
-    font-size: 24px;
+    font-size: 20px;
     min-height: 46px;
     padding: 8px 14px;
   }

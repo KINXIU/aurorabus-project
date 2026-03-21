@@ -350,7 +350,7 @@
   .aurorabuspage .route-btn{ width: 140px; height: 140px; font-size: 25px; }
   .aurorabuspage .links-container{ grid-template-columns: 1fr; }
   .aurorabuspage .home-introduction-text{
-    font-size: 15px;
+    font-size: 18px;
     line-height: 1.8;
   }
 }
