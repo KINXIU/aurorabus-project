@@ -273,6 +273,19 @@ body.no-scroll { overflow: hidden; }
 .menu-group__sub a:active{ transform: scale(.95); }
 
 
+/* 帳戶入口：覆蓋 nav > a 的按鈕樣式，改為純容器讓 .menu-account 負責視覺 */
+#menumemberentry{
+  min-height: unset;
+  background: transparent;
+  border-radius: 0;
+  padding: 0;
+  display: block;
+}
+
+#menumemberentry:hover{
+  background: transparent;
+}
+
 .menu-account{
   display: flex;
   align-items: center;
