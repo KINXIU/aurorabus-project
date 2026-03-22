@@ -24,12 +24,12 @@
 
 .mainstapage .page-title{
   margin: 8px 0 14px;
-  padding-left: 0;           /* 置中不需要左縮排 */
+  padding-left: 0;
   font-size: clamp(30px, 4vw, 52px);
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
-  text-align: center;        /* 標題置中 */
+  text-align: center;
 }
 
 .mainstapage .mainsta-card{
@@ -46,14 +46,14 @@
   align-items: start;
   max-width: 980px;
   margin: 8px auto 18px;
-  justify-items: center;     /* 每格內容置中 */
+  justify-items: center;
 }
 
 .mainstapage .filter{
   width: 100%;
   display: flex;
   flex-direction: column;
-  align-items: center;       /* label 和 select 置中 */
+  align-items: center;
 }
 
 .mainstapage .label{
@@ -61,7 +61,7 @@
   color: blue;
   margin-bottom: 10px;
   font-size: 36px;
-  text-align: center;        /* label 文字置中 */
+  text-align: center; 
 }
 
 .mainstapage .select{
@@ -80,8 +80,8 @@
 
 .mainstapage .select:disabled{
   opacity: .55;
-  cursor: default;           /* 鎖定時使用預設游標，不顯示禁止符號 */
-  pointer-events: none;      /* 完全不回應滑鼠事件 */
+  cursor: default;
+  pointer-events: none;
 }
 
 .mainstapage .sta-list{
@@ -118,14 +118,14 @@
 }
 
 .mainstapage .sta-name{
-  font-size: 36px;
-  font-weight: 1000;
+  font-size: 30px;
+  font-weight: 900;
   color: red;
 }
 
 .mainstapage .sta-info{
   font-size: 25px;
-  font-weight: 800;
+  font-weight: 900;
   color: red;
   line-height: 1.5;
 }

@@ -254,19 +254,21 @@
 }
 
 .aurorabuspage .aurorabushome-topnav__item {
-  flex: 1 1 0;          /* 平分五等分 */
+  flex: 1 1 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  white-space: nowrap;
+  white-space: normal;
   text-align: center;
+  word-break: break-all;
+  line-height: 1.2;
 
   padding: 14px 8px;
   border: 0;
   background: transparent;
   cursor: pointer;
 
-  font-size: 36px;
+  font-size: 30px;
   font-weight: 900;
   color: yellow;
   letter-spacing: 1px;
