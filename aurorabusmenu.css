@@ -81,7 +81,7 @@ body.no-scroll { overflow: hidden; }
   line-height: 1;
 
   background: rgba(255,255,255,.92);
-  box-shadow: var(--shadow-soft);
+  box-shadow: none;          /* 移除外框陰影 */
 
   z-index: 5;
 }
@@ -180,10 +180,10 @@ body.no-scroll { overflow: hidden; }
   border: 0;
   border-radius: 12px;
   background: var(--btn-bg);
-
+  box-shadow: none;
   font-size: var(--menu-text-size);
   color: var(--menu-text-color);
-  font-weight: 700;
+  font-weight: 400;
   text-align: center;
 
   cursor: pointer;
@@ -231,7 +231,7 @@ body.no-scroll { overflow: hidden; }
   right: 14px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 18px;
+  font-size: 15px;
   opacity: .8;
 }
 #routeToggle[aria-expanded="true"]::after,
@@ -258,8 +258,9 @@ body.no-scroll { overflow: hidden; }
 
   border-radius: 10px;
   background: rgba(238,241,251,.88);
+  box-shadow: none; 
 
-  font-weight: 600;
+  font-weight: 400;       
   font-size: var(--submenu-text-size);
   color: var(--submenu-text-color);
 
@@ -272,7 +273,6 @@ body.no-scroll { overflow: hidden; }
 .menu-group__sub a:active{ transform: scale(.95); }
 
 
-/* 帳戶入口：覆蓋 nav > a 的按鈕樣式，改為純容器讓 .menu-account 負責視覺 */
 #menumemberentry{
   min-height: unset;
   background: transparent;
@@ -319,7 +319,7 @@ body.no-scroll { overflow: hidden; }
   width: auto;
 
   font-size: 25px;
-  font-weight: 600;
+  font-weight: 400;
   line-height: 1.2;
   color: blue;
 
@@ -329,16 +329,11 @@ body.no-scroll { overflow: hidden; }
   text-overflow: ellipsis;
 }
 
-/* ------------------------------
-   帳戶入口鎖定（未登入訪客）
-   用父層 wrapper 顯示禁止游標，內層 a 移除 href 後 pointer-events 自然失效
------------------------------- */
 #menumemberentry.is-disabled{
   cursor: default;
   user-select: none;
 }
 
-/* pointer-events:none 要加在 a 本身（href 已被移除，但以防萬一） */
 a.is-disabled{
   pointer-events: none;
 }
