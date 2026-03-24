@@ -12,7 +12,6 @@
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", "Noto Sans TC", Arial, sans-serif;
   line-height: 1.5;
   color: black;
   background: white;
@@ -260,7 +259,7 @@ body.no-scroll { overflow: hidden; }
   border-radius: 10px;
   background: rgba(238,241,251,.88);
 
-  font-weight: 650;
+  font-weight: 600;
   font-size: var(--submenu-text-size);
   color: var(--submenu-text-color);
 
@@ -320,7 +319,7 @@ body.no-scroll { overflow: hidden; }
   width: auto;
 
   font-size: 25px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
   color: blue;
 

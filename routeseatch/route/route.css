@@ -57,7 +57,7 @@
   border: 2px solid rgba(255,255,255,.65);
   background: rgba(255,255,255,.45);
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 600;
   color: purple;
   cursor: pointer;
   user-select: none;
@@ -74,7 +74,7 @@
 
 .routepage .label{
   font-size: 36px;
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   margin: 10px 0 8px;
   text-align: center;
@@ -89,8 +89,8 @@
 
 .routepage .billing-text{
   font-size: 36px;
-  font-weight: 900;
-  color: red;
+  font-weight: 400;
+  color: black;
   text-align: center;
 }
 
@@ -124,8 +124,8 @@
 
 .routepage .key-list li{
   font-size: 30px;
-  font-weight: 900;
-  color: red;
+  font-weight: 400;
+  color: black;
   text-align: center;
   line-height: 1.4;
   word-break: break-word;
@@ -150,7 +150,7 @@
 .routepage .news-head{
   margin-top: 8px;
   padding: 10px;
-  font-weight: 900;
+  font-weight: 400;
   color: blue;
   text-align: center;
   font-size: 30px;
@@ -166,8 +166,8 @@
 
 .routepage .news-row{
   padding: 10px;
-  font-weight: 900;
-  color: red;
+  font-weight: 400;
+  color: black;
   text-align: center;
   font-size: 30px;
 }
@@ -177,8 +177,8 @@
 }
 
 .routepage .news-link{
-  color: red;
-  font-weight: 900;
+  color: black;
+  font-weight: 400;
   text-decoration: none;
 }
 
@@ -204,7 +204,7 @@
   background: rgba(255,255,255,.45);
   border: 2px solid rgba(255,255,255,.65);
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 400;
   color: purple;
   cursor: pointer;
   user-select: none;
@@ -323,8 +323,8 @@
   border-radius: 999px;
   border: 0;
   background: rgba(0,0,0,.15);
-  font-size: 22px;
-  font-weight: 900;
+  font-size: 20px;
+  font-weight: 400;
   cursor: pointer;
 }
 
@@ -360,7 +360,7 @@
   background: linear-gradient(135deg, yellowgreen, yellow);
   color: purple;
   font-size: 25px;
-  font-weight: 900;
+  font-weight: 400;
   text-decoration: none;
   box-shadow: 0 8px 16px rgba(0,0,0,.18);
   transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;

@@ -25,7 +25,7 @@
 .mainstapage .page-title{
   margin: 8px 0 14px;
   padding-left: 0;
-  font-size: clamp(30px, 4vw, 52px);
+  font-size: 50px;
   font-weight: 900;
   color: blue;
   letter-spacing: 2px;
@@ -57,7 +57,7 @@
 }
 
 .mainstapage .label{
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   margin-bottom: 10px;
   font-size: 36px;
@@ -71,7 +71,7 @@
   border-radius: 999px;
   border: 2px solid rgba(255,255,255,.75);
   background: rgba(255,255,255,.78);
-  font-size: 22px;
+  font-size: 25px;
   font-weight: 900;
   padding: 0 16px;
   outline: none;
@@ -120,13 +120,13 @@
 .mainstapage .sta-name{
   font-size: 30px;
   font-weight: 900;
-  color: red;
+  color: black;
 }
 
 .mainstapage .sta-info{
   font-size: 25px;
   font-weight: 900;
-  color: red;
+  color: black;
   line-height: 1.5;
 }
 

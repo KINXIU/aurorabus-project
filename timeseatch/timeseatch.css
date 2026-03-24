@@ -46,7 +46,7 @@
 
 .timeseatchpage .filter-label{
   font-size: 36px;
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   margin: 0 0 10px;
   padding-left: 6px;
@@ -81,7 +81,7 @@
 .timeseatchpage .result-title{
   text-align: center;
   font-size: 36px;
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   letter-spacing: 2px;
   margin: 18px 0 12px;
@@ -103,7 +103,7 @@
 .timeseatchpage .time-head{
   text-align: center;
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 600;
   letter-spacing: 1px;
   color: blue;
 }
@@ -116,15 +116,15 @@
 .timeseatchpage .meta-item{
   text-align: center;
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 600;
   line-height: 1.35;
   color: blue;               
 }
 
 .timeseatchpage .meta-datatime{
   display: inline-block;
-  font-weight: 900;
-  color: red;                 
+  font-weight: 400;
+  color: black;                 
 }
 
 .timeseatchpage .meta-datatime::before{
@@ -143,9 +143,9 @@
   display: inline-block;
   text-align: center;
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 400;
   padding: 4px 0;
-  color:red;
+  color:black;
 }
 
 /* --------------------------------------------------------------------------

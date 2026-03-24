@@ -17,19 +17,19 @@
 
 .aurorabuspage .news-table thead th{
   color: blue;
-  font-size: 30px;
-  font-weight: 900;
+  font-size: 36px;
+  font-weight: 400;
   text-align: center;
 }
 .aurorabuspage .news-table tbody td{
-  color: red;
+  color: black;
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 400;
   text-align: center;
 }
 
 .aurorabuspage .news-table a{
-  color: orangered;
+  color: black;
   text-decoration: none;
 }
 
@@ -87,7 +87,7 @@
 
 .busnewspage .news-filter__label{
   font-size: 36px;
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   text-align: center;
 }
@@ -107,7 +107,7 @@
   outline: none;
   background: rgba(255,255,255,.88);
   font-size: 25px;
-  font-weight: 900;
+  font-weight: 600;
   cursor: text;
 }
 
@@ -120,7 +120,7 @@
   padding: 0 12px;
   color-scheme: light;
   font-size: 25px;
-  font-weight: 900;
+  font-weight: 400;
   color: black !important;
 }
 
@@ -146,7 +146,7 @@
   border-radius: 12px;
   border: none;
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 400;
   cursor: pointer;
   text-decoration: none;
   transition: opacity .15s ease;
@@ -160,7 +160,7 @@
 .busnewspage .news-result-title{
   text-align: center;
   font-size: 36px;
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   margin: 10px 0 8px;
   letter-spacing: 2px;
@@ -168,8 +168,8 @@
 
 .busnewspage .news-empty{
   font-size: 30px;
-  font-weight: 900;
-  color: red;
+  font-weight: 600;
+  color: black;
   text-align: center;
   padding: 40px 0;
 }
@@ -192,8 +192,8 @@
   text-align: center;
   padding: 10px 8px;
   color: blue;
-  font-weight: 900;
-  font-size: 30px;
+  font-weight: 400;
+  font-size: 36px;
 }
 
 .busnewspage .board-table td{
@@ -201,13 +201,13 @@
   text-align: center;
   vertical-align: middle;
   font-size: 30px;
-  color: orangered;
-  font-weight: 900;
+  color: black;
+  font-weight: 400;
 }
 
 .busnewspage .news-id-link{
-  color: orangered;
-  font-weight: 900;
+  color: black;
+  font-weight: 400;
   text-decoration: none;
 }
 .busnewspage .news-id-link:hover{ text-decoration: underline; }
@@ -233,7 +233,7 @@
 
 .busnewspage .news-count{
   color: blue;
-  font-weight: 900;
+  font-weight: 400;
   font-size: 25px;
 }
 
@@ -249,7 +249,7 @@
   background: rgba(255,255,255,.25);
   border-radius: 12px;
   cursor: pointer;
-  font-weight: 900;
+  font-weight: 400;
   color: blue;
   font-size: 20px;
 }

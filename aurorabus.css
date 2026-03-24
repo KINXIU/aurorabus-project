@@ -37,7 +37,7 @@
   background: rgba(255,255,255,.28);
 
   color: purple;
-  font-weight: 900;
+  font-weight: 600;
   font-size: 36px;
   letter-spacing: 1px;
 
@@ -69,7 +69,7 @@
   place-items: center;
   text-align: center;
 
-  font-weight: 900;
+  font-weight: 600;
   font-size: 36px;
   line-height: 1.35;
 
@@ -89,7 +89,7 @@
 .aurorabuspage .externallinks{
   margin: 0 0 10px 0;
   font-size: 36px;
-  font-weight: 1200;
+  font-weight: 600;
   color: blue;
   text-align: center;
 }
@@ -120,8 +120,8 @@
 
 .aurorabuspage .news-table tbody td{
   font-size: 30px;
-  color: red;
-  font-weight: 900;
+  color: black;
+  font-weight: 400;
   text-align: center;
 }
 
@@ -142,7 +142,7 @@
   justify-content: flex-end;
 }
 
-.aurorabuspage .busnews{ color: blue; font-weight: 900; }
+.aurorabuspage .busnews{ color: blue; font-weight: 400; }
 .aurorabuspage .busnews:hover{ text-decoration: underline; }
 
 .aurorabuspage .news-table tbody a,
@@ -173,8 +173,8 @@
 
 .aurorabuspage .home-introduction-text{
   font-size: 30px;
-  color: red;
-  font-weight: 900;
+  color: black;
+  font-weight: 400;
   line-height: 1.9;
   white-space: pre-wrap;
   word-break: break-word;
@@ -192,7 +192,7 @@
 
 .aurorabuspage .home-introduction-link{
   color: blue;
-  font-weight: 900;
+  font-weight: 400;
 }
 
 .aurorabuspage .home-introduction-link:hover{
@@ -228,7 +228,7 @@
 
   font-size: 25px;
   color: blue;
-  font-weight: 900;
+  font-weight: 400;
 
   transition: transform .12s ease;
 }
@@ -269,7 +269,7 @@
   cursor: pointer;
 
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 600;
   color: yellow;
   letter-spacing: 1px;
 
@@ -332,7 +332,7 @@
   display: block;
   padding: 12px 20px;
   font-size: 30px;
-  font-weight: 800;
+  font-weight: 600;
   color: white;
   white-space: nowrap;
   text-align: center;

@@ -23,7 +23,7 @@
 .busnewssinglepage .page-title .news-no,
 .busnewssinglepage .news-title .news-no{
   color: hotpink;
-  font-weight: 900;
+  font-weight: 600;
   text-align: center;        /* 編號置中 */
 }
 
@@ -65,7 +65,7 @@
 
 .busnewssinglepage .detail-left .k{
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   text-align: center;
   display: grid;
@@ -76,8 +76,8 @@
 
 .busnewssinglepage .detail-right .v{
   font-size: 30px;
-  font-weight: 900;
-  color: orangered;
+  font-weight: 400;
+  color: black;
   text-align: center;
   display: grid;
   place-items: center;
@@ -95,7 +95,7 @@
 
 .busnewssinglepage .detail-full .k{
   font-size: 30px;
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   text-align: center;
 }
@@ -103,8 +103,8 @@
 .busnewssinglepage .v-info{
   width: min(860px, 92vw);
   font-size: 30px;
-  font-weight: 900;
-  color: orangered;
+  font-weight: 400;
+  color: black;
   text-align: center;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -123,20 +123,11 @@
   border-radius: 12px;
   background: rgba(255,255,255,.65);
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 400;
   color: blue;
   text-decoration: none;
 }
 .busnewssinglepage .back-btn:hover{ text-decoration: underline; }
-
-/* --------------------------------------------------------------------------
-   RWD
-   -------------------------------------------------------------------------- */
-   
-@media (max-width: 720px){
-  .busnewssinglepage main{ padding: 14px 14px 22px; }
-  .busnewssinglepage .news-detail-grid{ grid-template-columns: 1fr; }
-}
 
 /* --------------------------------------------------------------------------
    附件下載區
@@ -167,8 +158,8 @@
 
 .busnewssinglepage .file-name{
   font-size: 25px;
-  font-weight: 900;
-  color: orangered;
+  font-weight: 400;
+  color: black;
   line-height: 1.6;
   word-break: break-word;
   overflow-wrap: anywhere;
@@ -184,7 +175,7 @@
   background: linear-gradient(135deg, yellowgreen, yellow);
   color: purple;
   font-size: 20px;
-  font-weight: 900;
+  font-weight: 400;
   text-decoration: none;
   box-shadow: 0 8px 16px rgba(0,0,0,.18);
   transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
@@ -198,4 +189,13 @@
 
 .busnewssinglepage .file-link:active{
   transform: translateY(0);
+}
+
+/* --------------------------------------------------------------------------
+   RWD
+   -------------------------------------------------------------------------- */
+   
+@media (max-width: 720px){
+  .busnewssinglepage main{ padding: 14px 14px 22px; }
+  .busnewssinglepage .news-detail-grid{ grid-template-columns: 1fr; }
 }

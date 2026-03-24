@@ -57,7 +57,7 @@
   text-align: center;
   color: black;
   font-size: 25px;
-  font-weight: 900;
+  font-weight: 400;
   padding: 22px 12px;
   background: rgba(255,255,255,.6);
   border-radius: 18px;
@@ -79,7 +79,7 @@
   background: linear-gradient(135deg, yellowgreen, yellow);
   color: purple;
   font-size: 25px;
-  font-weight: 900;
+  font-weight: 400;
   text-decoration: none;
   box-shadow: 0 8px 16px rgba(0,0,0,.18);
   transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;

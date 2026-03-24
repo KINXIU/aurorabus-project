@@ -43,7 +43,7 @@
 }
 
 .ticketseatchpage .label{
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   margin-bottom: 10px;
   font-size: 36px;
@@ -94,7 +94,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-weight: 900;
+  font-weight: 600;
   font-size: 30px;
   color: blue;
   user-select: none;
@@ -116,7 +116,7 @@
 
   align-items: center;
   gap: 12px;
-  font-weight: 900;
+  font-weight: 400;
   font-size: 30px;
   color: blue;
   user-select: none;
@@ -145,7 +145,7 @@
   margin: 36px 0 18px;
   text-align: center;
   font-size: 36px;
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   letter-spacing: 2px;
 }
@@ -162,7 +162,7 @@
 .ticketseatchpage .result .result-card{
   color: blue;   
   font-size: 30px;    
-  font-weight: 900;
+  font-weight: 600;
   text-align: center; 
   display: grid;
   gap: 10px;
@@ -174,8 +174,8 @@
 }
 
 .ticketseatchpage .result .money{
-  color: red;        
-  font-weight: 900;
+  color: black;        
+  font-weight: 400;
 }
 
 /* --------------------------------------------------------------------------

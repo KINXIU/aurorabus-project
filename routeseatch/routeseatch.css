@@ -48,7 +48,7 @@
 
 .routeseatchpage .category{
   font-size: 45px;
-  font-weight: 900;
+  font-weight: 600;
   color: blue;
   text-align: center;
   line-height: 1;
@@ -79,8 +79,8 @@
   background: rgba(255,255,255,.65);
 
   font-size: 30px;
-  font-weight: 900;
-  color: red;
+  font-weight: 600;
+  color: blue;
 
   cursor: pointer;
   user-select: none;
@@ -100,7 +100,7 @@
   margin: 14px auto 0;
   width: min(1100px, 92%);
   font-size: 25px;
-  font-weight: 900;
+  font-weight: 400;
   color: blue;
   text-align: center;
 }
