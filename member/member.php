@@ -1,18 +1,4 @@
 <?php
-/* ========================================================================== */
-/* [A 模組資訊] member.php | 會員中心後端（SQL Server / sqlsrv）
-/* 功能：
-/* - get：讀取單一會員資料
-/* - update_profile：更新生日/性別
-/* - update_email：更新 email（需密碼）
-/* - change_password：變更密碼（需原密碼）
-/* - disable_account：停用帳號（需密碼）
-/* - delete_account：刪除帳號（需密碼）
-/* - upload_avatar：上傳大頭貼（PNG base64）
-/* 回傳：{ ok: boolean, message: string, member?: {...}, avatarUrl?: string }
-/* 原則：僅回 JSON；不輸出 HTML
-/* ========================================================================== */
-
 header("Content-Type: application/json; charset=utf-8");
 
 function out($ok, $message, $extra = []) {
@@ -36,7 +22,7 @@ $action = $input["action"] ?? "";
 $memberID = trim(strval($input["memberID"] ?? ""));
 
 function fetchMember($conn, $memberID) {
-  $sql = "SELECT memberID, membername, memberemail, memberbirthday, membersex
+  $sql = "SELECT memberID, membername, memberemail, memberbirthday, membersex, memberagree, memberagreetime
           FROM dbo.[會員資料]
           WHERE memberID = ?";
   $stmt = sqlsrv_query($conn, $sql, [$memberID]);
@@ -48,6 +34,17 @@ function fetchMember($conn, $memberID) {
   if ($row["memberbirthday"] instanceof DateTime) {
     $row["memberbirthday"] = $row["memberbirthday"]->format("Y-m-d");
   }
+
+  if ($row["memberagreetime"] instanceof DateTime) {
+    $row["memberagreetime"] = $row["memberagreetime"]->format("Y/m/d H:i");
+  } else {
+    $row["memberagreetime"] = "";
+  }
+
+  $row["memberagree"] = isset($row["memberagree"]) && $row["memberagree"] !== null
+    ? strval($row["memberagree"])
+    : "No";
+
   return $row;
 }
 
@@ -59,7 +56,7 @@ function verifyPassword($conn, $memberID, $password) {
   $row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
   if (!$row) return false;
 
-  return password_verify(strval($password), strval($row["memberpassword"])); // BCRYPT 驗證
+  return password_verify(strval($password), strval($row["memberpassword"]));
 }
 
 function unitLenHalfWidthRule($s) {
@@ -86,6 +83,22 @@ if ($action === "get") {
   $m = fetchMember($conn, $memberID);
   if (!$m) out(false, "查無此會員資料");
   out(true, "ok", ["member" => $m]);
+}
+
+if ($action === "agree_terms") {
+  if ($memberID === "") out(false, "memberID 不可為空");
+
+  $sql = "UPDATE dbo.[會員資料]
+          SET memberagree = ?, memberagreetime = GETDATE()
+          WHERE memberID = ?";
+
+  $stmt = sqlsrv_query($conn, $sql, ["Yes", $memberID]);
+  if ($stmt === false) out(false, "會員條款同意失敗");
+
+  $m = fetchMember($conn, $memberID);
+  if (!$m) out(false, "會員條款同意後資料讀取失敗");
+
+  out(true, "會員條款已同意", ["member" => $m]);
 }
 
 if ($action === "update_profile") {
@@ -142,7 +155,7 @@ if ($action === "change_password") {
 
   if (!verifyPassword($conn, $memberID, $oldPwd)) out(false, "原密碼錯誤，密碼變更失敗");
 
-  $newPwd = password_hash($newPwd, PASSWORD_BCRYPT); // 新密碼雜湊
+  $newPwd = password_hash($newPwd, PASSWORD_BCRYPT);
   $sql = "UPDATE dbo.[會員資料] SET memberpassword = ? WHERE memberID = ?";
   $stmt = sqlsrv_query($conn, $sql, [$newPwd, $memberID]);
   if ($stmt === false) out(false, "密碼變更失敗");
@@ -152,13 +165,25 @@ if ($action === "change_password") {
 
 if ($action === "disable_account") {
   if ($memberID === "") out(false, "memberID 不可為空");
+
   $pwd = strval($input["password"] ?? "");
-  if (!verifyPassword($conn, $memberID, $pwd)) out(false, "原密碼錯誤，停用失敗");
+  if (!verifyPassword($conn, $memberID, $pwd)) {
+    out(false, "原密碼錯誤，停用失敗");
+  }
 
   $sql = "UPDATE dbo.[會員資料] SET memberpurview = ? WHERE memberID = ?";
-  $stmt = sqlsrv_query($conn, $sql, ["停用", $memberID]);
-  if ($stmt === false) out(false, "停用帳號失敗");
+  $stmt = sqlsrv_query($conn, $sql, ["B", $memberID]); // 停用統一寫成 B
 
+  if ($stmt === false) {
+    $errs = sqlsrv_errors();
+    $msg = "停用帳號失敗";
+    if (is_array($errs) && isset($errs[0]["message"])) {
+      $msg .= "：" . $errs[0]["message"];
+    }
+    out(false, $msg);
+  }
+
+  sqlsrv_free_stmt($stmt);
   out(true, "帳戶已停用");
 }
 
@@ -176,8 +201,8 @@ if ($action === "delete_account") {
 if ($action === "upload_avatar") {
   if ($memberID === "") out(false, "memberID 不可為空");
 
-  $cropped = $input["croppedBase64"] ?? null; // 必填
-  $full = $input["fullBase64"] ?? null;       // 可選：只有重新選檔才有
+  $cropped = $input["croppedBase64"] ?? null;
+  $full = $input["fullBase64"] ?? null;
 
   if (!$cropped) out(false, "缺少 croppedBase64");
 
@@ -193,29 +218,26 @@ if ($action === "upload_avatar") {
   $binCropped = $decodeDataUrl($cropped);
   if (!$binCropped) out(false, "裁切圖片解析失敗");
 
-  $baseDir = realpath(__DIR__ . "/.."); // member.php 在 member/，上一層是專案根
+  $baseDir = realpath(__DIR__ . "/..");
   if ($baseDir === false) out(false, "伺服器路徑解析失敗");
 
   $avatarDir = $baseDir . "/輔助檔案/account/member";
   $fullDir   = $avatarDir . "/full";
 
   if (!is_dir($avatarDir)) @mkdir($avatarDir, 0777, true);
-  if (!is_dir($fullDir))   @mkdir($fullDir, 0777, true);
+  if (!is_dir($fullDir)) @mkdir($fullDir, 0777, true);
 
   $avatarPath = $avatarDir . "/" . $memberID . ".png";
-  $fullPath   = $fullDir   . "/" . $memberID . ".png";
+  $fullPath   = $fullDir . "/" . $memberID . ".png";
 
-  // ✅ 若第一次沒有 full 且前端沒給 fullBase64：代表根本沒選新照片 → 擋
   if (!file_exists($fullPath) && !$full) {
     out(false, "目前尚未上傳原圖，請先選擇照片");
   }
 
-  // 1) 裁切圖：永遠覆蓋（顯示用）
   if (file_put_contents($avatarPath, $binCropped) === false) {
     out(false, "大頭貼寫入失敗");
   }
 
-  // 2) full：只有重新選檔才覆蓋；否則 full 不動
   if ($full) {
     $binFull = $decodeDataUrl($full);
     if (!$binFull) out(false, "原圖解析失敗");

@@ -1,12 +1,13 @@
 /* ==========================================================================
-   member.css（完整版重修 - 2026/01）
+   member.css（完整整合版）
    模組：member（member.html）
-   作用範圍：.memberpage（永遠只抓自身 html）
+   作用範圍：.memberpage
    目標：
-   1) 下排 2×2 操作按鈕
-   2) 頁面頭貼顯示 70×70
-   3) 全清預覽 / 裁切顯示 800×800（RWD 自動縮放）
-   4) 未編輯狀態：輸入欄 + 4 按鍵 disabled 且透明 40%
+   1) 保留原本會員資訊主框與 modal 結構
+   2) 會員條款直接併入黃色主框內
+   3) 條款標題與主標題使用相同設定（class 分開）
+   4) 同意按鈕與儲存/編輯按鈕使用相同設定（class 分開）
+   5) 條款區保留透明內框
    ========================================================================== */
 
 .memberpage .member-main{
@@ -59,7 +60,7 @@
   width: min(1100px, 92%);
   background: gold;
   border-radius: 18px;
-  padding: 26px 37px 22px;
+  padding: 26px 37px 26px;
   box-shadow: 0 14px 28px rgba(0,0,0,.25);
 }
 
@@ -124,14 +125,13 @@
   box-shadow: 0 10px 18px rgba(0,0,0,.18);
 }
 
-/* ✅ email 欄位 CSS 跟其他輸入欄同步（不再灰底） */
 .memberpage .input-email{
   background: rgba(255,255,255,.75);
   box-shadow: 0 10px 18px rgba(0,0,0,.18);
 }
 
 /* --------------------------------------------------------------------------
-   操作按鈕：下排 2×2
+   操作按鈕：2×2
    -------------------------------------------------------------------------- */
 .memberpage .member-actions{
   display: grid;
@@ -155,8 +155,13 @@
   transition: transform .1s ease, filter .1s ease, opacity .1s ease;
 }
 
-.memberpage .action-btn:hover{ filter: brightness(1.05); }
-.memberpage .action-btn:active{ transform: scale(.97); }
+.memberpage .action-btn:hover{
+  filter: brightness(1.05);
+}
+
+.memberpage .action-btn:active{
+  transform: scale(.97);
+}
 
 /* --------------------------------------------------------------------------
    注意事項
@@ -165,7 +170,7 @@
   margin-top: 18px;
   padding: 16px 10px 0;
   border-top: 2px solid rgba(255,255,255,.55);
-  width: 1000px;
+  width: 100%;
 }
 
 .memberpage .note-list{
@@ -203,27 +208,137 @@
 
 .memberpage .bottom-btn:disabled{
   opacity: .45;
-  cursor: not-allowed;
+  cursor: default;
 }
 
-.memberpage .bottom-btn:active{ transform: scale(.97); }
+.memberpage .bottom-btn:active{
+  transform: scale(.97);
+}
 
 /* --------------------------------------------------------------------------
-   ✅ 未編輯狀態：輸入欄 + select + 4 按鍵 disabled 且透明 40%
+   未編輯狀態
    -------------------------------------------------------------------------- */
 .memberpage .input:disabled,
 .memberpage .select:disabled{
   opacity: .4;
-  cursor: not-allowed;
+  cursor: default;
 }
 
 .memberpage .action-btn:disabled{
   opacity: .4;
-  cursor: not-allowed;
+  cursor: default;
   filter: none;
 }
-.memberpage .action-btn:disabled:hover{ filter: none; }
-.memberpage .action-btn:disabled:active{ transform: none; }
+
+.memberpage .action-btn:disabled:hover{
+  filter: none;
+}
+
+.memberpage .action-btn:disabled:active{
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   會員條款（併入黃色主框）
+   -------------------------------------------------------------------------- */
+.memberpage .member-terms-inline{
+  margin-top: 26px;
+  padding-top: 24px;
+  border-top: 2px solid rgba(255,255,255,.55);
+}
+
+.memberpage .member-terms-shell{
+  width: 100%;
+}
+
+.memberpage .member-terms-title{
+  margin: 0 0 10px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.memberpage .member-terms-subtitle{
+  margin: 0 0 18px;
+  font-size: 25px;
+  font-weight: 400;
+  color: purple;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.memberpage .member-terms-frame{
+  background: rgba(255,255,255,.18);
+  border-radius: 18px;
+  padding: 22px 22px 26px;
+  box-shadow: 0 14px 28px rgba(0,0,0,.20);
+}
+
+.memberpage .member-terms-viewer{
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.memberpage .member-terms-pdf{
+  display: block;
+  width: 100%;
+  height: 920px;
+  border: none;
+  border-radius: 18px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 8px 18px rgba(0,0,0,.12);
+}
+
+.memberpage .member-terms-action{
+  margin-top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.memberpage .member-terms-bottom-btn{
+  min-width: 160px;
+  height: 56px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,.85);
+  font-size: 25px;
+  font-weight: 400;
+  color: blue;
+  background: rgba(180, 160, 255, .55);
+  box-shadow: 0 10px 18px rgba(0,0,0,.20);
+  cursor: pointer;
+  transition: transform .1s ease, background-color .1s ease, opacity .1s ease;
+}
+
+.memberpage .member-terms-bottom-btn:disabled{
+  opacity: .45;
+  cursor: default;
+}
+
+.memberpage .member-terms-bottom-btn:active{
+  transform: scale(.97);
+}
+
+.memberpage .member-agree-result{
+  font-size: 25px;
+  font-weight: 600;
+  color: blue;
+  text-align: center;
+  line-height: 1.8;
+}
+
+.memberpage .member-agree-result.is-hidden{
+  display: none;
+}
+
+.memberpage .is-hidden{
+  display: none !important;
+}
 
 /* --------------------------------------------------------------------------
    Modal（大頭貼全清 / 裁切）
@@ -234,7 +349,9 @@
   z-index: 9999;
 }
 
-.memberpage .m-modal.is-hidden{ display: none; }
+.memberpage .m-modal.is-hidden{
+  display: none;
+}
 
 .memberpage .m-backdrop{
   position: absolute;
@@ -341,9 +458,18 @@
    RWD
    -------------------------------------------------------------------------- */
 @media (max-width: 820px){
-  .memberpage .member-main{ padding: 14px 14px 40px; }
-  .memberpage .page-title{ padding-left: 18px; font-size: 45px; }
-  .memberpage .page-subtitle{ font-size: 45px; }
+  .memberpage .member-main{
+    padding: 14px 14px 40px;
+  }
+
+  .memberpage .page-title{
+    padding-left: 18px;
+    font-size: 45px;
+  }
+
+  .memberpage .page-subtitle{
+    font-size: 45px;
+  }
 
   .memberpage .avatar-float{
     right: 16px;
@@ -351,23 +477,75 @@
     width: 70px;
     height: 70px;
   }
-  .memberpage .avatar-img{ width: 70px; height: 70px; }
+
+  .memberpage .avatar-img{
+    width: 70px;
+    height: 70px;
+  }
 
   .memberpage .member-board{
     width: 96%;
-    padding: 20px 24px 18px;
+    padding: 20px 24px 20px;
   }
 
-  .memberpage .field{ grid-template-columns: 130px 1fr; }
-  .memberpage .label{ font-size: 30px; text-align: center; }
+  .memberpage .field{
+    grid-template-columns: 130px 1fr;
+  }
+
+  .memberpage .label{
+    font-size: 30px;
+    text-align: center;
+  }
 
   .memberpage .input,
-  .memberpage .select{ height: 52px; font-size: 25px; }
+  .memberpage .select{
+    height: 52px;
+    font-size: 25px;
+  }
 
   .memberpage .input,
-  .memberpage .select-wrap{ margin-left: 20px; }
+  .memberpage .select-wrap{
+    margin-left: 20px;
+  }
 
-  .memberpage .member-actions{ grid-template-columns: 1fr; }
-  .memberpage .action-btn{ width: 90%; height: 60px; font-size: 20px; }
-  .memberpage .note-list{ font-size: 20px; }
+  .memberpage .member-actions{
+    grid-template-columns: 1fr;
+  }
+
+  .memberpage .action-btn{
+    width: 90%;
+    height: 60px;
+    font-size: 20px;
+  }
+
+  .memberpage .note-list{
+    font-size: 20px;
+  }
+
+  .memberpage .member-terms-title{
+    font-size: 45px;
+  }
+
+  .memberpage .member-terms-subtitle{
+    font-size: 20px;
+  }
+
+  .memberpage .member-terms-frame{
+    padding: 18px 14px 20px;
+  }
+
+  .memberpage .member-terms-pdf{
+    height: 72vh;
+    min-height: 520px;
+  }
+
+  .memberpage .member-terms-bottom-btn{
+    width: 100%;
+    max-width: 340px;
+    font-size: 22px;
+  }
+
+  .memberpage .member-agree-result{
+    font-size: 20px;
+  }
 }

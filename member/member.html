@@ -14,22 +14,11 @@
   <script src="../aurorabusmenu.js" defer></script>
   <script src="member.js" defer></script>
   <script src="memberphotodisplay.js" defer></script>
-
 </head>
 
 <body class="memberpage" data-level="2" data-parent-href="../aurorabus.html">
-<!-- ==========================================================================
-     [A 模組資訊]
-     檔案：member.html
-     模組：會員資訊（會員管理）
-     作用範圍：.memberpage
-     原則：本頁 CSS 永遠只鎖 .memberpage；JS 負責互動與 alert；PHP 僅回 JSON 訊息
-     ========================================================================== -->
-
-  <!-- [B 公用 UI] Overlay：遮罩層 -->
   <div id="overlay" class="overlay" aria-hidden="true"></div>
 
-  <!-- [B 公用 UI] SideMenu：右側滑入式選單 -->
   <aside id="sideMenu" class="side-menu" aria-hidden="true">
     <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
 
@@ -39,7 +28,6 @@
       <a href="../timeseatch/timeseatch.html">時刻查詢</a>
       <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
 
-      <!-- 路線查詢 ▼ -->
       <div class="menu-group" data-group="route">
         <button class="menu-group__toggle" type="button" aria-expanded="false">路線查詢</button>
         <ul class="menu-group__sub" aria-label="路線子選單">
@@ -49,7 +37,6 @@
         </ul>
       </div>
 
-      <!-- 旅客服務 ▼ -->
       <div class="menu-group" data-group="passenger">
         <button class="menu-group__toggle" type="button" aria-expanded="false">旅客服務</button>
         <ul class="menu-group__sub" aria-label="旅客服務子選單">
@@ -60,7 +47,6 @@
         </ul>
       </div>
 
-      <!-- 客運資訊 ▼ -->
       <div class="menu-group" data-group="info">
         <button class="menu-group__toggle" type="button" aria-expanded="false">客運資訊</button>
         <ul class="menu-group__sub" aria-label="客運資訊子選單">
@@ -70,7 +56,6 @@
         </ul>
       </div>
 
-      <!-- 國道客運 ▼ -->
       <div class="menu-group" data-group="freeway">
         <button class="menu-group__toggle" type="button" aria-expanded="false">國道客運訂票</button>
         <ul class="menu-group__sub" aria-label="國道客運子選單">
@@ -83,19 +68,16 @@
 
       <a href="../login/login.html" id="btnlogin">登入/註冊</a>
       <button id="btnlogout" type="button">登出</button>
-      <a href="" id="menumemberentry" aria-label="帳戶中心">  <!--href由state.js判斷登入身份-->
+      <a href="" id="menumemberentry" aria-label="帳戶中心">
         <div class="menu-account">
           <img src="../輔助檔案/account/guest.png" id="menuaccountimg" class="menu-accountimg" alt="accountimg">
-            <span id="menuaccount" class="menu-accounttext">訪客</span>
+          <span id="menuaccount" class="menu-accounttext">訪客</span>
         </div>
       </a>
     </nav>
   </aside>
 
-  <!-- [C 公用外框] 背景容器 -->
   <div class="menubackgroundcolor-bg">
-
-    <!-- [C 公用外框] Header -->
     <header id="Header">
       <div class="header-wrap">
         <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
@@ -104,20 +86,17 @@
       </div>
     </header>
 
-    <!-- [D 頁面主內容] -->
     <main class="member-main">
       <h1 class="page-title">
         會員管理&emsp;<span id="memberTitleName" class="page-subtitle">user</span>
       </h1>
 
-      <!-- 右上角大頭貼（點擊預覽全清） -->
       <button id="btnAvatarPreview" class="avatar-float" type="button" aria-label="查看大頭貼">
         <img id="memberAvatar" class="avatar-img" src="../輔助檔案/account/member/null.png" alt="會員大頭貼">
       </button>
 
       <section class="member-board" aria-label="會員資訊面板">
         <div class="board-grid">
-          <!-- 左：欄位 -->
           <section class="member-fields" aria-label="會員基本資料">
             <div class="field">
               <div class="label">帳戶名稱</div>
@@ -126,7 +105,7 @@
 
             <div class="field">
               <div class="label">生日</div>
-              <input id="memberBirthday" class="input" type="text" value="2000/01/01" disabled>
+              <input id="memberBirthday" class="input" type="text" value="2000-01-01" disabled>
             </div>
 
             <div class="field">
@@ -141,11 +120,10 @@
 
             <div class="field">
               <div class="label">電子信箱</div>
-              <input id="memberEmail" class="input input-email" type="text" value="user457@gmail.com" disabled>
+              <input id="memberEmail" class="input input-email" type="text" value="user888@gmail.com" disabled>
             </div>
           </section>
 
-          <!-- 右：操作 -->
           <aside class="member-actions" aria-label="帳戶操作">
             <button id="btnChangePwd" class="action-btn" type="button" disabled>變更密碼</button>
             <button id="btnChangeAvatar" class="action-btn" type="button" disabled>變更大頭貼</button>
@@ -154,32 +132,54 @@
           </aside>
         </div>
 
-        <!-- 下方規則說明 -->
         <section class="member-note" aria-label="注意事項">
           <ol class="note-list">
             <li>停用或刪除帳戶須輸入密碼方可停用/刪除帳戶</li>
             <li>變更電子信箱/密碼皆須輸入原密碼後方可變更電子信箱/密碼</li>
+            <li>須閱讀並同意會員條款方可變更會員資料</li>
           </ol>
         </section>
 
-        <!-- 底部：儲存 / 編輯 -->
         <div class="member-bottom">
           <button id="btnSave" class="bottom-btn" type="button" disabled>儲存資訊</button>
           <button id="btnEdit" class="bottom-btn" type="button">編輯資訊</button>
         </div>
+
+        <section class="member-terms-inline" aria-label="會員條款">
+          <div class="member-terms-shell">
+            <h2 class="member-terms-title">會員條款</h2>
+            <p class="member-terms-subtitle">請詳閱會員條款，按下按鈕即視為同意會員條款</p>
+
+            <div class="member-terms-frame">
+              <div class="member-terms-viewer">
+                <iframe
+                  id="memberTermsFrame"
+                  class="member-terms-pdf"
+                  title="會員服務條款 PDF"
+                  src=""
+                  loading="lazy">
+                </iframe>
+              </div>
+
+              <div class="member-terms-action">
+                <button id="btnAgreeTerms" class="member-terms-bottom-btn" type="button">
+                  我已同意會員條款
+                </button>
+                <div id="memberAgreeResult" class="member-agree-result is-hidden" aria-live="polite"></div>
+              </div>
+            </div>
+          </div>
+        </section>
       </section>
     </main>
 
-    <!-- [C 公用外框] Footer -->
     <footer id="Footer">
       <div class="footer-wrap">
         <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
       </div>
     </footer>
-
   </div>
 
-  <!-- [E Modal] 大頭貼全清預覽（點空白 / X 關閉；JS 控制顯示） -->
   <div id="avatarPreviewModal" class="m-modal is-hidden" aria-hidden="true">
     <div class="m-backdrop" data-close="avatarPreview"></div>
     <div class="m-card" role="dialog" aria-label="大頭貼預覽">
@@ -190,7 +190,6 @@
     </div>
   </div>
 
-  <!-- [E Modal] 大頭貼變更/裁切（70x70 區塊；JS 控制顯示） -->
   <div id="avatarEditModal" class="m-modal is-hidden" aria-hidden="true">
     <div class="m-backdrop" data-close="avatarEdit"></div>
     <div class="m-card" role="dialog" aria-label="大頭貼變更">
@@ -214,6 +213,5 @@
       </div>
     </div>
   </div>
-
 </body>
 </html>

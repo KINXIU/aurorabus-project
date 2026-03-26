@@ -1,13 +1,16 @@
 /* ==========================================================================
-   aurorabusgoback.js（終極防護版）
-   Home：
-      - Back 一律去 Google (離開前強制登出並清除畫面，投下毒藥)
-   Auth：
-      - header goback 回 parent (replace)
-      - login 的註冊/忘記密碼改 replace（避免 history 堆疊）
-      - 瀏覽器 Back 攔截一次 → 回 parent
-   其他頁：
-      - header goback 一律回 Home (replace)
+   aurorabusgoback.js
+   規則：
+   1) Home：
+      - 瀏覽器 Back 一律離站到 Google（replace）
+      - 到 Google 後，左鍵不能再回阿偌亞
+      - 不允許從 Home 再回第二層頁
+   2) Auth（login / loginregister / loginforgetpassword）：
+      - Header goback → 回 parent（replace）
+      - 瀏覽器 Back → 回 parent（replace）
+      - login 內註冊 / 忘記密碼導頁改 replace
+   3) 其他第二層頁：
+      - Header goback → 一律回 Home（replace）
    ========================================================================== */
 
 "use strict";
@@ -61,20 +64,44 @@
 
   function goParentReplace() {
     const p = absUrl(rawParentHref());
-    if (p) location.replace(p);
-    else goHomeReplace();
+    if (p) {
+      location.replace(p);
+    } else {
+      goHomeReplace();
+    }
   }
 
-  // 1) Header 左上 goback
+  function leaveToGoogleReplace() {
+    try {
+      if (S()) S().resetState();
+    } catch {}
+    location.replace(GOOGLE_URL);
+  }
+
+  /* ------------------------------------------------------------------------
+     Header 左上 goback
+     ------------------------------------------------------------------------ */
   if (gobackBtn) {
     gobackBtn.addEventListener("click", function (e) {
       e.preventDefault();
-      if (isAuth()) goParentReplace();
-      else goHomeReplace();
+
+      if (isAuth()) {
+        goParentReplace();
+        return;
+      }
+
+      if (isHome()) {
+        leaveToGoogleReplace();
+        return;
+      }
+
+      goHomeReplace();
     });
   }
 
-  // 2) login 內部導頁改 replace
+  /* ------------------------------------------------------------------------
+     login 內部導頁（註冊 / 忘記密碼）改 replace，避免 history 疊髒
+     ------------------------------------------------------------------------ */
   if (pageName() === "login") {
     const aForgot = document.getElementById("btnForgot");
     const aRegister = document.getElementById("btnRegister");
@@ -93,7 +120,9 @@
     bindReplaceNav(aRegister);
   }
 
-  // 3) Home：Back 攔截與毀屍滅跡
+  /* ------------------------------------------------------------------------
+     Home：Back 一律去 Google，且 Google 左鍵回不來本站
+     ------------------------------------------------------------------------ */
   if (isHome()) {
     let lock = false;
 
@@ -104,38 +133,30 @@
       } catch {}
     };
 
-    const goGoogle = () => {
-      // 1. 投下毒藥，標記此 Tab 已經徹底離開阿偌亞客運
-      sessionStorage.setItem("AURORA_LEAVE", "1");
-        
-      // 2. 徹底登出，清除所有登入資料 (sessionStorage)
-      if (S()) S().resetState();
-      
-      // 3. 把畫面瞬間變白，防止 BFCache 截圖殘留
-      document.body.innerHTML = "";
-      document.body.style.backgroundColor = "white";
-      
-      // 4. 覆蓋歷史紀錄跳轉
-      location.replace(GOOGLE_URL);
-    };
-
     document.addEventListener("DOMContentLoaded", installHomeGuard);
-    window.addEventListener("pageshow", function (e) {
+
+    window.addEventListener("pageshow", () => {
       lock = false;
       installHomeGuard();
     });
 
-    window.addEventListener("popstate", function () {
+    window.addEventListener("popstate", () => {
       if (lock) return;
+
       const st = history.state || null;
+
+      // 只要退到首頁 root，就直接 replace 離站
+      // 因為是 replace，所以到 google 後，左鍵不能再回本站
       if (st && st.aurora === "home-root") {
         lock = true;
-        goGoogle();
+        leaveToGoogleReplace();
       }
     });
   }
 
-  // 4) Auth：瀏覽器 Back 攔截
+  /* ------------------------------------------------------------------------
+     Auth：Back 一律回 parent
+     ------------------------------------------------------------------------ */
   if (isAuth()) {
     let lock = false;
 
@@ -143,19 +164,22 @@
       try {
         const st = history.state || null;
         if (st && st.aurora === "auth-guard") return;
+
         history.replaceState({ aurora: "auth-root" }, "", location.href);
         history.pushState({ aurora: "auth-guard" }, "", location.href);
       } catch {}
     };
 
     document.addEventListener("DOMContentLoaded", installAuthGuard);
-    window.addEventListener("pageshow", function (e) {
+
+    window.addEventListener("pageshow", () => {
       lock = false;
       installAuthGuard();
     });
 
-    window.addEventListener("popstate", function () {
+    window.addEventListener("popstate", () => {
       if (lock) return;
+
       const st = history.state || null;
       if (st && st.aurora === "auth-root") {
         lock = true;
