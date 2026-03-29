@@ -1,11 +1,23 @@
 <?php
 header("Content-Type: application/json; charset=utf-8");
 
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：member.php
+模組定位：會員資料端點（SQL Server SP / 檔案寫入）
+========================================================================== */
+
+/* ==========================================================================
+[B 共用功能]
+========================================================================== */
+
+/* [B1 統一輸出] */
 function out($ok, $message, $extra = []) {
   echo json_encode(array_merge(["ok" => $ok, "message" => $message], $extra), JSON_UNESCAPED_UNICODE);
   exit;
 }
 
+/* [B2 建立資料庫連線] */
 $serverName = "localhost\\SQLEXPRESS01";
 $conn = sqlsrv_connect($serverName, [
   "Database" => "專題",
@@ -15,50 +27,51 @@ $conn = sqlsrv_connect($serverName, [
 
 if ($conn === false) out(false, "資料庫連線失敗");
 
+/* [B3 解析 JSON] */
 $input = json_decode(file_get_contents("php://input"), true);
 if (!is_array($input)) $input = [];
 
+/* [B4 讀取 action / memberID] */
 $action = $input["action"] ?? "";
 $memberID = trim(strval($input["memberID"] ?? ""));
 
-function fetchMember($conn, $memberID) {
-  $sql = "SELECT memberID, membername, memberemail, memberbirthday, membersex, memberagree, memberagreetime
-          FROM dbo.[會員資料]
-          WHERE memberID = ?";
+/* [B5 呼叫 usp_member 並取回單筆] */
+function callMemberSP($conn, array $params) {
+  $sql = "{CALL dbo.usp_member(?, ?, ?, ?, ?, ?, ?)}";
+  $stmt = sqlsrv_query($conn, $sql, $params);
+
+  if ($stmt === false) {
+    return [null, sqlsrv_errors()];
+  }
+
+  $row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
+  sqlsrv_free_stmt($stmt);
+
+  return [$row, null];
+}
+
+/* [B6 直接查會員密碼雜湊（保留 PHP 驗證用）] */
+function getMemberPasswordHash($conn, $memberID) {
+  $sql = "SELECT memberpassword FROM dbo.[會員資料] WHERE memberID = ?";
   $stmt = sqlsrv_query($conn, $sql, [$memberID]);
+
   if ($stmt === false) return null;
 
   $row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
+  sqlsrv_free_stmt($stmt);
+
   if (!$row) return null;
-
-  if ($row["memberbirthday"] instanceof DateTime) {
-    $row["memberbirthday"] = $row["memberbirthday"]->format("Y-m-d");
-  }
-
-  if ($row["memberagreetime"] instanceof DateTime) {
-    $row["memberagreetime"] = $row["memberagreetime"]->format("Y/m/d H:i");
-  } else {
-    $row["memberagreetime"] = "";
-  }
-
-  $row["memberagree"] = isset($row["memberagree"]) && $row["memberagree"] !== null
-    ? strval($row["memberagree"])
-    : "No";
-
-  return $row;
+  return strval($row["memberpassword"] ?? "");
 }
 
+/* [B7 密碼驗證] */
 function verifyPassword($conn, $memberID, $password) {
-  $sql = "SELECT memberpassword FROM dbo.[會員資料] WHERE memberID = ?";
-  $stmt = sqlsrv_query($conn, $sql, [$memberID]);
-  if ($stmt === false) return false;
-
-  $row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
-  if (!$row) return false;
-
-  return password_verify(strval($password), strval($row["memberpassword"]));
+  $hash = getMemberPasswordHash($conn, $memberID);
+  if ($hash === null || $hash === "") return false;
+  return password_verify(strval($password), $hash);
 }
 
+/* [B8 半形長度規則] */
 function unitLenHalfWidthRule($s) {
   $str = strval($s);
   $len = 0;
@@ -69,38 +82,87 @@ function unitLenHalfWidthRule($s) {
   return $len;
 }
 
+/* [B9 生日格式檢查] */
 function isValidBirthday($s) {
   if ($s === null || $s === "") return true;
   if (!preg_match('/^(\d{4})-(\d{1,2})-(\d{1,2})$/', $s, $m)) return false;
+
   $y = intval($m[1]);
   $mo = intval($m[2]);
   $d = intval($m[3]);
+
   return checkdate($mo, $d, $y);
 }
 
-if ($action === "get") {
-  if ($memberID === "") out(false, "memberID 不可為空");
-  $m = fetchMember($conn, $memberID);
-  if (!$m) out(false, "查無此會員資料");
-  out(true, "ok", ["member" => $m]);
+/* [B10 重新查會員資料] */
+function fetchMemberBySP($conn, $memberID) {
+  [$row, $err] = callMemberSP($conn, [
+    "get",
+    $memberID,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]);
+
+  if ($err !== null || !$row) return null;
+
+  return [
+    "memberID" => (string)($row["memberID"] ?? ""),
+    "membername" => (string)($row["membername"] ?? ""),
+    "memberemail" => (string)($row["memberemail"] ?? ""),
+    "memberbirthday" => (string)($row["memberbirthday"] ?? ""),
+    "membersex" => (string)($row["membersex"] ?? ""),
+    "memberagree" => isset($row["memberagree"]) && $row["memberagree"] !== null
+      ? (string)$row["memberagree"]
+      : "No",
+    "memberagreetime" => isset($row["memberagreetime"]) && $row["memberagreetime"] !== null
+      ? (string)$row["memberagreetime"]
+      : ""
+  ];
 }
 
+/* ==========================================================================
+[C 會員資料功能]
+========================================================================== */
+
+/* [C1 取得會員資料] */
+if ($action === "get") {
+  if ($memberID === "") out(false, "memberID 不可為空");
+
+  $member = fetchMemberBySP($conn, $memberID);
+  if (!$member) out(false, "查無此會員資料");
+
+  out(true, "ok", ["member" => $member]);
+}
+
+/* [C2 同意會員條款] */
 if ($action === "agree_terms") {
   if ($memberID === "") out(false, "memberID 不可為空");
 
-  $sql = "UPDATE dbo.[會員資料]
-          SET memberagree = ?, memberagreetime = GETDATE()
-          WHERE memberID = ?";
+  [$row, $err] = callMemberSP($conn, [
+    "agree_terms",
+    $memberID,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]);
 
-  $stmt = sqlsrv_query($conn, $sql, ["Yes", $memberID]);
-  if ($stmt === false) out(false, "會員條款同意失敗");
+  if ($err !== null) out(false, "會員條款同意失敗");
 
-  $m = fetchMember($conn, $memberID);
-  if (!$m) out(false, "會員條款同意後資料讀取失敗");
+  $affectedRows = intval($row["affectedRows"] ?? 0);
+  if ($affectedRows <= 0) out(false, "會員條款同意失敗");
 
-  out(true, "會員條款已同意", ["member" => $m]);
+  $member = fetchMemberBySP($conn, $memberID);
+  if (!$member) out(false, "會員條款同意後資料讀取失敗");
+
+  out(true, "會員條款已同意", ["member" => $member]);
 }
 
+/* [C3 更新基本資料] */
 if ($action === "update_profile") {
   if ($memberID === "") out(false, "memberID 不可為空");
 
@@ -122,47 +184,86 @@ if ($action === "update_profile") {
     out(false, "目前輸入的出生年月日格式錯誤，須為YYYY-MM-DD");
   }
 
-  $sql = "UPDATE dbo.[會員資料]
-          SET membername = ?, memberbirthday = ?, membersex = ?
-          WHERE memberID = ?";
+  [$row, $err] = callMemberSP($conn, [
+    "update_profile",
+    $memberID,
+    $membername,
+    ($memberbirthday === "" ? null : $memberbirthday),
+    $membersex,
+    null,
+    null
+  ]);
 
-  $params = [$membername, ($memberbirthday === "" ? null : $memberbirthday), $membersex, $memberID];
-  $stmt = sqlsrv_query($conn, $sql, $params);
-  if ($stmt === false) out(false, "會員資料更新失敗");
+  if ($err !== null) out(false, "會員資料更新失敗");
+
+  $affectedRows = intval($row["affectedRows"] ?? 0);
+  if ($affectedRows <= 0) out(false, "會員資料更新失敗");
 
   out(true, "會員資料已更新");
 }
 
+/* [C4 更新信箱] */
 if ($action === "update_email") {
   if ($memberID === "") out(false, "memberID 不可為空");
+
   $pwd = strval($input["password"] ?? "");
-  if (!verifyPassword($conn, $memberID, $pwd)) out(false, "原密碼錯誤，信箱變更失敗");
+  if (!verifyPassword($conn, $memberID, $pwd)) {
+    out(false, "原密碼錯誤，信箱變更失敗");
+  }
 
   $email = $input["memberemail"] ?? null;
   if ($email !== null) $email = strval($email);
 
-  $sql = "UPDATE dbo.[會員資料] SET memberemail = ? WHERE memberID = ?";
-  $stmt = sqlsrv_query($conn, $sql, [$email, $memberID]);
-  if ($stmt === false) out(false, "信箱變更失敗");
+  [$row, $err] = callMemberSP($conn, [
+    "update_email",
+    $memberID,
+    null,
+    null,
+    null,
+    $email,
+    null
+  ]);
+
+  if ($err !== null) out(false, "信箱變更失敗");
+
+  $affectedRows = intval($row["affectedRows"] ?? 0);
+  if ($affectedRows <= 0) out(false, "信箱變更失敗");
 
   out(true, "信箱已更新");
 }
 
+/* [C5 變更密碼] */
 if ($action === "change_password") {
   if ($memberID === "") out(false, "memberID 不可為空");
+
   $oldPwd = strval($input["oldPassword"] ?? "");
   $newPwd = strval($input["newPassword"] ?? "");
 
-  if (!verifyPassword($conn, $memberID, $oldPwd)) out(false, "原密碼錯誤，密碼變更失敗");
+  if (!verifyPassword($conn, $memberID, $oldPwd)) {
+    out(false, "原密碼錯誤，密碼變更失敗");
+  }
 
-  $newPwd = password_hash($newPwd, PASSWORD_BCRYPT);
-  $sql = "UPDATE dbo.[會員資料] SET memberpassword = ? WHERE memberID = ?";
-  $stmt = sqlsrv_query($conn, $sql, [$newPwd, $memberID]);
-  if ($stmt === false) out(false, "密碼變更失敗");
+  $newHash = password_hash($newPwd, PASSWORD_BCRYPT);
+
+  [$row, $err] = callMemberSP($conn, [
+    "change_password",
+    $memberID,
+    null,
+    null,
+    null,
+    null,
+    $newHash
+  ]);
+
+  if ($err !== null) out(false, "密碼變更失敗");
+
+  $affectedRows = intval($row["affectedRows"] ?? 0);
+  if ($affectedRows <= 0) out(false, "密碼變更失敗");
 
   out(true, "密碼已更新");
 }
 
+/* [C6 停用帳號] */
 if ($action === "disable_account") {
   if ($memberID === "") out(false, "memberID 不可為空");
 
@@ -171,33 +272,56 @@ if ($action === "disable_account") {
     out(false, "原密碼錯誤，停用失敗");
   }
 
-  $sql = "UPDATE dbo.[會員資料] SET memberpurview = ? WHERE memberID = ?";
-  $stmt = sqlsrv_query($conn, $sql, ["B", $memberID]); // 停用統一寫成 B
+  [$row, $err] = callMemberSP($conn, [
+    "disable_account",
+    $memberID,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]);
 
-  if ($stmt === false) {
-    $errs = sqlsrv_errors();
-    $msg = "停用帳號失敗";
-    if (is_array($errs) && isset($errs[0]["message"])) {
-      $msg .= "：" . $errs[0]["message"];
-    }
-    out(false, $msg);
-  }
+  if ($err !== null) out(false, "停用帳號失敗");
 
-  sqlsrv_free_stmt($stmt);
+  $affectedRows = intval($row["affectedRows"] ?? 0);
+  if ($affectedRows <= 0) out(false, "停用帳號失敗");
+
   out(true, "帳戶已停用");
 }
 
+/* [C7 刪除帳號] */
 if ($action === "delete_account") {
   if ($memberID === "") out(false, "memberID 不可為空");
-  $pwd = strval($input["password"] ?? "");
-  if (!verifyPassword($conn, $memberID, $pwd)) out(false, "原密碼錯誤，刪除失敗");
 
-  $stmt = sqlsrv_query($conn, "DELETE FROM dbo.[會員資料] WHERE memberID = ?", [$memberID]);
-  if ($stmt === false) out(false, "刪除帳號失敗");
+  $pwd = strval($input["password"] ?? "");
+  if (!verifyPassword($conn, $memberID, $pwd)) {
+    out(false, "原密碼錯誤，刪除失敗");
+  }
+
+  [$row, $err] = callMemberSP($conn, [
+    "delete_account",
+    $memberID,
+    null,
+    null,
+    null,
+    null,
+    null
+  ]);
+
+  if ($err !== null) out(false, "刪除帳號失敗");
+
+  $affectedRows = intval($row["affectedRows"] ?? 0);
+  if ($affectedRows <= 0) out(false, "刪除帳號失敗");
 
   out(true, "帳戶已刪除");
 }
 
+/* ==========================================================================
+[D 大頭貼功能]
+========================================================================== */
+
+/* [D1 上傳大頭貼] */
 if ($action === "upload_avatar") {
   if ($memberID === "") out(false, "memberID 不可為空");
 
