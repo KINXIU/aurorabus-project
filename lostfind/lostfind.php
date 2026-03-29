@@ -26,21 +26,7 @@ if ($conn === false) { // 若連線失敗 //
 } // 連線失敗 if 結束 //
 
 // SQL：失物招領 -> 場站資訊(LEFT JOIN) //
-$sql = "
-    SELECT
-        l.id                                        AS id,           
-        RTRIM(l.lostfindID)                         AS lostfindID,    
-        CONVERT(VARCHAR(10), l.lostfinddate, 23)    AS lostfinddate,   
-        l.finditems,                                                  
-        l.itemsstyle,                                                  
-        RTRIM(ms.mainstaID)                         AS mainstaID,    
-        RTRIM(ms.mainstaname)                       AS mainstaname   
-    FROM dbo.[失物招領] AS l
-    LEFT JOIN dbo.[場站資訊] AS ms
-        ON RTRIM(l.mainstaID) = RTRIM(ms.mainstaID)
-    WHERE l.lostfindID IS NOT NULL
-    ORDER BY l.lostfinddate DESC, l.lostfindID DESC
-"; // SQL 字串結束 //
+$sql = "{CALL dbo.usp_lostfind}"; // SQL 呼叫 SQL SP 預存程序 usp_lostfind //
 
 $stmt = sqlsrv_query($conn, $sql); // 執行查詢 //
 

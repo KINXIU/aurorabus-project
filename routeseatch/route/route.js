@@ -166,7 +166,7 @@ document.addEventListener("DOMContentLoaded", async () => { // DOM 載入完成�
 
         if (routeDownloadLink && routeDownloadBlock) { // 若有下載按鈕與區塊 //
           routeDownloadLink.href = imgUrl; // 指向原始圖片 //
-          routeDownloadLink.setAttribute("download", `${r.routeID || routeID}`); // 設定下載檔名 //
+          routeDownloadLink.setAttribute("download", `aurorabus route_${r.routeID || routeID}`); // 設定下載檔名 //
           routeDownloadLink.textContent = "下載檔案"; // 設定按鈕文字 //
           routeDownloadBlock.style.display = "flex"; // 顯示下載區塊 //
         } // if 結束 //

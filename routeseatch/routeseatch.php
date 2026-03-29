@@ -27,24 +27,9 @@ if ($conn === false) {
 }
 
 // 2. SQL 查詢與資料整理
-// 2-1. 路線資料集（含 tickettype + routeimg）
-$sqlRoutes = "
-    SELECT
-        RTRIM(routeID) AS routeID,
-        routename,
-        routestart,
-        routefinish,
-        routearea,
-        routestyle,
-        billing,
-        tickettype
-    FROM dbo.[路線資料集]
-    WHERE routeID IS NOT NULL
-    ORDER BY routeID
-";
-
-$routes = [];
-$stmt = sqlsrv_query($conn, $sqlRoutes);
+// 2-1. 路線資料集（呼叫 SQL SP 預存程序 usp_routeseatch）
+$sqlRoutes = "{CALL dbo.usp_routeseatch(?)}";
+$stmt = sqlsrv_query($conn, $sqlRoutes, ["routes"]);
 
 if ($stmt === false) {
     echo json_encode([
@@ -73,23 +58,9 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
 sqlsrv_free_stmt($stmt);
 
-// 2-2. 路線站點資料（staname + keysta）
-$sqlStops = "
-    SELECT
-        RTRIM(routeID) AS routeID,
-        staname,
-        keysta
-    FROM dbo.[站點資訊]
-    WHERE routeID IS NOT NULL
-    ORDER BY
-        RTRIM(routeID),
-        CASE WHEN keysta IS NULL OR keysta = '' THEN 1 ELSE 0 END,
-        TRY_CONVERT(INT, keysta),
-        staname
-";
-
-$stops = [];
-$stmt = sqlsrv_query($conn, $sqlStops);
+// 2-2. 路線站點資料（呼叫 SQL SP 預存程序 usp_routeseatch）
+$sqlStops = "{CALL dbo.usp_routeseatch(?)}";
+$stmt = sqlsrv_query($conn, $sqlStops, ["stops"]);
 
 if ($stmt === false) {
     echo json_encode([
@@ -115,22 +86,9 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
 
 sqlsrv_free_stmt($stmt);
 
-// 2-3. 路線公告（relat = routeID）(LEFT JOIN)
-$sqlNews = "
-    SELECT
-        n.newsID,
-        CONVERT(VARCHAR(10), n.newsdate, 23) AS newsdate,
-        n.relat,
-        n.summary,
-        n.information
-    FROM dbo.[公告資訊] AS n
-    LEFT JOIN dbo.[路線資料集] AS r
-        ON TRY_CONVERT(VARCHAR(50), n.relat) = RTRIM(r.routeID)
-    ORDER BY n.newsdate DESC, n.newsID DESC
-";
-
-$routeNews = [];
-$stmt = sqlsrv_query($conn, $sqlNews);
+// 2-3. 路線公告（呼叫 SQL SP 預存程序 usp_routeseatch)
+$sqlNews = "{CALL dbo.usp_routeseatch(?)}";
+$stmt = sqlsrv_query($conn, $sqlNews, ["news"]);
 
 if ($stmt === false) {
     echo json_encode([
