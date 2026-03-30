@@ -81,23 +81,32 @@
   /* ------------------------------------------------------------------------
      Header 左上 goback
      ------------------------------------------------------------------------ */
-  if (gobackBtn) {
-    gobackBtn.addEventListener("click", function (e) {
-      e.preventDefault();
+ if (gobackBtn) {
+  gobackBtn.addEventListener("click", function (e) {
+    e.preventDefault();
+    e.stopPropagation();
+    e.stopImmediatePropagation();
 
-      if (isAuth()) {
-        goParentReplace();
-        return;
-      }
+    const tag = String(gobackBtn.tagName || "").toLowerCase();
+    if (tag === "a") {
+      gobackBtn.removeAttribute("href");
+    }
+    gobackBtn.removeAttribute("onclick");
 
-      if (isHome()) {
-        leaveToGoogleReplace();
-        return;
-      }
+    if (isAuth()) {
+      goParentReplace();
+      return false;
+    }
 
-      goHomeReplace();
-    });
-  }
+    if (isHome()) {
+      leaveToGoogleReplace();
+      return false;
+    }
+
+    goHomeReplace();
+    return false;
+  }, true);
+}
 
   /* ------------------------------------------------------------------------
      login 內部導頁（註冊 / 忘記密碼）改 replace，避免 history 疊髒
