@@ -123,7 +123,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const json = await res.json().catch(() => null);
     if (!json) throw new Error("回應值非為 JSON");
-    return json;
+
+    const wrapped = json?.data && typeof json.data === "object"
+      ? { ...json, data: json.data }
+      : { ...json, data: json };
+
+    return wrapped;
   }
 
   function buildLoginPayload({ action, type, idValue, password }) {

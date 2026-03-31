@@ -56,15 +56,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const data = await res.json();
+    const payload = data?.data || data;
 
     /* [6] 若 API 回傳失敗，拋出錯誤 */
-    if (!data || data.success !== true) {
+    if (!payload) {
       throw new Error(data?.message || "single_api_failed");
     }
 
     /* [7] 讀取公告主資料與附件陣列 */
-    const item = data["公告資訊"];
-    const files = Array.isArray(data["公告附件"]) ? data["公告附件"] : [];
+    const item = payload["公告資訊"];
+    const files = Array.isArray(payload["公告附件"]) ? payload["公告附件"] : [];
 
     /* [8] 若找不到公告資料，顯示訊息 */
     if (!item) {

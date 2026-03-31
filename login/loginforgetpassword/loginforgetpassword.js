@@ -64,7 +64,7 @@
     const res = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" }, body: JSON.stringify(payload) }); // 發送請求
     const data = await res.json().catch(() => null); // 解析 JSON
     if (!data) throw new Error("SERVER_NOT_JSON"); // 非 JSON 視為異常
-    return data; // 回傳資料
+    return data?.data && typeof data.data === "object" ? { ...data, ...data.data } : data; // 回傳資料（相容 C# 包 data）
   };
 
   const handleSend = async () => { // 主流程：取得驗證信

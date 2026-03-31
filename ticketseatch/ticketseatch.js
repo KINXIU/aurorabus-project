@@ -72,10 +72,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function processData(data) {
-    state.routes = Array.isArray(data?.["路線資料集"]) ? data["路線資料集"] : [];
-    state.stops = Array.isArray(data?.["站點資訊"]) ? data["站點資訊"] : [];
-    state.fareGo = Array.isArray(data?.["順行票價表"]) ? data["順行票價表"] : [];
-    state.fareBack = Array.isArray(data?.["逆行票價表"]) ? data["逆行票價表"] : [];
+    const payload = data?.data || data;
+    state.routes = Array.isArray(payload?.["路線資料集"]) ? payload["路線資料集"] : [];
+    state.stops = Array.isArray(payload?.["站點資訊"]) ? payload["站點資訊"] : [];
+    state.fareGo = Array.isArray(payload?.["順行票價表"]) ? payload["順行票價表"] : [];
+    state.fareBack = Array.isArray(payload?.["逆行票價表"]) ? payload["逆行票價表"] : [];
 
     // 建立路線對照表
     state.routeMap = {};

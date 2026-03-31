@@ -20,11 +20,13 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     const json = await res.json();
-    if (!json || json.success !== true || !Array.isArray(json["客運須知附件"])) {
+    const payload = json?.data || json;
+
+    if (!Array.isArray(payload?.["客運須知附件"])) {
       throw new Error("JSON 結構錯誤：找不到「客運須知附件」陣列");
     }
 
-    return json["客運須知附件"];
+    return payload["客運須知附件"];
   }
 
   function getFilteredList() {

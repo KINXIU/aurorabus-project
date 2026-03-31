@@ -123,10 +123,11 @@ document.addEventListener("DOMContentLoaded", async () => { // DOM 載入完成�
     const res = await fetch(JSON_PATH, { cache: "no-store" }); // 請求 PHP / JSON（禁快取） //
     if (!res.ok) throw new Error(`讀取 routeseatch.php 失敗：${res.status}`); // HTTP 狀態檢查 //
     const data = await res.json(); // 轉 JSON 物件 //
+    const payload = data?.data || data; // 相容 C# 包 data
 
-    const routes = data["路線資料集"]; // 路線資料集 //
-    const stops = data["路線站點"]; // 路線站點 //
-    const news = data["路線公告"]; // 路線公告 //
+    const routes = payload["路線資料集"]; // 路線資料集 //
+    const stops = payload["路線站點"]; // 路線站點 //
+    const news = payload["路線公告"]; // 路線公告 //
 
     if (!Array.isArray(routes)) throw new Error("結構錯誤：找不到「路線資料集」陣列"); // 結構檢查 //
     if (!Array.isArray(stops)) throw new Error("結構錯誤：找不到「路線站點」陣列"); // 結構檢查 //

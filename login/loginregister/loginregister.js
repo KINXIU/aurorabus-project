@@ -149,6 +149,7 @@
       })
       .then(function (resp) { return resp.json(); })
       .then(function (data) {
+        data = (data && typeof data === "object" && data.data && typeof data.data === "object") ? { ...data, ...data.data } : data;
         if (!data || typeof data !== "object") {
           alert("系統發生錯誤，請聯繫阿偌亞客運客服中心 (03)495-9758");
           return;

@@ -51,7 +51,8 @@ document.addEventListener("DOMContentLoaded", async () => { // 入口：DOM read
     const res = await fetch("routeseatch.php", { cache: "no-store" }); // 讀取 虛擬JSON（禁快取） //
     if (!res.ok) throw new Error("讀取 routeseatch.php 失敗：" + res.status); // HTTP 檢查 //
     const data = await res.json(); // 轉 JSON //
-    const list = data["路線資料集"]; // 取路線資料集 //
+    const payload = data?.data || data; // 相容 C# 包 data
+    const list = payload["路線資料集"]; // 取路線資料集 //
     if (!Array.isArray(list)) throw new Error("結構錯誤：找不到「路線資料集」陣列"); // 結構檢查 //
     return list; // 回傳 //
   } // loadRouteDataset 結束 //

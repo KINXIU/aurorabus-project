@@ -30,7 +30,8 @@ document.addEventListener("DOMContentLoaded", async () => { // 入口：DOM 完�
     const res = await fetch("mainsta.php", { cache: "no-store" }); // fetch（禁快取）
     if (!res.ok) throw new Error("讀取 mainsta.php 失敗：" + res.status); // HTTP 檢查
     const data = await res.json(); // 轉 JSON
-    const list = data["場站資訊"]; // 取陣列：場站資訊
+    const payload = data?.data || data; // 相容 C# 包 data
+    const list = payload["場站資訊"]; // 取陣列：場站資訊
     if (!Array.isArray(list)) throw new Error("結構錯誤：找不到「場站資訊」陣列"); // 結構檢查
     return list; // 回傳
   } // loadStations 結束

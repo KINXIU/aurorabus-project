@@ -17,7 +17,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     const res = await fetch(jsonPath, { cache: "no-store" }); 
     if (!res.ok) throw new Error(`讀取公告資料失敗：${res.status}`); 
     const data = await res.json(); 
-    const list = data["公告資訊"]; 
+    const payload = data?.data || data;
+    const list = payload["公告資訊"]; 
     if (!Array.isArray(list)) throw new Error("JSON 結構錯誤：找不到「公告資訊」陣列"); 
     return list; 
   } 

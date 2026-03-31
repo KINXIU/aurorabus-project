@@ -186,8 +186,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   // ==========================================
   try {
     const data = await loadTimetableJSON();
-    routesList = Array.isArray(data?.["路線資料集"]) ? data["路線資料集"] : [];
-    timetableData = (data?.["時刻表"] && typeof data["時刻表"] === "object") ? data["時刻表"] : {};
+    const payload = data?.data || data;
+    routesList = Array.isArray(payload?.["路線資料集"]) ? payload["路線資料集"] : [];
+    timetableData = (payload?.["時刻表"] && typeof payload["時刻表"] === "object") ? payload["時刻表"] : {};
 
     routesList.forEach(r => {
       const id = String(r?.routeID ?? "").trim();

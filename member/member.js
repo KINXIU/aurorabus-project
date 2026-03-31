@@ -105,7 +105,7 @@
     if (!data) {
       return { ok: false, message: "後端回傳格式錯誤，請聯繫阿偌亞客運客服中心 (03)495-9758" };
     }
-    return data;
+    return data?.data && typeof data.data === "object" ? { ...data, ...data.data } : data;
   };
 
   const st = AuroraBusState.getState();
