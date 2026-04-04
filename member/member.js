@@ -101,11 +101,15 @@
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),
     });
+
     const data = await res.json().catch(() => null);
     if (!data) {
       return { ok: false, message: "後端回傳格式錯誤，請聯繫阿偌亞客運客服中心 (03)495-9758" };
     }
-    return data?.data && typeof data.data === "object" ? { ...data, ...data.data } : data;
+
+    return data?.data && typeof data.data === "object"
+      ? { ...data, ...data.data }
+      : data;
   };
 
   const st = AuroraBusState.getState();
@@ -138,6 +142,17 @@
   const btnAgreeTerms = $("btnAgreeTerms");
   const memberAgreeResult = $("memberAgreeResult");
 
+  const memberAvatar = $("memberAvatar");
+  const avatarPreviewImg = $("avatarPreviewImg");
+  const avatarCropImg = $("avatarCropImg");
+  const btnAvatarPreview = $("btnAvatarPreview");
+  const btnCloseAvatarPreview = $("btnCloseAvatarPreview");
+  const btnCloseAvatarEdit = $("btnCloseAvatarEdit");
+  const btnAvatarApply = $("btnAvatarApply");
+  const avatarFileInput = $("avatarFileInput");
+  const avatarPreviewModal = $("avatarPreviewModal");
+  const avatarEditModal = $("avatarEditModal");
+
   let isEditing = false;
   let currentMemberAgree = "No";
   let original = {
@@ -149,6 +164,10 @@
     memberagreetime: ""
   };
   let pendingLeaveAction = null;
+
+  let selectedAvatarBase64 = "";
+  let croppedAvatarBase64 = "";
+  let currentAvatarUrl = "";
 
   const setTitle = (name) => {
     if (!elTitleName) return;
@@ -196,13 +215,7 @@
     );
   };
 
-  const hasAnyChange = () => {
-    return formChanged() || window.MemberPageState.externalChanged === true;
-  };
-
-  const hasPendingEditSession = () => {
-    return isEditing === true;
-  };
+  const hasPendingEditSession = () => isEditing === true;
 
   const setEditing = (on) => {
     isEditing = !!on;
@@ -284,9 +297,63 @@
 
     btnAgreeTerms.disabled = false;
     btnAgreeTerms.classList.remove("is-hidden");
-    btnAgreeTerms.textContent = "我已同意條款";
+    btnAgreeTerms.textContent = "我已同意會員條款";
     memberAgreeResult.textContent = "";
     memberAgreeResult.classList.add("is-hidden");
+  };
+
+  const getAvatarBasePath = () => `${getLevelPrefix()}輔助檔案/account/member/`;
+
+  const buildAvatarUrl = (filename) => `${getAvatarBasePath()}${filename}`;
+
+  const applyAvatarToAll = (src) => {
+    currentAvatarUrl = src;
+
+    if (memberAvatar) memberAvatar.src = src;
+    if (avatarPreviewImg) avatarPreviewImg.src = src;
+    if (avatarCropImg) avatarCropImg.src = src;
+  };
+
+  const loadAvatarByMemberID = () => {
+    const base = getAvatarBasePath();
+    const realSrc = `${base}${memberID}.png?t=${Date.now()}`;
+    const nullSrc = `${base}null.png?t=${Date.now()}`;
+
+    const img = new Image();
+    img.onload = () => applyAvatarToAll(realSrc);
+    img.onerror = () => applyAvatarToAll(nullSrc);
+    img.src = realSrc;
+  };
+
+  const setCropPreview = (src) => {
+    if (avatarCropImg) avatarCropImg.src = src;
+  };
+
+  const readFileAsDataURL = (file) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result || ""));
+    reader.onerror = () => reject(new Error("圖片讀取失敗"));
+    reader.readAsDataURL(file);
+  });
+
+  const openModal = (modal) => {
+    if (!modal) return;
+    modal.classList.remove("is-hidden");
+    modal.setAttribute("aria-hidden", "false");
+  };
+
+  const closeModal = (modal) => {
+    if (!modal) return;
+    modal.classList.add("is-hidden");
+    modal.setAttribute("aria-hidden", "true");
+  };
+
+  const bindModalCloseByBackdrop = () => {
+    document.addEventListener("click", (e) => {
+      const closeType = e.target?.getAttribute?.("data-close");
+      if (closeType === "avatarPreview") closeModal(avatarPreviewModal);
+      if (closeType === "avatarEdit") closeModal(avatarEditModal);
+    });
   };
 
   const loadMember = async () => {
@@ -539,12 +606,84 @@
     tryLeave(() => performLogout());
   };
 
+  const openAvatarPreview = () => {
+    if (!currentAvatarUrl) loadAvatarByMemberID();
+    openModal(avatarPreviewModal);
+  };
+
+  const openAvatarEdit = () => {
+    selectedAvatarBase64 = "";
+    croppedAvatarBase64 = "";
+    if (currentAvatarUrl) {
+      setCropPreview(currentAvatarUrl);
+    } else {
+      loadAvatarByMemberID();
+    }
+    openModal(avatarEditModal);
+  };
+
+  const handleAvatarFileChange = async (e) => {
+    const file = e.target?.files?.[0];
+    if (!file) return;
+
+    const isPng = file.type === "image/png" || /\.png$/i.test(file.name || "");
+    if (!isPng) {
+      alert("目前僅接受 PNG 圖片");
+      e.target.value = "";
+      return;
+    }
+
+    try {
+      const base64 = await readFileAsDataURL(file);
+      selectedAvatarBase64 = base64;
+      croppedAvatarBase64 = base64;
+      setCropPreview(base64);
+    } catch {
+      alert("圖片讀取失敗，請重新選擇");
+    } finally {
+      e.target.value = "";
+    }
+  };
+
+  const applyAvatar = async () => {
+    if (!croppedAvatarBase64) {
+      alert("請先選擇圖片");
+      return;
+    }
+
+    const r = await api({
+      action: "upload_avatar",
+      memberID,
+      croppedBase64: croppedAvatarBase64,
+      fullBase64: selectedAvatarBase64 || croppedAvatarBase64
+    });
+
+    if (!r.ok) {
+      alert(r.message || "大頭貼更新失敗");
+      return;
+    }
+
+    const newUrl = String(r.avatarUrl || "").trim();
+    if (newUrl) {
+      const finalUrl = `${newUrl}${newUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
+      applyAvatarToAll(finalUrl);
+    } else {
+      loadAvatarByMemberID();
+    }
+
+    window.MemberPageState.externalChanged = true;
+    closeModal(avatarEditModal);
+    alert("大頭貼已成功變更");
+  };
+
   document.addEventListener("DOMContentLoaded", async () => {
     if (memberTermsFrame) {
       memberTermsFrame.src = "memberterms.pdf";
     }
 
+    bindModalCloseByBackdrop();
     await loadMember();
+    loadAvatarByMemberID();
 
     btnEdit?.addEventListener("click", () => {
       if (String(currentMemberAgree).trim() !== "Yes") {
@@ -557,6 +696,7 @@
     btnSave?.addEventListener("click", saveAll);
 
     btnChangePwd?.addEventListener("click", changePassword);
+    btnChangeAvatar?.addEventListener("click", openAvatarEdit);
     btnDisableAccount?.addEventListener("click", disableAccount);
     btnDeleteAccount?.addEventListener("click", deleteAccount);
 
@@ -581,6 +721,12 @@
       original.memberagreetime = agreedTime;
     });
 
+    btnAvatarPreview?.addEventListener("click", openAvatarPreview);
+    btnCloseAvatarPreview?.addEventListener("click", () => closeModal(avatarPreviewModal));
+    btnCloseAvatarEdit?.addEventListener("click", () => closeModal(avatarEditModal));
+    avatarFileInput?.addEventListener("change", handleAvatarFileChange);
+    btnAvatarApply?.addEventListener("click", applyAvatar);
+
     if (btnLogout) {
       btnLogout.addEventListener("click", handleLogoutWhileEditing, true);
     }
@@ -598,8 +744,22 @@
       const target = e.target.closest("a, button");
       if (!target) return;
 
+      if (target.closest("#avatarPreviewModal")) return;
+      if (target.closest("#avatarEditModal")) return;
+
       if (target.id === "btnlogout") return;
       if (target.id === "gobackBtn") return;
+      if (target.id === "btnSave") return;
+      if (target.id === "btnEdit") return;
+      if (target.id === "btnChangePwd") return;
+      if (target.id === "btnChangeAvatar") return;
+      if (target.id === "btnDisableAccount") return;
+      if (target.id === "btnDeleteAccount") return;
+      if (target.id === "btnAgreeTerms") return;
+      if (target.id === "btnAvatarPreview") return;
+      if (target.id === "btnCloseAvatarPreview") return;
+      if (target.id === "btnCloseAvatarEdit") return;
+      if (target.id === "btnAvatarApply") return;
 
       let href = "";
 

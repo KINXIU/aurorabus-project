@@ -242,10 +242,23 @@
   };
 
   // -------- events --------
-  btnAvatarPreview?.addEventListener("click", () => {
-    if (previewImg) previewImg.src = AVATAR_URL_NO_CACHE();
-    openModal(previewModal);
-  });
+  btnAvatarPreview?.addEventListener("click", async () => {
+  const fullTry = await tryLoadImage(FULL_URL_NO_CACHE());
+  const avatarTry = fullTry.ok ? null : await tryLoadImage(AVATAR_URL_NO_CACHE());
+
+  if (previewImg) {
+    if (fullTry.ok) {
+      previewImg.src = fullTry.url;
+    } else if (avatarTry && avatarTry.ok) {
+      previewImg.src = avatarTry.url;
+    } else {
+      previewImg.src = "../輔助檔案/account/member/null.png";
+    }
+  }
+
+  openModal(previewModal);
+});
+
   btnClosePreview?.addEventListener("click", () => closeModal(previewModal));
   bindBackdropClose(previewModal, () => closeModal(previewModal));
 
