@@ -213,5 +213,39 @@
       </div>
     </div>
   </div>
+
+  <div id="memberPwdModal" class="member-modal is-hidden" aria-hidden="true">
+    <div class="member-modal__backdrop" data-close="memberPwd"></div>
+    <div class="member-modal__card" role="dialog" aria-modal="true" aria-labelledby="memberPwdTitle">
+      <button id="btnCloseMemberPwdModal" class="member-modal__close" type="button" aria-label="關閉">✕</button>
+
+      <div class="member-modal__body">
+        <h2 id="memberPwdTitle" class="member-modal__title">密碼驗證</h2>
+        <p id="memberPwdDesc" class="member-modal__desc">請輸入密碼後繼續操作</p>
+
+        <div class="member-modal__group">
+          <label class="member-modal__label" for="memberPwdCurrent">原密碼</label>
+          <div class="member-pwd-wrap">
+            <input id="memberPwdCurrent" class="member-input member-input--pwd" type="password" autocomplete="new-password">
+            <button id="btnToggleMemberPwdCurrent" class="member-icon-btn" type="button" aria-pressed="false" aria-label="顯示或隱藏原密碼">👁</button>
+          </div>
+        </div>
+
+        <div id="memberPwdNewGroup" class="member-modal__group is-hidden">
+          <label class="member-modal__label" for="memberPwdNew">新密碼</label>
+          <div class="member-pwd-wrap">
+            <input id="memberPwdNew" class="member-input member-input--pwd" type="password" autocomplete="new-password">
+            <button id="btnToggleMemberPwdNew" class="member-icon-btn" type="button" aria-pressed="false" aria-label="顯示或隱藏新密碼">👁</button>
+          </div>
+        </div>
+
+        <div class="member-modal__actions">
+          <button id="btnConfirmMemberPwdModal" class="member-modal__btn" type="button">確定</button>
+          <button id="btnCancelMemberPwdModal" class="member-modal__btn member-modal__btn--secondary" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
 </body>
 </html>

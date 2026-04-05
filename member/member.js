@@ -1,27 +1,11 @@
 /* ==========================================================================
-   member.js
-   規則：
-   1) 未同意會員條款前，不可按【編輯資訊】
-   2) 按【我已同意條款】後：
-      - 後端寫入 memberagree = Yes / memberagreetime = 當下時間
-      - 按鈕隱藏
-      - 僅顯示「會員XXX已於YYYY/MM/DD HH:mm同意會員條款」
-   3) 按【編輯資訊】→ 進入編輯模式
-      - 編輯自己 disabled
-      - 儲存解除 disabled
-      - 欄位 + 中間四按鍵解鎖
-   4) 只要進入編輯模式，在尚未按儲存前：
-      - 不管資料有沒有變動
-      - 關閉網頁 / 登出 / 返回 / 點 menu / 點任何連結跳頁
-      - 都要先跳出未儲存確認視窗
-   5) 按【儲存資訊】：
-      - 若都沒變 → alert「會員資料目前尚未有變更的帳號資訊」後回到已儲存狀態
-      - 有變更才送出，成功才 alert「會員資料已成功儲存」
-   6) 儲存成功後 → 自動退出編輯：
-      - 中間四按鍵回 disabled
-      - 欄位 disabled
-      - 儲存 disabled
-      - 編輯恢復可按
+   member.js（重寫分離版）
+   職責：
+   1) 會員資料載入 / 編輯 / 儲存
+   2) 會員條款同意
+   3) 密碼 modal：變更密碼 / 停用 / 刪除 / 信箱驗證
+   4) 未儲存離頁攔截
+   5) 僅控制 btnChangeAvatar 是否可按，不處理大頭貼上傳流程
    ========================================================================== */
 
 (() => {
@@ -35,23 +19,22 @@
 
   const isASCII_8_20 = (s) => /^[!-~]{8,20}$/.test(String(s || ""));
   const normalizeSex = (s) => (s === "女" ? "女" : "男");
+  const NAME_ALLOWED = /^[一-鿿A-Za-z0-9 ]+$/;
 
   const unitLenHalfWidthRule = (s) => {
     const str = String(s || "");
     let n = 0;
     for (let i = 0; i < str.length; i++) {
       const code = str.charCodeAt(i);
-      n += (code <= 0x7f) ? 1 : 2;
+      n += code <= 0x7f ? 1 : 2;
     }
     return n;
   };
 
   const isValidDate = (y, m, d) => {
     const dt = new Date(y, m - 1, d);
-    return dt.getFullYear() === y && (dt.getMonth() + 1) === m && dt.getDate() === d;
+    return dt.getFullYear() === y && dt.getMonth() + 1 === m && dt.getDate() === d;
   };
-
-  const NAME_ALLOWED = /^[一-鿿A-Za-z0-9 ]+$/;
 
   const normalizeBirthdayDash = (raw) => {
     const s = String(raw || "").trim();
@@ -79,8 +62,7 @@
 
   const toDbDate = (inputDate) => {
     const s = String(inputDate || "").trim();
-    if (s === "") return "";
-    return s;
+    return s === "" ? "" : s;
   };
 
   const getLevelPrefix = () => {
@@ -104,7 +86,10 @@
 
     const data = await res.json().catch(() => null);
     if (!data) {
-      return { ok: false, message: "後端回傳格式錯誤，請聯繫阿偌亞客運客服中心 (03)495-9758" };
+      return {
+        ok: false,
+        message: "後端回傳格式錯誤，請聯繫阿偌亞客運客服中心 (03)495-9758"
+      };
     }
 
     return data?.data && typeof data.data === "object"
@@ -142,19 +127,30 @@
   const btnAgreeTerms = $("btnAgreeTerms");
   const memberAgreeResult = $("memberAgreeResult");
 
-  const memberAvatar = $("memberAvatar");
-  const avatarPreviewImg = $("avatarPreviewImg");
-  const avatarCropImg = $("avatarCropImg");
-  const btnAvatarPreview = $("btnAvatarPreview");
-  const btnCloseAvatarPreview = $("btnCloseAvatarPreview");
-  const btnCloseAvatarEdit = $("btnCloseAvatarEdit");
-  const btnAvatarApply = $("btnAvatarApply");
-  const avatarFileInput = $("avatarFileInput");
-  const avatarPreviewModal = $("avatarPreviewModal");
-  const avatarEditModal = $("avatarEditModal");
+  /* ======================================================================
+     密碼 modal
+     ====================================================================== */
+  const memberPwdModal = $("memberPwdModal");
+  const memberPwdTitle = $("memberPwdTitle");
+  const memberPwdDesc = $("memberPwdDesc");
+
+  const memberPwdCurrent = $("memberPwdCurrent");
+  const memberPwdNew = $("memberPwdNew");
+  const memberPwdCurrentGroup = memberPwdCurrent?.closest(".member-modal__group") || null;
+  const memberPwdNewGroup = $("memberPwdNewGroup");
+
+  const btnToggleMemberPwdCurrent = $("btnToggleMemberPwdCurrent");
+  const btnToggleMemberPwdNew = $("btnToggleMemberPwdNew");
+  const btnConfirmMemberPwdModal = $("btnConfirmMemberPwdModal");
+  const btnCancelMemberPwdModal = $("btnCancelMemberPwdModal");
+  const btnCloseMemberPwdModal = $("btnCloseMemberPwdModal");
+
+  let memberPwdResolver = null;
 
   let isEditing = false;
   let currentMemberAgree = "No";
+  let pendingLeaveAction = null;
+
   let original = {
     name: "",
     birthday: "",
@@ -163,11 +159,6 @@
     memberagree: "No",
     memberagreetime: ""
   };
-  let pendingLeaveAction = null;
-
-  let selectedAvatarBase64 = "";
-  let croppedAvatarBase64 = "";
-  let currentAvatarUrl = "";
 
   const setTitle = (name) => {
     if (!elTitleName) return;
@@ -302,40 +293,6 @@
     memberAgreeResult.classList.add("is-hidden");
   };
 
-  const getAvatarBasePath = () => `${getLevelPrefix()}輔助檔案/account/member/`;
-
-  const buildAvatarUrl = (filename) => `${getAvatarBasePath()}${filename}`;
-
-  const applyAvatarToAll = (src) => {
-    currentAvatarUrl = src;
-
-    if (memberAvatar) memberAvatar.src = src;
-    if (avatarPreviewImg) avatarPreviewImg.src = src;
-    if (avatarCropImg) avatarCropImg.src = src;
-  };
-
-  const loadAvatarByMemberID = () => {
-    const base = getAvatarBasePath();
-    const realSrc = `${base}${memberID}.png?t=${Date.now()}`;
-    const nullSrc = `${base}null.png?t=${Date.now()}`;
-
-    const img = new Image();
-    img.onload = () => applyAvatarToAll(realSrc);
-    img.onerror = () => applyAvatarToAll(nullSrc);
-    img.src = realSrc;
-  };
-
-  const setCropPreview = (src) => {
-    if (avatarCropImg) avatarCropImg.src = src;
-  };
-
-  const readFileAsDataURL = (file) => new Promise((resolve, reject) => {
-    const reader = new FileReader();
-    reader.onload = () => resolve(String(reader.result || ""));
-    reader.onerror = () => reject(new Error("圖片讀取失敗"));
-    reader.readAsDataURL(file);
-  });
-
   const openModal = (modal) => {
     if (!modal) return;
     modal.classList.remove("is-hidden");
@@ -346,14 +303,122 @@
     if (!modal) return;
     modal.classList.add("is-hidden");
     modal.setAttribute("aria-hidden", "true");
+
+    if (document.activeElement && modal.contains(document.activeElement)) {
+      document.activeElement.blur();
+    }
   };
 
-  const bindModalCloseByBackdrop = () => {
-    document.addEventListener("click", (e) => {
-      const closeType = e.target?.getAttribute?.("data-close");
-      if (closeType === "avatarPreview") closeModal(avatarPreviewModal);
-      if (closeType === "avatarEdit") closeModal(avatarEditModal);
+  const setPwdToggleState = (btn, input) => {
+    if (!btn || !input) return;
+    const willShow = input.type === "password";
+    input.type = willShow ? "text" : "password";
+    btn.setAttribute("aria-pressed", willShow ? "true" : "false");
+  };
+
+  const resetMemberPwdModal = () => {
+    if (memberPwdTitle) memberPwdTitle.textContent = "請輸入密碼";
+    if (memberPwdDesc) memberPwdDesc.textContent = "請輸入密碼後繼續操作";
+
+    if (memberPwdCurrentGroup) memberPwdCurrentGroup.classList.remove("is-hidden");
+    if (memberPwdNewGroup) memberPwdNewGroup.classList.add("is-hidden");
+
+    if (memberPwdCurrent) {
+      memberPwdCurrent.value = "";
+      memberPwdCurrent.type = "password";
+    }
+
+    if (memberPwdNew) {
+      memberPwdNew.value = "";
+      memberPwdNew.type = "password";
+    }
+
+    if (btnToggleMemberPwdCurrent) btnToggleMemberPwdCurrent.setAttribute("aria-pressed", "false");
+    if (btnToggleMemberPwdNew) btnToggleMemberPwdNew.setAttribute("aria-pressed", "false");
+  };
+
+  const resolveMemberPwd = (payload) => {
+    if (!memberPwdResolver) {
+      closeModal(memberPwdModal);
+      return;
+    }
+
+    const fn = memberPwdResolver;
+    memberPwdResolver = null;
+    closeModal(memberPwdModal);
+    fn(payload);
+  };
+
+  const openMemberPwdModal = ({
+    title = "請輸入密碼",
+    subtitle = "請輸入密碼後繼續操作",
+    mode = "single"
+  } = {}) => {
+    resetMemberPwdModal();
+
+    if (memberPwdTitle) memberPwdTitle.textContent = title;
+    if (memberPwdDesc) memberPwdDesc.textContent = subtitle;
+
+    const isDouble = mode === "double";
+    if (memberPwdNewGroup) memberPwdNewGroup.classList.toggle("is-hidden", !isDouble);
+
+    openModal(memberPwdModal);
+
+    setTimeout(() => {
+      memberPwdCurrent?.focus();
+    }, 0);
+
+    return new Promise((resolve) => {
+      memberPwdResolver = resolve;
     });
+  };
+
+  const requestSinglePassword = async ({ title, subtitle }) => {
+    const result = await openMemberPwdModal({
+      title,
+      subtitle,
+      mode: "single"
+    });
+
+    if (!result) return null;
+
+    const pwd = String(result.oldPassword || "");
+    if (!isASCII_8_20(pwd)) {
+      alert("原密碼須輸入 8~20 半形字元，且不可輸入全形");
+      return null;
+    }
+
+    return pwd;
+  };
+
+  const requestDoublePassword = async ({ title, subtitle }) => {
+    const result = await openMemberPwdModal({
+      title,
+      subtitle,
+      mode: "double"
+    });
+
+    if (!result) return null;
+
+    const oldPwd = String(result.oldPassword || "");
+    const newPwd = String(result.newPassword || "");
+
+    if (!isASCII_8_20(oldPwd)) {
+      alert("原密碼須輸入 8~20 半形字元，且不可輸入全形");
+      return null;
+    }
+
+    if (!isASCII_8_20(newPwd)) {
+      alert("新密碼須輸入 8~20 半形字元，且不可輸入全形");
+      return null;
+    }
+
+    if (oldPwd === newPwd) {
+      alert("輸入的新密碼不能與原密碼相同");
+      return null;
+    }
+
+    return { oldPwd, newPwd };
   };
 
   const loadMember = async () => {
@@ -423,6 +488,7 @@
       alert("目前輸入的出生年月日格式錯誤，須為YYYY-MM-DD");
       return false;
     }
+
     if (birthday.value && elBirthday) elBirthday.value = birthday.value;
     cur.birthday = birthday.value;
 
@@ -445,14 +511,13 @@
     }
 
     if (cur.email !== original.email) {
-      alert("變更信箱須輸入密碼方可變更郵件信箱\n按【確定】即繼續變更信箱");
-      const pwd = prompt("請輸入原密碼：", "");
+      const pwd = await requestSinglePassword({
+        title: "變更電子信箱",
+        subtitle: "變更信箱須輸入原密碼後方可繼續"
+      });
+
       if (pwd === null) {
         alert("無法變更信箱，請再試一次");
-        return false;
-      }
-      if (!isASCII_8_20(pwd)) {
-        alert("原密碼須輸入 8~20 半形字元，且不可輸入全形");
         return false;
       }
 
@@ -496,34 +561,17 @@
   };
 
   const changePassword = async () => {
-    alert("變更密碼須輸入原密碼及新密碼方可變更密碼");
+    const pwdPair = await requestDoublePassword({
+      title: "變更密碼",
+      subtitle: "請輸入原密碼與新密碼"
+    });
 
-    const oldPwd = prompt("請輸入原密碼：", "");
-    if (oldPwd === null) {
+    if (!pwdPair) {
       alert("無法變更密碼，請再試一次");
       return;
     }
 
-    const newPwd = prompt("請輸入新密碼：", "");
-    if (newPwd === null) {
-      alert("無法變更密碼，請再試一次");
-      return;
-    }
-
-    if (!isASCII_8_20(oldPwd)) {
-      alert("原密碼須輸入 8~20 半形字元，且不可輸入全形");
-      return;
-    }
-
-    if (!isASCII_8_20(newPwd)) {
-      alert("新密碼須輸入 8~20 半形字元，且不可輸入全形");
-      return;
-    }
-
-    if (oldPwd === newPwd) {
-      alert("輸入的新密碼不能與原密碼相同");
-      return;
-    }
+    const { oldPwd, newPwd } = pwdPair;
 
     const r = await api({
       action: "change_password",
@@ -541,19 +589,15 @@
     window.MemberPageState.externalChanged = true;
   };
 
-  const askPassword = (title) => {
-    alert(`${title}需要輸入密碼方可${title}\n按【確定】即繼續${title}`);
-    const pwd = prompt("請輸入原密碼：", "");
-    if (pwd === null) return null;
-    if (!isASCII_8_20(pwd)) {
-      alert("原密碼須輸入 8~20 半形字元，且不可輸入全形");
-      return null;
-    }
-    return pwd;
+  const askPassword = async (title) => {
+    return await requestSinglePassword({
+      title,
+      subtitle: `${title}需要輸入原密碼後方可繼續`
+    });
   };
 
   const disableAccount = async () => {
-    const pwd = askPassword("停用帳號");
+    const pwd = await askPassword("停用帳號");
     if (!pwd) {
       alert("停用帳號失敗，請再試一次");
       return;
@@ -574,7 +618,7 @@
   };
 
   const deleteAccount = async () => {
-    const pwd = askPassword("刪除帳號");
+    const pwd = await askPassword("刪除帳號");
     if (!pwd) {
       alert("無法刪除帳號，請再試一次");
       return;
@@ -606,74 +650,13 @@
     tryLeave(() => performLogout());
   };
 
-  const openAvatarPreview = () => {
-    if (!currentAvatarUrl) loadAvatarByMemberID();
-    openModal(avatarPreviewModal);
-  };
-
-  const openAvatarEdit = () => {
-    selectedAvatarBase64 = "";
-    croppedAvatarBase64 = "";
-    if (currentAvatarUrl) {
-      setCropPreview(currentAvatarUrl);
-    } else {
-      loadAvatarByMemberID();
-    }
-    openModal(avatarEditModal);
-  };
-
-  const handleAvatarFileChange = async (e) => {
-    const file = e.target?.files?.[0];
-    if (!file) return;
-
-    const isPng = file.type === "image/png" || /\.png$/i.test(file.name || "");
-    if (!isPng) {
-      alert("目前僅接受 PNG 圖片");
-      e.target.value = "";
-      return;
-    }
-
-    try {
-      const base64 = await readFileAsDataURL(file);
-      selectedAvatarBase64 = base64;
-      croppedAvatarBase64 = base64;
-      setCropPreview(base64);
-    } catch {
-      alert("圖片讀取失敗，請重新選擇");
-    } finally {
-      e.target.value = "";
-    }
-  };
-
-  const applyAvatar = async () => {
-    if (!croppedAvatarBase64) {
-      alert("請先選擇圖片");
-      return;
-    }
-
-    const r = await api({
-      action: "upload_avatar",
-      memberID,
-      croppedBase64: croppedAvatarBase64,
-      fullBase64: selectedAvatarBase64 || croppedAvatarBase64
+  const bindModalCloseByBackdrop = () => {
+    document.addEventListener("click", (e) => {
+      const closeType = e.target?.getAttribute?.("data-close");
+      if (closeType === "memberPwd") {
+        resolveMemberPwd(null);
+      }
     });
-
-    if (!r.ok) {
-      alert(r.message || "大頭貼更新失敗");
-      return;
-    }
-
-    const newUrl = String(r.avatarUrl || "").trim();
-    if (newUrl) {
-      const finalUrl = `${newUrl}${newUrl.includes("?") ? "&" : "?"}t=${Date.now()}`;
-      applyAvatarToAll(finalUrl);
-    } else {
-      loadAvatarByMemberID();
-    }
-
-    window.MemberPageState.externalChanged = true;
-    closeModal(avatarEditModal);
-    alert("大頭貼已成功變更");
   };
 
   document.addEventListener("DOMContentLoaded", async () => {
@@ -683,7 +666,6 @@
 
     bindModalCloseByBackdrop();
     await loadMember();
-    loadAvatarByMemberID();
 
     btnEdit?.addEventListener("click", () => {
       if (String(currentMemberAgree).trim() !== "Yes") {
@@ -694,9 +676,7 @@
     });
 
     btnSave?.addEventListener("click", saveAll);
-
     btnChangePwd?.addEventListener("click", changePassword);
-    btnChangeAvatar?.addEventListener("click", openAvatarEdit);
     btnDisableAccount?.addEventListener("click", disableAccount);
     btnDeleteAccount?.addEventListener("click", deleteAccount);
 
@@ -721,11 +701,45 @@
       original.memberagreetime = agreedTime;
     });
 
-    btnAvatarPreview?.addEventListener("click", openAvatarPreview);
-    btnCloseAvatarPreview?.addEventListener("click", () => closeModal(avatarPreviewModal));
-    btnCloseAvatarEdit?.addEventListener("click", () => closeModal(avatarEditModal));
-    avatarFileInput?.addEventListener("change", handleAvatarFileChange);
-    btnAvatarApply?.addEventListener("click", applyAvatar);
+    btnToggleMemberPwdCurrent?.addEventListener("click", () => {
+      setPwdToggleState(btnToggleMemberPwdCurrent, memberPwdCurrent);
+    });
+
+    btnToggleMemberPwdNew?.addEventListener("click", () => {
+      setPwdToggleState(btnToggleMemberPwdNew, memberPwdNew);
+    });
+
+    btnConfirmMemberPwdModal?.addEventListener("click", () => {
+      resolveMemberPwd({
+        oldPassword: String(memberPwdCurrent?.value || ""),
+        newPassword: String(memberPwdNew?.value || "")
+      });
+    });
+
+    btnCancelMemberPwdModal?.addEventListener("click", () => resolveMemberPwd(null));
+    btnCloseMemberPwdModal?.addEventListener("click", () => resolveMemberPwd(null));
+
+    if (memberPwdCurrent) {
+      memberPwdCurrent.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          if (memberPwdNewGroup && !memberPwdNewGroup.classList.contains("is-hidden")) {
+            memberPwdNew?.focus();
+          } else {
+            btnConfirmMemberPwdModal?.click();
+          }
+        }
+      });
+    }
+
+    if (memberPwdNew) {
+      memberPwdNew.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          btnConfirmMemberPwdModal?.click();
+        }
+      });
+    }
 
     if (btnLogout) {
       btnLogout.addEventListener("click", handleLogoutWhileEditing, true);
@@ -744,6 +758,7 @@
       const target = e.target.closest("a, button");
       if (!target) return;
 
+      if (target.closest("#memberPwdModal")) return;
       if (target.closest("#avatarPreviewModal")) return;
       if (target.closest("#avatarEditModal")) return;
 
@@ -760,6 +775,11 @@
       if (target.id === "btnCloseAvatarPreview") return;
       if (target.id === "btnCloseAvatarEdit") return;
       if (target.id === "btnAvatarApply") return;
+      if (target.id === "btnConfirmMemberPwdModal") return;
+      if (target.id === "btnCancelMemberPwdModal") return;
+      if (target.id === "btnCloseMemberPwdModal") return;
+      if (target.id === "btnToggleMemberPwdCurrent") return;
+      if (target.id === "btnToggleMemberPwdNew") return;
 
       let href = "";
 
