@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const agreeBtn = document.getElementById("AHPTTSAgreeBtn");
 
   const pdfPath = "AHPTTSterms.pdf";
-  const nextHref = document.body.dataset.nextHref || "AHPTTSbooking.html";
+  const nextHref = document.body.dataset.nextHref || "AHPTTBRD.html";
   const loginHref = "../login/login.html";
 
   function getStateSafe() {
