@@ -28,7 +28,7 @@ if ($newsID === "") {
 
 $serverName = "localhost\\SQLEXPRESS01";
 $connectionInfo = [
-    "Database" => "專題",
+    "Database" => "AuroraBus",
     "CharacterSet" => "UTF-8",
     "TrustServerCertificate" => true
 ];

@@ -14,7 +14,7 @@ header("Content-Type: application/json; charset=utf-8");
 /* [B1 DB 連線] */
 $serverName = "localhost\\SQLEXPRESS01";
 $connectionInfo = [
-  "Database" => "專題",
+  "Database" => "AuroraBus",
   "CharacterSet" => "UTF-8",
   "TrustServerCertificate" => true
 ];
@@ -69,12 +69,13 @@ function failAndExit($conn, string $code, string $message, $dbErr = null): void 
 ========================================================================== */
 
 /* [C1 路線資料集] */
-[$routes, $err] = fetchAllBySP($conn, "routes", function ($r) {
+[$routesRaw, $err] = fetchAllBySP($conn, "routes", function ($r) {
   return [
     "routeID"       => $r["routeID"],
     "routename"     => $r["routename"],
     "routestart"    => $r["routestart"],
     "routefinish"   => $r["routefinish"],
+    "routestate"    => $r["routestate"],
     "routearea"     => $r["routearea"],
     "routestyle"    => $r["routestyle"],
     "billing"       => $r["billing"],
@@ -82,7 +83,28 @@ function failAndExit($conn, string $code, string $message, $dbErr = null): void 
     "feetickettype" => $r["feetickettype"]
   ];
 });
-if ($routes === null) failAndExit($conn, "ROUTES_QUERY_FAILED", "路線資料查詢失敗", $err);
+
+if ($routesRaw === null) {
+  failAndExit($conn, "ROUTES_QUERY_FAILED", "路線資料查詢失敗", $err);
+}
+
+$routes = [];
+foreach ($routesRaw as $r) {
+  $routeID = trim((string)($r["routeID"] ?? ""));
+  $state   = trim((string)($r["routestate"] ?? ""));
+
+  if ($state === "driving") {
+    $routes[] = $r;
+  } elseif ($state === "stopped") {
+    continue;
+  } else {
+    failAndExit(
+      $conn,
+      "ROUTESTATE_INVALID",
+      "系統錯誤：路線資料集 routestate 存在非法值：{$routeID} = {$state}"
+    );
+  }
+}
 
 /* [C2 站點資訊] */
 [$stops, $err] = fetchAllBySP($conn, "stops", function ($r) {

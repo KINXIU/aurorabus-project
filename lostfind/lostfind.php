@@ -10,7 +10,7 @@ header("Content-Type: application/json; charset=utf-8"); // 回應格式指定�
 
 $serverName = "localhost\\SQLEXPRESS01"; // SQL Server 執行個體名稱 //
 $connectionInfo = [ // 連線設定陣列 //
-    "Database" => "專題", // 資料庫名稱 //
+    "Database" => "AuroraBus", // 資料庫名稱 //
     "CharacterSet" => "UTF-8", // 字元集 //
     "TrustServerCertificate" => true // 信任憑證（本機開發常用） //
 ]; // connectionInfo 結束 //

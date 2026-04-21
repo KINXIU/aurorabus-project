@@ -12,7 +12,7 @@ header("Content-Type: application/json; charset=utf-8");                        
 
 $serverName = "localhost\\SQLEXPRESS01";                                          // SQL Server 執行個體
 $connectionInfo = [                                                              // 連線參數
-    "Database" => "專題",
+    "Database" => "AuroraBus",
     "CharacterSet" => "UTF-8",
     "TrustServerCertificate" => true
 ];

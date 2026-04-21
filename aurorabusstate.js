@@ -45,8 +45,8 @@
   // ---------- URL helpers ----------
   function getProjectRootPath() {
     const p = location.pathname;
-    const idx = p.indexOf("/aurorabusPHP/");
-    if (idx !== -1) return p.slice(0, idx + "/aurorabusPHP/".length);
+    const idx = p.indexOf("/aurorabusPHP(Pro)/");
+    if (idx !== -1) return p.slice(0, idx + "/aurorabusPHP(Pro)/".length);
     const m = p.match(/^\/[^\/]+\/?/);
     return m ? m[0] : "/";
   }

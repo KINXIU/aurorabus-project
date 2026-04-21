@@ -20,7 +20,7 @@ function out($ok, $message, $extra = []) {
 /* [B2 建立資料庫連線] */
 $serverName = "localhost\\SQLEXPRESS01";
 $conn = sqlsrv_connect($serverName, [
-  "Database" => "專題",
+  "Database" => "AuroraBus",
   "CharacterSet" => "UTF-8",
   "TrustServerCertificate" => true
 ]);

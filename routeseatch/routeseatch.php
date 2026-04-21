@@ -11,7 +11,7 @@ header("Content-Type: application/json; charset=utf-8");
 // 1. 資料庫連線設定
 $serverName = "localhost\\SQLEXPRESS01";
 $connectionInfo = [
-    "Database" => "專題",
+    "Database" => "AuroraBus",
     "CharacterSet" => "UTF-8",
     "TrustServerCertificate" => true
 ];
@@ -40,19 +40,32 @@ if ($stmt === false) {
 }
 
 while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
-    $rid = trim((string)$row["routeID"]);
+    $rid        = trim((string)($row["routeID"] ?? ""));
+    $area       = trim((string)($row["routearea"] ?? ""));
+    $style      = trim((string)($row["routestyle"] ?? ""));
+    $routestate = trim((string)($row["routestate"] ?? ""));
 
-    $area  = trim((string)($row["routearea"] ?? ""));
-    $style = trim((string)($row["routestyle"] ?? ""));
+    if ($routestate === "stopped") {
+        continue;
+    }
+
+    if ($routestate !== "driving") {
+        echo json_encode([
+            "error" => "❌ 系統錯誤",
+            "detail" => "路線資料集 routestate 存在非法值：{$rid} = {$routestate}"
+        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+        sqlsrv_free_stmt($stmt);
+        sqlsrv_close($conn);
+        exit;
+    }
 
     $folder = "";
-    if ($area === "NTP" && $style === "city")      $folder = "route/ntpcity/";
-    else if ($area === "TY" && $style === "city")  $folder = "route/tycity/";
+    if ($area === "NTP" && $style === "city") $folder = "route/ntpcity/";
+    else if ($area === "TY" && $style === "city") $folder = "route/tycity/";
     else if ($area === "FB" && $style === "freeway") $folder = "route/fbfreeway/";
     else $folder = "route/";
 
-    $row["routeimg"] = $folder . "route{$rid}.png";
-
+    $row["routeimg"] = $folder . $rid . ".png";
     $routes[] = $row;
 }
 

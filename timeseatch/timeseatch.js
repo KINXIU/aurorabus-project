@@ -64,6 +64,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     // 1. 根據目前選定的「發車日」過濾「路線」
     routeSelect.innerHTML = `<option value="">請選擇路線</option>`;
     Object.keys(timetableData).slice().sort(compareRouteID).forEach(routeID => {
+      // 如果路線資料集中顯示停駛則時刻表不顯示該路線之任何資料
+      if (!routeNameMap[routeID]) return;
       // 如果選了平常日，但該路線沒有平常日資料，則隱藏該路線
       if (targetDay === "ord" && !timetableData[routeID].ord) return;
       // 如果選了假日，但該路線沒有假日資料，則隱藏該路線
@@ -139,8 +141,8 @@ document.addEventListener("DOMContentLoaded", async () => {
       last = times[times.length - 1]?.time || "";
     } else if (dayData && typeof dayData === "object") {
       times = Array.isArray(dayData.times) ? dayData.times : [];
-      first = dayData.firstshift || dayData.firstshirt || "";
-      last = dayData.lastshift || dayData.lastshirt || "";
+      first = dayData.firstshift;
+      last = dayData.lastshift;
       if (!first) first = times[0]?.time || "";
       if (!last) last = times[times.length - 1]?.time || "";
     }

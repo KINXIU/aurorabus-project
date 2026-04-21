@@ -2,7 +2,7 @@
 /* ========================================================================== */ // 模組註解-框線
 /* [A 模組資訊] mainsta.php | 場站資訊直送：主要場站清單 */ // 模組註解-資訊
 /* 類型：資料輸出端點（SQL Server → PHP(導出之虛擬JSON)，直送 JS，不存實體檔） */ // 模組註解-類型
-/* 資料來源：資料庫「專題」｜資料表：dbo.[場站資訊]｜輸出 Key：場站資訊 */ // 模組註解-來源
+/* 資料來源：資料庫「AuroraBus」｜資料表：dbo.[場站資訊]｜輸出 Key：場站資訊 */ // 模組註解-來源
 /* ========================================================================== */ // 模組註解-框線
 
 // 0. 回應格式：JSON（PHP(導出之虛擬JSON)，直送 JS，不存實體檔）
@@ -11,7 +11,7 @@ header("Content-Type: application/json; charset=utf-8");
 // 1. 資料庫連線設定
 $serverName = "localhost\\SQLEXPRESS01";
 $connectionInfo = [
-    "Database" => "專題",
+    "Database" => "AuroraBus",
     "CharacterSet" => "UTF-8",
     "TrustServerCertificate" => true
 ];

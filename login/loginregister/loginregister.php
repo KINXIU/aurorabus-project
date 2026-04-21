@@ -15,7 +15,7 @@ date_default_timezone_set("Asia/Taipei");
 /* [B1 建立資料庫連線] */
 $serverName = "localhost\\SQLEXPRESS01";
 $connectionInfo = [
-  "Database" => "專題",
+  "Database" => "AuroraBus",
   "CharacterSet" => "UTF-8",
   "TrustServerCertificate" => true
 ];

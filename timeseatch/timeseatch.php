@@ -1,22 +1,26 @@
 <?php
-/* ========================================================================== */ // 模組註解-框線
-/* [A 模組資訊] timeseatch.php | 時刻查詢直送：路線資料集/時刻表 */ // 模組註解-資訊
-/* 類型：資料輸出端點（SQL Server → PHP(導出之虛擬JSON)，直送 JS，不存實體檔） */ // 模組註解-類型
-/* 資料來源：資料庫「專題」｜資料表：dbo.[路線資料集]、dbo.[路線時刻表]｜輸出 Key：路線資料集、時刻表 */ // 模組註解-來源
-/* ========================================================================== */ // 模組註解-框線
+/* ========================================================================== */
+/* [A 模組資訊] timeseatch.php | 時刻查詢資料輸出                             */
+/* 流程：連線資料庫 → 讀取路線資料集 → 依 routestate 過濾 → 讀取時刻表 →      */
+/*       只輸出 driving 路線的時刻資料 → 輸出 JSON                           */
+/* 原則：PHP 控制 routestate 輸出；SQL 不參與 routestate 判斷                 */
+/* ========================================================================== */
 
-// ✅ 0. 回應格式：JSON（PHP(導出之虛擬JSON)，直送 JS，不存實體檔）
 header("Content-Type: application/json; charset=utf-8");
 
-// 1. 資料庫連線設定
+/* -------------------------------------------------------------------------- */
+/* [B1] 資料庫連線                                                             */
+/* -------------------------------------------------------------------------- */
 $serverName = "localhost\\SQLEXPRESS01";
-$connectionInfo = [
-    "Database" => "專題",
+$connectionOptions = [
+    "Database" => "AuroraBus",
+    "UID" => "",
+    "PWD" => "",
     "CharacterSet" => "UTF-8",
     "TrustServerCertificate" => true
 ];
 
-$conn = sqlsrv_connect($serverName, $connectionInfo);
+$conn = sqlsrv_connect($serverName, $connectionOptions);
 
 if ($conn === false) {
     echo json_encode([
@@ -26,102 +30,183 @@ if ($conn === false) {
     exit;
 }
 
-// 2. SQL 查詢與資料整理
-// 2-1. 路線資料集（只留 routeID + routename）
-$sqlRoutes = "
-    SELECT
-        RTRIM(routeID) AS routeID,
-        routename
-    FROM dbo.[路線資料集]
-    WHERE routeID IS NOT NULL
-    ORDER BY RTRIM(routeID)
-";
+/* -------------------------------------------------------------------------- */
+/* [B2] 共用函式                                                               */
+/* -------------------------------------------------------------------------- */
+function failAndExit($conn, $message, $detail = null) {
+    $payload = [
+        "error" => "❌ 系統錯誤",
+        "message" => $message
+    ];
 
-$routes = [];
-$stmt = sqlsrv_query($conn, $sqlRoutes);
+    if ($detail !== null) {
+        $payload["detail"] = $detail;
+    }
 
-if ($stmt === false) {
-    echo json_encode([
-        "error" => "❌ 路線資料查詢失敗",
-        "detail" => sqlsrv_errors()
-    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+
+    if (is_resource($conn)) {
+        sqlsrv_close($conn);
+    }
     exit;
 }
 
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
-    $routes[] = [
-        "routeID"   => trim((string)($row["routeID"] ?? "")),
-        "routename" => (string)($row["routename"] ?? "")
-    ];
-}
-sqlsrv_free_stmt($stmt);
+/* -------------------------------------------------------------------------- */
+/* [C1] 讀取路線資料集                                                         */
+/* -------------------------------------------------------------------------- */
+$sqlRoutes = "
+    SELECT
+        RTRIM(routeID) AS routeID,
+        routename,
+        routestate
+    FROM dbo.[路線資料集]
+    WHERE routeID IS NOT NULL
+    ORDER BY
+        CASE WHEN TRY_CONVERT(INT, RTRIM(routeID)) IS NULL THEN 1 ELSE 0 END,
+        TRY_CONVERT(INT, RTRIM(routeID)),
+        RTRIM(routeID)
+";
 
-// 2-2. 時刻表資料（巢狀）
-// 結構：data[routeID][depday] = { firstshirt, lastshirt, times:[{schedule}] }
-$sqlTime = "
+$stmtRoutes = sqlsrv_query($conn, $sqlRoutes);
+
+if ($stmtRoutes === false) {
+    failAndExit($conn, "查詢路線資料集失敗", sqlsrv_errors());
+}
+
+$routes = [];
+$allowedRouteIDs = [];
+
+while ($row = sqlsrv_fetch_array($stmtRoutes, SQLSRV_FETCH_ASSOC)) {
+    $routeID    = trim((string)($row["routeID"] ?? ""));
+    $routename  = trim((string)($row["routename"] ?? ""));
+    $routestate = trim((string)($row["routestate"] ?? ""));
+
+    if ($routeID === "") {
+        continue;
+    }
+
+    if ($routestate === "driving") {
+        $routes[] = [
+            "routeID"   => $routeID,
+            "routename" => $routename
+        ];
+        $allowedRouteIDs[$routeID] = true;
+    } elseif ($routestate === "stopped") {
+        continue;
+    } else {
+        sqlsrv_free_stmt($stmtRoutes);
+        failAndExit($conn, "路線資料集 routestate 存在非法值", "{$routeID} = {$routestate}");
+    }
+}
+
+sqlsrv_free_stmt($stmtRoutes);
+
+/* -------------------------------------------------------------------------- */
+/* [C2] 讀取時刻表                                                             */
+/* depday：ord = 平常日、holi = 例假日                                         */
+/* -------------------------------------------------------------------------- */
+$sqlTimes = "
     SELECT
         RTRIM(routeID) AS routeID,
         depday,
-        firstshirt AS firstshirt,
-        lastshirt AS lastshirt,
+        firstshift,
+        lastshift,
         schedule
     FROM dbo.[路線時刻表]
     WHERE routeID IS NOT NULL
-    ORDER BY RTRIM(routeID), depday, schedule
+    ORDER BY
+        CASE WHEN TRY_CONVERT(INT, RTRIM(routeID)) IS NULL THEN 1 ELSE 0 END,
+        TRY_CONVERT(INT, RTRIM(routeID)),
+        RTRIM(routeID),
+        depday,
+        schedule
 ";
 
-$data = [];
-$stmt = sqlsrv_query($conn, $sqlTime);
+$stmtTimes = sqlsrv_query($conn, $sqlTimes);
 
-    if ($stmt === false) {
-        echo json_encode([
-            "error" => "❌ 時刻表資料查詢失敗（請確認 firstshirt/lastshirt 欄位名稱）",
-            "detail" => sqlsrv_errors()
-        ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-        exit;
-    }
-
-while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
-    $route = trim((string)($row["routeID"] ?? ""));
-    $day   = (string)($row["depday"] ?? "");
-
-    $time = $row["schedule"];
-    if ($time instanceof DateTime) $time = $time->format("H:i");
-    else $time = trim((string)$time);
-
-    $first = $row["firstshift"] ?? null;
-    $last  = $row["lastshift"] ?? null;
-
-    if ($first instanceof DateTime) $first = $first->format("H:i");
-    else $first = ($first === null ? "" : trim((string)$first));
-
-    if ($last instanceof DateTime) $last = $last->format("H:i");
-    else $last = ($last === null ? "" : trim((string)$last));
-
-    if (!isset($data[$route])) $data[$route] = [];
-    if (!isset($data[$route][$day])) {
-        $data[$route][$day] = [
-            "firstshirt" => $first,
-            "lastshirt"  => $last,
-            "times"      => []
-        ];
-    } else {
-        if ($data[$route][$day]["firstshirt"] === "" && $first !== "") $data[$route][$day]["firstshirt"] = $first;
-        if ($data[$route][$day]["lastshirt"] === ""  && $last  !== "") $data[$route][$day]["lastshirt"]  = $last;
-    }
-
-    $data[$route][$day]["times"][] = ["time" => $time];
+if ($stmtTimes === false) {
+    failAndExit($conn, "查詢時刻表失敗", sqlsrv_errors());
 }
 
-sqlsrv_free_stmt($stmt);
+$timetableData = [];
+
+while ($row = sqlsrv_fetch_array($stmtTimes, SQLSRV_FETCH_ASSOC)) {
+    $routeID = trim((string)($row["routeID"] ?? ""));
+
+    /* ------------------------------------------------------ */
+    /* 只保留路線資料集中已通過 driving 過濾的 routeID        */
+    /* ------------------------------------------------------ */
+    if ($routeID === "" || !isset($allowedRouteIDs[$routeID])) {
+        continue;
+    }
+
+    $depday = trim((string)($row["depday"] ?? ""));
+    $firstshiftRaw = $row["firstshift"] ?? null;
+    $lastshiftRaw  = $row["lastshift"] ?? null;
+    $scheduleRaw   = $row["schedule"] ?? null;
+
+    if ($depday !== "ord" && $depday !== "holi") {
+        sqlsrv_free_stmt($stmtTimes);
+        failAndExit($conn, "時刻表 depday 存在非法值", "{$routeID} = {$depday}");
+    }
+
+    $firstshift = "";
+    $lastshift  = "";
+    $schedule   = "";
+
+    if ($firstshiftRaw instanceof DateTime) {
+        $firstshift = $firstshiftRaw->format("H:i");
+    } elseif ($firstshiftRaw !== null) {
+        $firstshift = substr((string)$firstshiftRaw, 0, 5);
+    }
+
+    if ($lastshiftRaw instanceof DateTime) {
+        $lastshift = $lastshiftRaw->format("H:i");
+    } elseif ($lastshiftRaw !== null) {
+        $lastshift = substr((string)$lastshiftRaw, 0, 5);
+    }
+
+    if ($scheduleRaw instanceof DateTime) {
+        $schedule = $scheduleRaw->format("H:i");
+    } elseif ($scheduleRaw !== null) {
+        $schedule = substr((string)$scheduleRaw, 0, 5);
+    }
+
+    if (!isset($timetableData[$routeID])) {
+        $timetableData[$routeID] = [];
+    }
+
+    if (!isset($timetableData[$routeID][$depday])) {
+        $timetableData[$routeID][$depday] = [
+            "firstshift" => $firstshift,
+            "lastshift"  => $lastshift,
+            "times"      => []
+        ];
+    }
+
+    /* 若首末班原本空值，則補上 */
+    if ($timetableData[$routeID][$depday]["firstshift"] === "" && $firstshift !== "") {
+        $timetableData[$routeID][$depday]["firstshift"] = $firstshift;
+    }
+
+    if ($timetableData[$routeID][$depday]["lastshift"] === "" && $lastshift !== "") {
+        $timetableData[$routeID][$depday]["lastshift"] = $lastshift;
+    }
+
+    if ($schedule !== "") {
+        $timetableData[$routeID][$depday]["times"][] = [
+            "time" => $schedule
+        ];
+    }
+}
+
+sqlsrv_free_stmt($stmtTimes);
 sqlsrv_close($conn);
 
-// 3. 組成回傳結構（PHP(導出之虛擬JSON)）
-$result = [
+/* -------------------------------------------------------------------------- */
+/* [D1] 輸出 JSON                                                              */
+/* -------------------------------------------------------------------------- */
+echo json_encode([
     "路線資料集" => $routes,
-    "時刻表"     => $data
-];
-
-// 4. 輸出回應（header + json_encode）
-echo json_encode($result, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
-?>
+    "時刻表"     => $timetableData
+], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
