@@ -147,50 +147,58 @@
           memberagree: memberagree
         })
       })
-      .then(function (resp) { return resp.json(); })
-      .then(function (data) {
-        data = (data && typeof data === "object" && data.data && typeof data.data === "object") ? { ...data, ...data.data } : data;
-        if (!data || typeof data !== "object") {
-          alert("系統發生錯誤，請聯繫阿偌亞客運客服中心 (03)495-9758");
-          return;
-        }
+    .then(function (resp) {
+      return resp.json().then(function (data) {
+        return {
+          httpOk: resp.ok,
+          data: data
+        };
+      });
+    })
+    .then(function (result) {
+      var data = result.data;
 
-        if (!data.success) {
-          alertByCode(String(data.code || ""));
-          return;
-        }
+      if (!data || typeof data !== "object") {
+        alert("系統發生錯誤，請聯繫阿偌亞客運客服中心 (03)495-9758");
+        return;
+      }
 
-        alert("會員已成功註冊");
+      if (!data.success) {
+        alertByCode(String(data.code || ""));
+        return;
+      }
 
-        var goLogin = confirm("按下確定直接進入系統，按取消返回首頁並維持登出狀態，但仍為註冊成功");
-        if (!goLogin) {
-          location.href = getHomeUrl();
-          return;
-        }
+      alert("會員已成功註冊");
 
-        if (window.AuroraBusState && typeof window.AuroraBusState.loginAs === "function") {
-          window.AuroraBusState.loginAs({
-            type: "member",
-            ID: memberID,
-            name: membername,
-            purview: "A",
-            avatarUrl: "",
-            profile: {
-              email: memberemail || "",
-              birthday: birthday.value || "",
-              sex: membersex || "",
-              memberagree: memberagree,
-              memberagreetime: ""
-            }
-          });
-        }
-
-        alert("大頭貼圖像更改及註冊時未填寫之資料均可點選彈出式選單中之帳戶名稱前往會員管理系統變更");
+      var goLogin = confirm("按下確定直接進入系統，按取消返回首頁並維持登出狀態，但仍為註冊成功");
+      if (!goLogin) {
         location.href = getHomeUrl();
-      })
-      .catch(function () {
-        alert("系統忙碌中，請聯繫阿偌亞客運客服中心 (03)495-9758");
-      })
+        return;
+      }
+
+      if (window.AuroraBusState && typeof window.AuroraBusState.loginAs === "function") {
+        window.AuroraBusState.loginAs({
+          type: "member",
+          ID: memberID,
+          name: membername,
+          purview: "A",
+          avatarUrl: "",
+          profile: {
+            email: memberemail || "",
+            birthday: birthday.value || "",
+            sex: membersex || "",
+            memberagree: memberagree,
+            memberagreetime: ""
+          }
+        });
+      }
+
+      alert("大頭貼圖像更改及註冊時未填寫之資料均可點選彈出式選單中之帳戶名稱前往會員管理系統變更");
+      location.href = getHomeUrl();
+    })
+    .catch(function () {
+      alert("系統忙碌中，請聯繫阿偌亞客運客服中心 (03)495-9758");
+    })
       .finally(function () {
         btnRegister.disabled = false;
       });
