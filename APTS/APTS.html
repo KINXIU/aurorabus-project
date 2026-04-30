@@ -17,7 +17,7 @@
   <script src="APTS.js" defer></script>
 </head>
 
-<body class="APTSpage" data-level="2" data-parent-href="../aurorabus.html">
+<body class="APTSpage" data-root="../" data-parent-href="../aurorabus.html"> <!-- APTS 為第二級 -->
 <!-- ==========================================================================
 [A 模組資訊]
 檔案名稱：APTS.html
@@ -31,111 +31,19 @@
 - 本頁不讀取、不送出企業管理資料
 ========================================================================== -->
 
-  <!-- ==========================================================================
-  [B 公用模組] Overlay 遮罩層
-  用途：側邊選單開啟時阻擋背景操作；點擊遮罩可關閉選單
-  實作來源：
-  - JS：aurorabusmenu.js
-  - CSS：aurorabusmenu.css
-  ========================================================================== -->
-  <div id="overlay" class="overlay" aria-hidden="true"></div>
+  <!-- [B 公用UI] 透過 aurorabusmenu.js 載入 aurorabusmenu.html -->
+    <div id="aurorabus-menu-root"></div>
 
   <!-- ==========================================================================
-  [B 公用模組] SideMenu 側邊選單
-  用途：提供全站導覽；顯示登入/帳號資訊；提供登出按鈕
-  實作來源：
-  - 行為控制：aurorabusmenu.js
-  - 登入狀態：aurorabusstate.js
-  - 樣式：aurorabusmenu.css
-  ========================================================================== -->
-  <aside id="sideMenu" class="side-menu" aria-hidden="true">
-    <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
-
-    <nav class="side-menu__nav" aria-label="主選單">
-      <img src="../輔助檔案/html圖片素材/auroralogo.png" class="menu-logo" alt="logo">
-      <a href="../aurorabus.html">首頁</a>
-      <a href="../timeseatch/timeseatch.html">時刻查詢</a>
-      <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
-
-      <!-- 路線查詢 ▼ -->
-      <div class="menu-group" data-group="route">
-        <button class="menu-group__toggle" type="button" aria-expanded="false">路線查詢</button>
-        <ul class="menu-group__sub" aria-label="路線子選單">
-          <li><a href="../routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
-          <li><a href="../routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
-          <li><a href="../routeseatch/routeseatch.html?area=FB&style=freeway">國道客運</a></li>
-        </ul>
-      </div>
-
-      <!-- 旅客服務 ▼ -->
-      <div class="menu-group" data-group="passenger">
-        <button class="menu-group__toggle" type="button" aria-expanded="false">旅客服務</button>
-        <ul class="menu-group__sub" aria-label="旅客服務子選單">
-          <li><a href="../lostfind/lostfind.html">失物招領</a></li>
-          <li><a href="../busnews/busnews.html">公告資訊</a></li>
-          <li><a href="../ticketfee/ticketfee.html">收費標準</a></li>
-          <li><a href="../mainsta/mainsta.html">場站據點</a></li>
-        </ul>
-      </div>
-
-      <!-- 客運資訊 ▼ -->
-      <div class="menu-group" data-group="info">
-        <button class="menu-group__toggle" type="button" aria-expanded="false">客運資訊</button>
-        <ul class="menu-group__sub" aria-label="客運資訊子選單">
-          <li><a href="../introduction/introduction.html">客運簡介</a></li>
-          <li><a href="../scope/scope.html">營運範圍</a></li>
-          <li><a href="../ABN/ABN.html">客運須知</a></li>
-        </ul>
-      </div>
-
-      <!-- 國道客運 ▼ -->
-      <div class="menu-group" data-group="freeway">
-        <button class="menu-group__toggle" type="button" aria-expanded="false">國道客運訂票</button>
-        <ul class="menu-group__sub" aria-label="國道客運子選單">
-          <li><a href="../AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a></li>
-          <li><a href="../AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a></li>
-        </ul>
-      </div>
-
-      <a href="../APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">企業管理系統</a>
-
-      <a href="../login/login.html" id="btnlogin">登入/註冊</a>
-      <button id="btnlogout" type="button">登出</button>
-      <a href="" id="menumemberentry" aria-label="帳戶中心">  <!--href由state.js判斷登入身份-->
-        <div class="menu-account">
-          <img src="../輔助檔案/account/guest.png" id="menuaccountimg" class="menu-accountimg" alt="accountimg">
-            <span id="menuaccount" class="menu-accounttext">訪客</span>
-        </div>
-      </a>
-    </nav>
-  </aside>
-
-  <!-- ==========================================================================
-  [B 公用模組] 全站背景容器
-  用途：包覆 Header / Main / Footer，提供全站背景視覺
+  [C 公用模組] 全站背景容器
+  用途：包覆 Main
   實作來源：
   - CSS：aurorabusmenu.css
   ========================================================================== -->
   <div class="menubackgroundcolor-bg">
 
     <!-- ==========================================================================
-    [B 公用模組] Header 頁首區
-    用途：顯示頁首圖片；提供返回鍵與選單按鈕
-    實作來源：
-    - 返回行為：aurorabusgoback.js（#gobackBtn + data-parent-href）
-    - 選單行為：aurorabusmenu.js（#menuBtn / #sideMenu / #overlay）
-    - 樣式：aurorabusmenu.css
-    ========================================================================== -->
-    <header id="Header">
-      <div class="header-wrap">
-        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
-        <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
-        <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
-      </div>
-    </header>
-
-    <!-- ==========================================================================
-    [C 本頁個別實作] APTS 主內容區
+    [D 本頁個別實作] APTS 主內容區
     用途：顯示企業系統 Logo、標題與建置中提示
     實作來源：
     - HTML：本區塊（Logo + 標題排版結構）
@@ -152,18 +60,6 @@
         <p class="APTS-text">系統建置中，敬請期待</p>
       </section>
     </main>
-
-    <!-- ==========================================================================
-    [B 公用模組] Footer 頁尾區
-    用途：顯示頁尾圖片
-    實作來源：
-    - CSS：aurorabusmenu.css
-    ========================================================================== -->
-    <footer id="Footer">
-      <div class="footer-wrap">
-        <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
-      </div>
-    </footer>
 
   </div>
 </body>

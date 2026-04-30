@@ -61,9 +61,7 @@
   function qs(sel, root = document) { return root.querySelector(sel); }
 
   function getLevelPrefix() {
-    const lv = parseInt(document.body?.dataset?.level || "1", 10);
-    if (!Number.isFinite(lv) || lv <= 1) return "";
-    return "../".repeat(lv - 1);
+    return document.body?.dataset?.root || "";
   }
 
   function buildGuestAvatar() {
@@ -289,6 +287,14 @@
     url, getHomeUrl, getLoginUrl, getState: readState, setState: writeState,
     resetState, loginAs, logout, guardPage, hasAuth
   };
+
+  // 公用選單由 aurorabusmenu.js 載入完成後，重新同步登入 UI 與按鈕事件
+  window.addEventListener("AURORA_MENU_LOADED", () => {
+    applyUI(readState());
+    bindLogin();
+    bindLogout();
+    guardPage();
+  });
 
   // DOM 載入時檢查毒藥
   document.addEventListener("DOMContentLoaded", (e) => {

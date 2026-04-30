@@ -16,7 +16,7 @@
   <script src="login.js" defer></script>
 </head>
 
-<body class="loginpage" data-page="login" data-level="2" data-parent-href="../aurorabus.html">
+<body class="loginpage" data-page="login" data-root="../" data-parent-href="../aurorabus.html"> <!-- login 為第二級 -->
 <!-- ==========================================================================
 [A 模組資訊]
 檔案名稱：login.html
@@ -33,28 +33,11 @@
 
 <!-- ==========================================================================
 [B 公用模組] 全站外框容器（menubackgroundcolor-bg）
-用途：
-- 套用全站背景與頁首/頁尾素材風格
+用途：包覆 Main
 實作來源：
 - CSS：aurorabusmenu.css
 ========================================================================== -->
   <div class="menubackgroundcolor-bg">
-
-    <!-- ==========================================================================
-    [B 公用模組] Header（gobackBtn + 頁首圖片）
-    用途：
-    - 提供返回鍵操作
-    - 顯示全站一致頁首素材
-    實作來源：
-    - JS：aurorabusgoback.js（返回規則）
-    - CSS：aurorabusmenu.css（header-wrap / header-img）
-    ========================================================================== -->
-    <header id="Header">
-      <div class="header-wrap">
-        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
-        <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
-      </div>
-    </header>
 
     <main>
       <!-- ==========================================================================
@@ -130,20 +113,6 @@
         </div>
       </section>
     </main>
-
-    <!-- ==========================================================================
-    [B 公用模組] Footer（頁尾圖片）
-    用途：
-    - 顯示全站一致頁尾素材
-    實作來源：
-    - CSS：aurorabusmenu.css（footer-wrap / footer-img）
-    ========================================================================== -->
-    <footer id="Footer">
-      <div class="footer-wrap">
-        <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
-      </div>
-    </footer>
-
   </div>
 </body>
 </html>

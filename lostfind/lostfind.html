@@ -17,7 +17,7 @@
   <script src="lostfind.js" defer></script>
 </head>
 
-<body class="lostfindpage" data-level="2" data-parent-href="../aurorabus.html"> <!--各主模組為第二級頁面，宣告父層路徑(即首頁)-->
+<body class="lostfindpage" data-root="../" data-parent-href="../aurorabus.html"> <!-- lostfind 為第二級 -->
 <!-- ==========================================================================
      [A 模組資訊]
      檔案：lostfind.html
@@ -27,85 +27,12 @@
      ========================================================================== -->
 
 
-<!-- [B 公用 UI] Overlay：遮罩層（選單開啟時阻擋背景操作；點擊可關閉） -->
-  <div id="overlay" class="overlay" aria-hidden="true"></div>
+  <!-- [B 公用UI] 透過 aurorabusmenu.js 載入 aurorabusmenu.html -->
+    <div id="aurorabus-menu-root"></div>
 
 
-<!-- [B 公用 UI] SideMenu：右側滑入式選單（由 aurorabusmenu.js 控制開/關/鎖捲動） -->
-  <aside id="sideMenu" class="side-menu" aria-hidden="true">
-    <button id="closeMenu" class="side-menu__close" type="button" aria-label="關閉選單">✕</button>
-
-    <nav class="side-menu__nav" aria-label="主選單">
-      <img src="../輔助檔案/html圖片素材/auroralogo.png" class="menu-logo" alt="logo">
-      <a href="../aurorabus.html">首頁</a>
-      <a href="../timeseatch/timeseatch.html">時刻查詢</a>
-      <a href="../ticketseatch/ticketseatch.html">票價查詢</a>
-
-      <!-- 路線查詢 ▼ -->
-      <div class="menu-group" data-group="route">
-        <button class="menu-group__toggle" type="button" aria-expanded="false">路線查詢</button>
-        <ul class="menu-group__sub" aria-label="路線子選單">
-          <li><a href="../routeseatch/routeseatch.html?area=NTP&style=city">新北市區公車</a></li>
-          <li><a href="../routeseatch/routeseatch.html?area=TY&style=city">桃園市區公車</a></li>
-          <li><a href="../routeseatch/routeseatch.html?area=FB&style=freeway">國道客運</a></li>
-        </ul>
-      </div>
-
-      <!-- 旅客服務 ▼ -->
-      <div class="menu-group" data-group="passenger">
-        <button class="menu-group__toggle" type="button" aria-expanded="false">旅客服務</button>
-        <ul class="menu-group__sub" aria-label="旅客服務子選單">
-          <li><a href="../lostfind/lostfind.html">失物招領</a></li>
-          <li><a href="../busnews/busnews.html">公告資訊</a></li>
-          <li><a href="../ticketfee/ticketfee.html">收費標準</a></li>
-          <li><a href="../mainsta/mainsta.html">場站據點</a></li>
-        </ul>
-      </div>
-
-      <!-- 客運資訊 ▼ -->
-      <div class="menu-group" data-group="info">
-        <button class="menu-group__toggle" type="button" aria-expanded="false">客運資訊</button>
-        <ul class="menu-group__sub" aria-label="客運資訊子選單">
-          <li><a href="../introduction/introduction.html">客運簡介</a></li>
-          <li><a href="../scope/scope.html">營運範圍</a></li>
-          <li><a href="../ABN/ABN.html">客運須知</a></li>
-        </ul>
-      </div>
-
-      <!-- 國道客運 ▼ -->
-      <div class="menu-group" data-group="freeway">
-        <button class="menu-group__toggle" type="button" aria-expanded="false">國道客運訂票</button>
-        <ul class="menu-group__sub" aria-label="國道客運子選單">
-          <li><a href="../AHPTTS/AHPTTS.html" data-feature="ticketing" data-system="AHPTTS">國道客運訂票系統</a></li>
-          <li><a href="../AHPTTBI/AHPTTBI.html" data-feature="ticketing" data-system="AHPTTBI">國道客運訂票查詢</a></li>
-        </ul>
-      </div>
-
-      <a href="../APTS/APTS.html" data-feature="enterpriseSystem" data-system="APTS">企業管理系統</a>
-
-      <a href="../login/login.html" id="btnlogin">登入/註冊</a>
-      <button id="btnlogout" type="button">登出</button>
-      <a href="" id="menumemberentry" aria-label="帳戶中心">  <!--href由state.js判斷登入身份-->
-        <div class="menu-account">
-          <img src="../輔助檔案/account/guest.png" id="menuaccountimg" class="menu-accountimg" alt="accountimg">
-            <span id="menuaccount" class="menu-accounttext">訪客</span>
-        </div>
-      </a>
-    </nav>
-  </aside>
-
-
-<!-- [C 公用外框] 背景容器：全站漸層背景範圍（header + main + footer） -->
+<!-- [C 公用外框] 背景容器：main -->
   <div class="menubackgroundcolor-bg">
-
-<!-- [C 公用外框] Header：頁首圖 + 漢堡按鈕（#menuBtn） -->
-    <header id="Header">
-      <div class="header-wrap">
-        <button id="gobackBtn" class="goback-btn" type="button" aria-label="返回上層">⭠</button>
-        <img src="../輔助檔案/html圖片素材/頂端.png" class="header-img" alt="頁首">
-        <button id="menuBtn" class="menu-btn" type="button" aria-label="開啟選單">☰</button>
-      </div>
-    </header>
 
 <!-- [D 頁面主內容] 本頁功能實作區（各頁 JS/CSS 在此區運作） -->
     <main>
@@ -171,14 +98,6 @@
         </div>
       </section>
     </main>
-
-<!-- [C 公用外框] Footer：頁尾圖 -->
-    <footer id="Footer">
-      <div class="footer-wrap">
-        <img src="../輔助檔案/html圖片素材/底端.png" class="footer-img" alt="頁尾">
-      </div>
-    </footer>
-
   </div>
 </body>
 </html>

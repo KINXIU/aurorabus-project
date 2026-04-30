@@ -16,6 +16,31 @@
   function qs(sel, root = document) { return root.querySelector(sel); }
   function qsa(sel, root = document) { return Array.from(root.querySelectorAll(sel)); }
 
+  function getRootPath() {
+  return document.body?.dataset?.root || "";
+  }
+
+  async function loadMenuHtml() {
+    const root = document.getElementById("aurorabus-menu-root");
+    if (!root) return;
+
+    if (root.dataset.loaded === "true") return;
+
+    const base = getRootPath();
+
+    const res = await fetch(`${base}common-aurorabusmenu/aurorabusmenu.html`);
+    if (!res.ok) {
+      throw new Error(`aurorabusmenu.html 載入失敗：${res.status}`);
+    }
+
+    let html = await res.text();
+    html = html.replaceAll("{{ROOT}}", base);
+
+    root.innerHTML = html;
+    root.dataset.loaded = "true";
+    window.dispatchEvent(new CustomEvent("AURORA_MENU_LOADED"));
+  }
+  
   function getEls() {
     return {
       menuBtn: qs("#menuBtn, .menu-btn, [data-action='menu']"),
@@ -198,7 +223,14 @@
     });
   }
 
-  function init() {
+  async function init() {
+    try {
+      await loadMenuHtml();
+    } catch (err) {
+      console.error("[AuroraBus Menu] 公用選單載入失敗", err);
+      return;
+    }
+
     const { menuBtn, closeBtn, overlay } = getEls();
 
     normalizeMenuAccountBlock();
