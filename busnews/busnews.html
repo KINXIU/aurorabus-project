@@ -7,13 +7,13 @@
 
   <link rel="icon" href="../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
 
-  <link rel="stylesheet" href="../aurorabusmenu.css">
+  <link rel="stylesheet" href="../common-aurorabusmenu/aurorabusmenu.css">
   <link rel="stylesheet" href="busnews.css">
   <link rel="stylesheet" href="../aurorabustextstyle.css">
 
   <script src="../aurorabusstate.js" defer></script>
   <script src="../aurorabusgoback.js" defer></script>
-  <script src="../aurorabusmenu.js" defer></script>
+  <script src="../common-aurorabusmenu/aurorabusmenu.js" defer></script>
   <script src="busnews.js" defer></script>
 </head>
 
@@ -24,19 +24,11 @@
        主要輸入：busnews.js → 注入公告資料至 tbody#newsTbody
        概略流程：載入頁面 → busnews.js 讀取 busnews.php → 渲染表格 → 綁定分頁按鈕
        ======================================================================= -->
-       
-   <!-- [B 公用UI] 透過 aurorabusmenu.js 載入 aurorabusmenu.html -->
-    <div id="aurorabus-menu-root"></div>
 
   <div class="menubackgroundcolor-bg">
 
-    <!-- =====================================================================
-         [C 本頁個別實作]（本頁的實際功能區）
-         1) 標題編號容器：span#newsNo（busnews.js 讀 hash 後注入）
-         2) 列表資料容器：tbody#newsTbody（busnews.js 動態建立 tr/td）
-         3) 分頁按鈕：#prevBtn / #nextBtn（busnews.js 綁定 click）
-         4) 筆數顯示：#newsCount（busnews.js 於 render 更新文案）
-         ===================================================================== -->
+    <div id="aurorabus-menu-root"></div>
+
     <main>
       <section class="news-page">
         <h1 class="news-title page-title">公告資訊&emsp;<span id="newsNo" class="news-no"></span></h1>

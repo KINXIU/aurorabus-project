@@ -5,8 +5,8 @@
    2) 裁切視窗 / 拖曳 / 縮放
    3) 選擇新圖片
    4) 上傳規則：
-      - 只裁切：只覆蓋 avatar，full 不變
-      - 換新圖：avatar + full 一起覆蓋
+      - 只裁切：只覆蓋 avatar，memberfullphoto 不變
+      - 換新圖：avatar + memberfullphoto 一起覆蓋
    ========================================================================== */
 
 (() => {
@@ -54,7 +54,7 @@
   const cropBox = editModal?.querySelector(".crop-box");
 
   const AVATAR_URL = () => `../輔助檔案/account/member/${memberID}.png?t=${Date.now()}`;
-  const FULL_URL = () => `../輔助檔案/account/member/full/${memberID}.png?t=${Date.now()}`;
+  const FULL_URL = () => `../輔助檔案/account/member/memberfullphoto/${memberID}.png?t=${Date.now()}`;
   const NULL_URL = () => `../輔助檔案/account/member/null.png?t=${Date.now()}`;
 
   let imgObj = new Image();

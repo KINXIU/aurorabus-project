@@ -7,13 +7,13 @@
 
   <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
 
-  <link rel="stylesheet" href="../../aurorabusmenu.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
   <link rel="stylesheet" href="busnewssingle.css">
   <link rel="stylesheet" href="../../aurorabustextstyle.css">
 
   <script src="../../aurorabusstate.js" defer></script>
   <script src="../../aurorabusgoback.js" defer></script>
-  <script src="../../aurorabusmenu.js" defer></script>
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
   <script src="busnewssingle.js" defer></script>
 </head>
 
@@ -31,16 +31,16 @@
 - busnewssingle.js 讀取 busnews.php 的 JSON 後填入對應欄位
 ========================================================================== -->
 
-  <!-- [B 公用UI] 透過 aurorabusmenu.js 載入 aurorabusmenu.html -->
-    <div id="aurorabus-menu-root"></div>
-
   <!-- ==========================================================================
-  [C 公用模組] 全站背景容器
+  [B 公用模組] 全站背景容器
   用途：包覆 Main
   實作來源：
   - CSS：aurorabusmenu.css
   ========================================================================== -->
   <div class="menubackgroundcolor-bg">
+
+    <!-- [C 公用UI] 透過 aurorabusmenu.js 載入 aurorabusmenu.html -->
+    <div id="aurorabus-menu-root"></div>
 
     <!-- ==========================================================================
     [D 本頁個別實作] 公告詳情顯示區

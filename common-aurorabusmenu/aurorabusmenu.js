@@ -37,6 +37,15 @@
     html = html.replaceAll("{{ROOT}}", base);
 
     root.innerHTML = html;
+
+    /* 將 Footer 移到背景容器最後，避免被插在 main 前面 */
+    const bg = document.querySelector(".menubackgroundcolor-bg");
+    const footer = document.getElementById("Footer");
+
+    if (bg && footer) {
+      bg.appendChild(footer);
+    }
+
     root.dataset.loaded = "true";
     window.dispatchEvent(new CustomEvent("AURORA_MENU_LOADED"));
   }

@@ -15,7 +15,7 @@
   position: relative;
 }
 
-.memberpage .page-title{
+.memberpage .member-title{
   margin: 8px 0 14px;
   font-size: 50px;
   font-weight: 900;
@@ -25,7 +25,7 @@
   text-align: center;
 }
 
-.memberpage .page-subtitle{
+.memberpage .member-subtitle{
   margin-left: 14px;
   font-size: 50px;
   font-weight: 900;
@@ -462,12 +462,12 @@
     padding: 14px 14px 40px;
   }
 
-  .memberpage .page-title{
+  .memberpage .member-title{
     padding-left: 18px;
     font-size: 45px;
   }
 
-  .memberpage .page-subtitle{
+  .memberpage .member-subtitle{
     font-size: 45px;
   }
 

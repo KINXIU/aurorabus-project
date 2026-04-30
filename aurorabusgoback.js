@@ -22,10 +22,6 @@
   const HOME_URL = S().getHomeUrl();
   const GOOGLE_URL = "https://google.com";
 
-  const gobackBtn = document.querySelector(
-    "#goback, #gobackBtn, .goback-btn, [data-action='goback']"
-  );
-
   function pageName() {
     return String(document.body?.dataset?.page || "").toLowerCase();
   }
@@ -79,34 +75,44 @@
   }
 
   /* ------------------------------------------------------------------------
-     Header 左上 goback
-     ------------------------------------------------------------------------ */
- if (gobackBtn) {
-  gobackBtn.addEventListener("click", function (e) {
-    e.preventDefault();
-    e.stopPropagation();
-    e.stopImmediatePropagation();
+    Header 左上 goback
+    ------------------------------------------------------------------------ */
+  function bindGobackButton() {
+    const gobackBtn = document.querySelector(
+      "#goback, #gobackBtn, .goback-btn, [data-action='goback']"
+    );
 
-    const tag = String(gobackBtn.tagName || "").toLowerCase();
-    if (tag === "a") {
-      gobackBtn.removeAttribute("href");
-    }
-    gobackBtn.removeAttribute("onclick");
+    if (!gobackBtn || gobackBtn.__AURORA_GOBACK_BOUND__) return;
+    gobackBtn.__AURORA_GOBACK_BOUND__ = true;
 
-    if (isAuth()) {
-      goParentReplace();
+    gobackBtn.addEventListener("click", function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+
+      const tag = String(gobackBtn.tagName || "").toLowerCase();
+      if (tag === "a") {
+        gobackBtn.removeAttribute("href");
+      }
+      gobackBtn.removeAttribute("onclick");
+
+      if (isAuth()) {
+        goParentReplace();
+        return false;
+      }
+
+      if (isHome()) {
+        leaveToGoogleReplace();
+        return false;
+      }
+
+      goHomeReplace();
       return false;
-    }
+    }, true);
+  }
 
-    if (isHome()) {
-      leaveToGoogleReplace();
-      return false;
-    }
-
-    goHomeReplace();
-    return false;
-  }, true);
-}
+  document.addEventListener("DOMContentLoaded", bindGobackButton);
+  window.addEventListener("AURORA_MENU_LOADED", bindGobackButton);
 
   /* ------------------------------------------------------------------------
      login 內部導頁（註冊 / 忘記密碼）改 replace，避免 history 疊髒
