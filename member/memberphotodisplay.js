@@ -90,12 +90,13 @@
 
   const closeModal = (m) => {
     if (!m) return;
-    m.classList.add("is-hidden");
-    m.setAttribute("aria-hidden", "true");
 
     if (document.activeElement && m.contains(document.activeElement)) {
       document.activeElement.blur();
     }
+
+    m.classList.add("is-hidden");
+    m.setAttribute("aria-hidden", "true");
   };
 
   const bindBackdropClose = (m, fn) => {

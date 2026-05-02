@@ -60,18 +60,18 @@
 
   function qs(sel, root = document) { return root.querySelector(sel); }
 
-  function getLevelPrefix() {
+  function getRootPrefix() {
     return document.body?.dataset?.root || "";
   }
 
   function buildGuestAvatar() {
-    return getLevelPrefix() + "輔助檔案/account/guest.png";
+    return getRootPrefix() + "輔助檔案/account/guest.png";
   }
 
   function buildLoginAvatar(type, ID) {
     const t = type === "employee" ? "employee" : "member";
     const file = ID ? `${ID}.png` : "null.png";
-    return getLevelPrefix() + `輔助檔案/account/${t}/${file}`;
+    return getRootPrefix() + `輔助檔案/account/${t}/${file}`;
   }
 
   function normalizeAvatarUrl(v) {

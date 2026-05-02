@@ -61,15 +61,41 @@
 
   function openMenu() {
     const { sideMenu, overlay } = getEls();
-    if (sideMenu) sideMenu.classList.add("is-open");
-    if (overlay) overlay.classList.add("is-open");
+
+    if (sideMenu) {
+      sideMenu.inert = false;
+      sideMenu.classList.add("is-open");
+    }
+
+    if (overlay) {
+      overlay.classList.add("is-open");
+      overlay.setAttribute("aria-hidden", "false");
+    }
+
     document.body.classList.add("no-scroll");
   }
 
   function closeMenu() {
-    const { sideMenu, overlay } = getEls();
-    if (sideMenu) sideMenu.classList.remove("is-open");
-    if (overlay) overlay.classList.remove("is-open");
+    const { sideMenu, overlay, menuBtn } = getEls();
+
+    if (sideMenu && document.activeElement && sideMenu.contains(document.activeElement)) {
+      document.activeElement.blur();
+
+      if (menuBtn && typeof menuBtn.focus === "function") {
+        menuBtn.focus({ preventScroll: true });
+      }
+    }
+
+    if (sideMenu) {
+      sideMenu.classList.remove("is-open");
+      sideMenu.inert = true;
+    }
+
+    if (overlay) {
+      overlay.classList.remove("is-open");
+      overlay.setAttribute("aria-hidden", "true");
+    }
+
     document.body.classList.remove("no-scroll");
   }
 
