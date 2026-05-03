@@ -1,22 +1,22 @@
 /* ==========================================================================
    aurorabusgoback.js
-   規則：
-   1) Home：
-      - 瀏覽器 Back 一律離站到 Google（replace）
-      - 到 Google 後，左鍵不能再回阿偌亞
-      - 不允許從 Home 再回第二層頁
-   2) Auth（login / loginregister / loginforgetpassword）：
-      - Header goback → 回 parent（replace）
-      - 瀏覽器 Back → 回 parent（replace）
-      - login 內註冊 / 忘記密碼導頁改 replace
-   3) 其他第二層頁：
-      - Header goback → 一律回 Home（replace）
+   模組：全站返回規則
+   作用範圍：
+   1. Header goback 按鈕
+   2. Home 瀏覽器 Back 離站
+   3. Auth 頁返回 parent
+   4. Login 內部註冊 / 忘記密碼 replace 導頁
+   原則：
+   1. goback / state / menu 彼此獨立
+   2. goback 自己負責呼叫 Logo Loading
+   3. 不透過 menu 代管 goback
    ========================================================================== */
 
 "use strict";
 
 (function () {
   const S = () => window.AuroraBusState;
+
   if (!S()) return;
 
   const HOME_URL = S().getHomeUrl();
@@ -32,7 +32,10 @@
 
   function isAuth() {
     const p = pageName();
-    return p === "login" || p === "loginregister" || p === "loginforgetpassword";
+
+    return p === "login" ||
+      p === "loginregister" ||
+      p === "loginforgetpassword";
   }
 
   function rawParentHref() {
@@ -45,7 +48,9 @@
 
   function absUrl(href) {
     const p = String(href || "").trim();
+
     if (!p) return "";
+
     try {
       return new URL(p, location.href).href;
     } catch {
@@ -53,15 +58,32 @@
     }
   }
 
+  async function auroraReplace(url) {
+    const target = String(url || "").trim();
+
+    if (!target) return;
+
+    if (window.AuroraBusLogoAnimation?.replace) {
+      await window.AuroraBusLogoAnimation.replace(target);
+      return;
+    }
+
+    location.replace(target);
+  }
+
   function goHomeReplace() {
-    try { sessionStorage.removeItem("loginRedirect"); } catch {}
-    location.replace(HOME_URL);
+    try {
+      sessionStorage.removeItem("loginRedirect");
+    } catch {}
+
+    auroraReplace(HOME_URL);
   }
 
   function goParentReplace() {
     const p = absUrl(rawParentHref());
+
     if (p) {
-      location.replace(p);
+      auroraReplace(p);
     } else {
       goHomeReplace();
     }
@@ -69,20 +91,29 @@
 
   function leaveToGoogleReplace() {
     try {
-      if (S()) S().resetState();
+      if (S()) {
+        S().resetState();
+      }
     } catch {}
-    location.replace(GOOGLE_URL);
+
+    try {
+      sessionStorage.setItem("AURORA_LEAVE", "1");
+    } catch {}
+
+    auroraReplace(GOOGLE_URL);
   }
 
   /* ------------------------------------------------------------------------
-    Header 左上 goback
-    ------------------------------------------------------------------------ */
+     [A] Header 左上 goback
+     ------------------------------------------------------------------------ */
+
   function bindGobackButton() {
     const gobackBtn = document.querySelector(
       "#goback, #gobackBtn, .goback-btn, [data-action='goback']"
     );
 
     if (!gobackBtn || gobackBtn.__AURORA_GOBACK_BOUND__) return;
+
     gobackBtn.__AURORA_GOBACK_BOUND__ = true;
 
     gobackBtn.addEventListener("click", function (e) {
@@ -91,9 +122,11 @@
       e.stopImmediatePropagation();
 
       const tag = String(gobackBtn.tagName || "").toLowerCase();
+
       if (tag === "a") {
         gobackBtn.removeAttribute("href");
       }
+
       gobackBtn.removeAttribute("onclick");
 
       if (isAuth()) {
@@ -106,7 +139,12 @@
         return false;
       }
 
-      goHomeReplace();
+      const parent = absUrl(rawParentHref());
+      if (parent) {
+        auroraReplace(parent);
+      } else {
+        goHomeReplace();
+      }
       return false;
     }, true);
   }
@@ -115,19 +153,28 @@
   window.addEventListener("AURORA_MENU_LOADED", bindGobackButton);
 
   /* ------------------------------------------------------------------------
-     login 內部導頁（註冊 / 忘記密碼）改 replace，避免 history 疊髒
+     [B] Login 內部導頁：註冊 / 忘記密碼
      ------------------------------------------------------------------------ */
-  if (pageName() === "login") {
+
+  function bindLoginInnerReplaceNav() {
+    if (pageName() !== "login") return;
+
     const aForgot = document.getElementById("btnForgot");
     const aRegister = document.getElementById("btnRegister");
 
     const bindReplaceNav = (a) => {
-      if (!a) return;
+      if (!a || a.__AURORA_AUTH_REPLACE_BOUND__) return;
+
+      a.__AURORA_AUTH_REPLACE_BOUND__ = true;
+
       a.addEventListener("click", (e) => {
         const href = a.getAttribute("href");
+
         if (!href) return;
+
         e.preventDefault();
-        location.replace(absUrl(href));
+
+        auroraReplace(absUrl(href));
       });
     };
 
@@ -135,9 +182,12 @@
     bindReplaceNav(aRegister);
   }
 
+  document.addEventListener("DOMContentLoaded", bindLoginInnerReplaceNav);
+
   /* ------------------------------------------------------------------------
-     Home：Back 一律去 Google，且 Google 左鍵回不來本站
+     [C] Home：Back 一律去 Google
      ------------------------------------------------------------------------ */
+
   if (isHome()) {
     let lock = false;
 
@@ -160,8 +210,6 @@
 
       const st = history.state || null;
 
-      // 只要退到首頁 root，就直接 replace 離站
-      // 因為是 replace，所以到 google 後，左鍵不能再回本站
       if (st && st.aurora === "home-root") {
         lock = true;
         leaveToGoogleReplace();
@@ -170,14 +218,16 @@
   }
 
   /* ------------------------------------------------------------------------
-     Auth：Back 一律回 parent
+     [D] Auth：Back 一律回 parent
      ------------------------------------------------------------------------ */
+
   if (isAuth()) {
     let lock = false;
 
     const installAuthGuard = () => {
       try {
         const st = history.state || null;
+
         if (st && st.aurora === "auth-guard") return;
 
         history.replaceState({ aurora: "auth-root" }, "", location.href);
@@ -196,6 +246,7 @@
       if (lock) return;
 
       const st = history.state || null;
+
       if (st && st.aurora === "auth-root") {
         lock = true;
         goParentReplace();

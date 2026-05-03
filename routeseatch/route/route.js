@@ -71,6 +71,14 @@ document.addEventListener("DOMContentLoaded", async () => { // DOM 載入完成�
 
   const setText = (el, text) => { if (el) el.textContent = text ?? ""; }; // 安全塞文字（避免 null error） //
 
+  const auroraHref = async (url) => { // 統一跳轉 helper（走 Logo Animation，無則直接跳） //
+    if (window.AuroraBusLogoAnimation?.href) { // 若動畫模組存在 //
+      await window.AuroraBusLogoAnimation.href(url); // 走動畫跳轉 //
+    } else { // 否則 //
+      location.href = url; // 直接跳轉 //
+    } // if/else 結束 //
+  }; // auroraHref 結束 //
+
   const openRoutePreview = () => { // 開啟路線簡圖預覽 modal //
     if (!routePreviewModal || !routePreviewImg || !imgEl || !imgEl.src) return; // 無圖不開啟 //
     routePreviewImg.src = imgEl.currentSrc || imgEl.src; // 同步目前簡圖來源到預覽圖 //
@@ -97,7 +105,7 @@ document.addEventListener("DOMContentLoaded", async () => { // DOM 載入完成�
     q.set("routeID", routeID); // routeID 必帶 //
     if (area) q.set("area", area); // 保留 area //
     if (style) q.set("style", style); // 保留 style //
-    location.href = `../../timeseatch/timeseatch.html?${q.toString()}`; // 跳第二層時刻查詢 //
+    auroraHref(`../../timeseatch/timeseatch.html?${q.toString()}`); // 跳第二層時刻查詢 //
   }); // btnTime 綁定結束 //
 
   btnFare?.addEventListener("click", () => { // 點「票價查詢」 //
@@ -105,7 +113,7 @@ document.addEventListener("DOMContentLoaded", async () => { // DOM 載入完成�
     q.set("routeID", routeID); // routeID 必帶 //
     if (area) q.set("area", area); // 保留 area //
     if (style) q.set("style", style); // 保留 style //
-    location.href = `../../ticketseatch/ticketseatch.html?${q.toString()}`; // 跳第二層票價查詢 //
+    auroraHref(`../../ticketseatch/ticketseatch.html?${q.toString()}`); // 跳第二層票價查詢 //
   }); // btnFare 綁定結束 //
 
   btnRoutePreview?.addEventListener("click", openRoutePreview); // 點縮圖開預覽 //

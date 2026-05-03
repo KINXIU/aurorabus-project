@@ -18,7 +18,6 @@ document.addEventListener("DOMContentLoaded", () => {
   const togglePwdBtn = $id("togglePwdBtn");
   const memberActions = $id("memberActions");
   const employeeActions = $id("employeeActions");
-  const gobackBtn = $id("gobackBtn");
 
   let activeType = "member";
 
@@ -63,41 +62,6 @@ document.addEventListener("DOMContentLoaded", () => {
     if (S()) location.replace(S().getHomeUrl());
     else location.replace("../aurorabus.html");
   }
-
-  function isProtectedUrl(u) {
-    const s = String(u || "").toLowerCase();
-    return s.includes("/ahptts/") || s.includes("/apts/");
-  }
-
-  gobackBtn?.addEventListener("click", (e) => {
-    e.preventDefault();
-    clearRedirect();
-
-    const sameOriginRef = (() => {
-      try {
-        if (!document.referrer) return false;
-        const u = new URL(document.referrer);
-        return u.origin === location.origin;
-      } catch {
-        return false;
-      }
-    })();
-
-    if (sameOriginRef) {
-      if (isProtectedUrl(document.referrer)) {
-        if (S()) S().resetState();
-        goHome();
-        return;
-      }
-      if (history.length > 1) {
-        history.back();
-        return;
-      }
-    }
-
-    if (S()) S().resetState();
-    goHome();
-  });
 
   function goAfterLogin() {
     const redirect = getRedirectUrl();

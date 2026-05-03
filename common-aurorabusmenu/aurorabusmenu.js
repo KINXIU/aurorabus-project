@@ -1,8 +1,8 @@
 /* ========================================================================== */
-/* [A 模組資訊] aurorabusmenu.js | 全站共用：右側滑入式選單 + 入口守門 */
-/* 流程：menu/X/overlay/ESC 開關 → 多組下拉（.menu-group） → 受保護入口攔截 */
-/* 依賴狀態：window.AuroraBusState（aurorabusstate.js） */
-/* 原則：不改 HTML 結構；避免重複綁定導致提示跳兩次 */
+/* [A 模組資訊] aurorabusmenu.js | 全站共用：右側滑入式選單 + 入口守門 + 一般導頁 Loading */
+/* 流程：載入 menu HTML → menu 開關 → 下拉群組 → 權限入口守門 → 一般 a/form 導頁 Loading */
+/* 依賴：window.AuroraBusState、window.AuroraBusLogoAnimation */
+/* 原則：goback/state 仍各自獨立；本檔只處理 menu 與一般頁面導頁 */
 /* ========================================================================== */
 
 "use strict";
@@ -13,22 +13,32 @@
 
   const S = () => window.AuroraBusState;
 
-  function qs(sel, root = document) { return root.querySelector(sel); }
-  function qsa(sel, root = document) { return Array.from(root.querySelectorAll(sel)); }
+  function qs(sel, root = document) {
+    return root.querySelector(sel);
+  }
+
+  function qsa(sel, root = document) {
+    return Array.from(root.querySelectorAll(sel));
+  }
 
   function getRootPath() {
-  return document.body?.dataset?.root || "";
+    return document.body?.dataset?.root || "";
   }
+
+  /* --------------------------------------------------------------------------
+     [B] 載入 Menu HTML
+     -------------------------------------------------------------------------- */
 
   async function loadMenuHtml() {
     const root = document.getElementById("aurorabus-menu-root");
-    if (!root) return;
 
+    if (!root) return;
     if (root.dataset.loaded === "true") return;
 
     const base = getRootPath();
 
     const res = await fetch(`${base}common-aurorabusmenu/aurorabusmenu.html`);
+
     if (!res.ok) {
       throw new Error(`aurorabusmenu.html 載入失敗：${res.status}`);
     }
@@ -38,7 +48,6 @@
 
     root.innerHTML = html;
 
-    /* 將 Footer 移到背景容器最後，避免被插在 main 前面 */
     const bg = document.querySelector(".menubackgroundcolor-bg");
     const footer = document.getElementById("Footer");
 
@@ -47,17 +56,22 @@
     }
 
     root.dataset.loaded = "true";
+
     window.dispatchEvent(new CustomEvent("AURORA_MENU_LOADED"));
   }
-  
+
   function getEls() {
     return {
       menuBtn: qs("#menuBtn, .menu-btn, [data-action='menu']"),
       sideMenu: qs("#sideMenu, .side-menu"),
       closeBtn: qs("#closeMenu, .side-menu__close, [data-action='closeMenu']"),
-      overlay: qs("#overlay, .overlay"),
+      overlay: qs("#overlay, .overlay")
     };
   }
+
+  /* --------------------------------------------------------------------------
+     [C] Menu 開關
+     -------------------------------------------------------------------------- */
 
   function openMenu() {
     const { sideMenu, overlay } = getEls();
@@ -99,16 +113,22 @@
     document.body.classList.remove("no-scroll");
   }
 
-  // 通用多組下拉：點擊某組時，其餘已開的自動關閉（手風琴效果）
+  /* --------------------------------------------------------------------------
+     [D] 多組下拉
+     -------------------------------------------------------------------------- */
+
   function bindGroupToggles() {
     const { sideMenu } = getEls();
+
     if (!sideMenu) return;
 
     const groups = qsa(".menu-group", sideMenu);
 
-    groups.forEach(group => {
+    groups.forEach((group) => {
       const toggle = qs(".menu-group__toggle", group);
+
       if (!toggle || toggle.__AURORA_GROUP_BOUND__) return;
+
       toggle.__AURORA_GROUP_BOUND__ = true;
 
       if (!toggle.hasAttribute("aria-expanded")) {
@@ -117,67 +137,74 @@
 
       toggle.addEventListener("click", (e) => {
         e.preventDefault();
+
         const isOpen = group.classList.contains("is-open");
 
-        // 關閉所有其他已開的群組
-        groups.forEach(g => {
+        groups.forEach((g) => {
           if (g !== group) {
             g.classList.remove("is-open");
+
             const t = qs(".menu-group__toggle", g);
-            if (t) t.setAttribute("aria-expanded", "false");
+
+            if (t) {
+              t.setAttribute("aria-expanded", "false");
+            }
           }
         });
 
-        // 切換自己
         group.classList.toggle("is-open", !isOpen);
         toggle.setAttribute("aria-expanded", !isOpen ? "true" : "false");
       });
     });
   }
 
-  // 統一帳戶區 DOM：包成 .menu-account（讓 CSS 一致）
+  /* --------------------------------------------------------------------------
+     [E] 帳戶區標準化
+     -------------------------------------------------------------------------- */
+
   function normalizeMenuAccountBlock() {
     const { sideMenu } = getEls();
+
     if (!sideMenu) return;
 
     const nav = qs(".side-menu__nav", sideMenu);
+
     if (!nav) return;
 
-    const img =
-      qs("#menuaccountimg, #menuaccounting, .menu-accountimg, .menu-accounting", nav);
-    const name =
-      qs("#menuaccount, .menu-accounttext, .menu-aaccounttext", nav);
+    const img = qs("#menuaccountimg, #menuaccounting, .menu-accountimg, .menu-accounting", nav);
+    const name = qs("#menuaccount, .menu-accounttext, .menu-aaccounttext", nav);
 
     if (!img || !name) return;
 
     const wrapNow = img.closest(".menu-account");
+
     if (wrapNow && name.closest(".menu-account") === wrapNow) return;
 
     const wrap = document.createElement("div");
     wrap.className = "menu-account";
+
     nav.insertBefore(wrap, img);
 
     wrap.appendChild(img);
     wrap.appendChild(name);
   }
 
-  // 入口需求判定
+  /* --------------------------------------------------------------------------
+     [F] 權限入口判斷
+     -------------------------------------------------------------------------- */
+
   function getNeedFromEl(el) {
     const feature = (el.getAttribute("data-feature") || "").toLowerCase();
     const sys = (el.getAttribute("data-system") || "").toUpperCase();
     const href = (el.getAttribute("href") || "").toLowerCase();
 
-    // 已被 state.js 標記為鎖住（未登入帳戶區）→ 靜默擋下，不跳轉不彈窗
     if (feature === "locked") return "locked";
 
-    // 會員中心入口
     if (feature === "membercenter" || href.includes("/member/")) return "member";
 
-    // 國道客運訂票系統／查詢：會員限定
     if (feature === "ticketing" || sys === "AHPTTS" || href.includes("/ahptts/")) return "member";
     if (sys === "AHPTTBI" || href.includes("/ahpttbi/")) return "member";
 
-    // 客運企業系統：員工限定
     if (feature === "enterprisesystem" || sys === "APTS" || href.includes("/apts/")) return "employee";
 
     return null;
@@ -185,23 +212,36 @@
 
   function getHrefAbs(el) {
     const href = el.getAttribute("href");
+
     if (!href) return "";
-    try { return new URL(href, location.href).href; } catch { return href; }
+
+    try {
+      return new URL(href, location.href).href;
+    } catch {
+      return href;
+    }
   }
 
-  // 統一守門
-  function gateHandler(e) {
+  async function goHref(url) {
+    if (window.AuroraBusLogoAnimation?.href) {
+      await window.AuroraBusLogoAnimation.href(url);
+      return;
+    }
+
+    location.href = url;
+  }
+
+  async function gateHandler(e) {
     const a = e.currentTarget;
     const need = getNeedFromEl(a);
+
     if (!need) return;
 
-    // locked = 未登入帳戶區（state.js 已移除 href），靜默擋下
     if (need === "locked") {
       e.preventDefault();
       return;
     }
 
-    // 沒有狀態模組時直接擋下
     if (!S()) {
       e.preventDefault();
       return;
@@ -212,7 +252,6 @@
     const isLogin = auth.isLogin === true;
     const type = auth.type || "guest";
 
-    // 未登入：alert 提示並導向登入頁
     if (!isLogin) {
       e.preventDefault();
 
@@ -227,36 +266,161 @@
         sessionStorage.setItem("loginNeed", need);
       } catch {}
 
-      location.href = S().getLoginUrl();
+      await goHref(S().getLoginUrl());
       return;
     }
 
-    // 已登入且符合身分：放行
     const ok =
       (need === "member" && type === "member") ||
       (need === "employee" && type === "employee");
 
     if (ok) return;
 
-    // 已登入但身分不符
     e.preventDefault();
+
     alert("您的帳號沒有權限進入此頁面，請確認是否使用正確的入口或聯繫阿偌亞客運客服中心 (03)495-9758");
   }
 
   function bindGates() {
     const { sideMenu } = getEls();
+
     if (!sideMenu) return;
 
-    // 抓「可能需要守門」的連結，含無 href 的 locked 帳戶入口
     const links = qsa("a[data-feature], a[data-system], a[href]", sideMenu)
-      .filter(a => !!getNeedFromEl(a));
+      .filter((a) => !!getNeedFromEl(a));
 
-    links.forEach(a => {
+    links.forEach((a) => {
       if (a.__AURORA_GATE_BOUND__) return;
+
       a.__AURORA_GATE_BOUND__ = true;
+
       a.addEventListener("click", gateHandler);
     });
   }
+
+  /* --------------------------------------------------------------------------
+     [G] 一般導頁 Loading 判斷
+     -------------------------------------------------------------------------- */
+
+  function shouldTriggerPageLoadingByUrl(targetUrl) {
+    if (!targetUrl) return false;
+
+    const currentUrl = new URL(location.href);
+
+    if (targetUrl.origin !== currentUrl.origin) {
+      return true;
+    }
+
+    const samePath = targetUrl.pathname === currentUrl.pathname;
+    const sameSearch = targetUrl.search === currentUrl.search;
+    const onlyHashChanged =
+      samePath &&
+      sameSearch &&
+      targetUrl.hash !== currentUrl.hash;
+
+    if (onlyHashChanged) {
+      return false;
+    }
+
+    if (targetUrl.href === currentUrl.href) {
+      return false;
+    }
+
+    return true;
+  }
+
+  function isSkippableLink(a, e) {
+    const href = a.getAttribute("href");
+
+    if (!href) return true;
+    if (href === "#") return true;
+    if (href.startsWith("javascript:")) return true;
+    if (a.hasAttribute("download")) return true;
+    if (a.dataset.auroraNoLoading === "true") return true;
+    if (a.target && a.target !== "_self") return true;
+
+    if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) {
+      return true;
+    }
+
+    return false;
+  }
+
+  function bindGlobalLinkPageLoading() {
+    if (window.__AURORA_GLOBAL_LINK_LOADING_BOUND__) return;
+
+    window.__AURORA_GLOBAL_LINK_LOADING_BOUND__ = true;
+
+    document.addEventListener("click", async (e) => {
+      const a = e.target.closest("a[href]");
+
+      if (!a) return;
+      if (e.defaultPrevented) return;
+      if (isSkippableLink(a, e)) return;
+
+      let targetUrl;
+
+      try {
+        targetUrl = new URL(a.getAttribute("href"), location.href);
+      } catch {
+        return;
+      }
+
+      if (!shouldTriggerPageLoadingByUrl(targetUrl)) {
+        return;
+      }
+
+      e.preventDefault();
+
+      closeMenu();
+
+      await goHref(targetUrl.href);
+    }, false);
+  }
+
+  function bindGlobalFormPageLoading() {
+    if (window.__AURORA_GLOBAL_FORM_LOADING_BOUND__) return;
+
+    window.__AURORA_GLOBAL_FORM_LOADING_BOUND__ = true;
+
+    document.addEventListener("submit", async (e) => {
+      const form = e.target;
+
+      if (!form || String(form.tagName).toLowerCase() !== "form") return;
+      if (e.defaultPrevented) return;
+      if (form.dataset.auroraNoLoading === "true") return;
+
+      const target = form.getAttribute("target");
+
+      if (target && target !== "_self") return;
+
+      e.preventDefault();
+
+      if (window.AuroraBusLogoAnimation?.start) {
+        window.AuroraBusLogoAnimation.markPageLoading?.();
+        window.AuroraBusLogoAnimation.start();
+        await new Promise((resolve) => setTimeout(resolve, 420));
+      }
+
+      HTMLFormElement.prototype.submit.call(form);
+    }, false);
+  }
+
+  function bindBeforeUnloadPageLoading() {
+    if (window.__AURORA_BEFORE_UNLOAD_LOADING_BOUND__) return;
+
+    window.__AURORA_BEFORE_UNLOAD_LOADING_BOUND__ = true;
+
+    window.addEventListener("beforeunload", () => {
+      try {
+        sessionStorage.setItem("AURORA_PAGE_LOADING", "1");
+      } catch {}
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     [H] 初始化
+     -------------------------------------------------------------------------- */
 
   async function init() {
     try {
@@ -271,15 +435,36 @@
     normalizeMenuAccountBlock();
     bindGroupToggles();
 
-    if (menuBtn) menuBtn.addEventListener("click", (e) => { e.preventDefault(); openMenu(); });
-    if (closeBtn) closeBtn.addEventListener("click", (e) => { e.preventDefault(); closeMenu(); });
-    if (overlay) overlay.addEventListener("click", () => closeMenu());
+    if (menuBtn) {
+      menuBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        openMenu();
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener("click", (e) => {
+        e.preventDefault();
+        closeMenu();
+      });
+    }
+
+    if (overlay) {
+      overlay.addEventListener("click", () => {
+        closeMenu();
+      });
+    }
 
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeMenu();
+      if (e.key === "Escape") {
+        closeMenu();
+      }
     });
 
     bindGates();
+    bindGlobalLinkPageLoading();
+    bindGlobalFormPageLoading();
+    bindBeforeUnloadPageLoading();
 
     window.addEventListener("AURORA_STATE_CHANGED", () => {
       normalizeMenuAccountBlock();
@@ -288,6 +473,10 @@
     });
   }
 
+  window.AuroraBusMenu = {
+    openMenu,
+    closeMenu
+  };
+
   document.addEventListener("DOMContentLoaded", init);
 })();
-/* ========================================================================== */
