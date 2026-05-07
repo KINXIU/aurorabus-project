@@ -111,7 +111,7 @@ function fetchMemberBySP($conn, $memberID) {
   return [
     "memberID" => (string)($row["memberID"] ?? ""),
     "membername" => (string)($row["membername"] ?? ""),
-    "memberemail" => (string)($row["memberemail"] ?? ""),
+    "membergmail" => (string)($row["membergmail"] ?? ""),
     "memberbirthday" => (string)($row["memberbirthday"] ?? ""),
     "membersex" => (string)($row["membersex"] ?? ""),
     "memberagree" => isset($row["memberagree"]) && $row["memberagree"] !== null
@@ -202,34 +202,34 @@ if ($action === "update_profile") {
   out(true, "會員資料已更新");
 }
 
-/* [C4 更新信箱] */
-if ($action === "update_email") {
+/* [C4 更新Gmail] */
+if ($action === "update_gmail") {
   if ($memberID === "") out(false, "memberID 不可為空");
 
   $pwd = strval($input["password"] ?? "");
   if (!verifyPassword($conn, $memberID, $pwd)) {
-    out(false, "原密碼錯誤，信箱變更失敗");
+    out(false, "原密碼錯誤，Gmail 變更失敗");
   }
 
-  $email = $input["memberemail"] ?? null;
-  if ($email !== null) $email = strval($email);
+  $membergmail = $input["membergmail"] ?? null;
+  if ($membergmail !== null) $membergmail = trim(strval($membergmail));
 
   [$row, $err] = callMemberSP($conn, [
-    "update_email",
+    "update_gmail",
     $memberID,
     null,
     null,
     null,
-    $email,
+    $membergmail,
     null
   ]);
 
-  if ($err !== null) out(false, "信箱變更失敗");
+  if ($err !== null) out(false, "Gmail 變更失敗");
 
   $affectedRows = intval($row["affectedRows"] ?? 0);
-  if ($affectedRows <= 0) out(false, "信箱變更失敗");
+  if ($affectedRows <= 0) out(false, "Gmail 變更失敗");
 
-  out(true, "信箱已更新");
+  out(true, "Gmail 已更新");
 }
 
 /* [C5 變更密碼] */

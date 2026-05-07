@@ -2,20 +2,15 @@
 /* ==========================================================================
 [A 模組資訊]
 檔案名稱：loginforgetpassword.php
-模組用途：忘記密碼前置檢查（會員狀態判斷 / 停用帳號啟用）
-服務對象：loginforgetpassword.js（前端會先查狀態，再決定是否顯示「啟用/取消」）
-輸入來源：
-- POST JSON（優先）
-- POST 表單 / GET 參數（相容）
+模組用途：忘記密碼流程（USP 前置檢查 / token 生成 / n8n webhook）
+服務對象：loginforgetpassword.js
 輸入欄位：
-- memberID / memberid / account：會員帳號（擇一，必填）
-- activate：是否直接啟用停用會員（true/1/"true"）
-輸出結果（JSON）：
-- success：true|false
-- code：狀態代碼（前端依 code 做 alert 與流程控制）
-- id：會員帳號
-- memberemail：會員信箱（可能省略）
-- purview：會員權限（A/B/C）
+- memberID / memberid / account：會員帳號
+- membergmail / gmail / email：會員 Gmail
+輸出結果：JSON
+流程規則：
+- 忘記密碼不支援啟用帳號
+- 只有會員資料 membergmail 比對成功且 memberpurview = A 才產生 token 並發送 webhook
 ========================================================================== */
 
 header("Content-Type: application/json; charset=utf-8");
@@ -25,25 +20,81 @@ date_default_timezone_set("Asia/Taipei");
 [B 共用功能]
 ========================================================================== */
 
-/* [B1 安全取字串] */
 function pick_str($arr, $key) {
     return isset($arr[$key]) ? trim((string)$arr[$key]) : "";
 }
 
-/* [B2 activate 轉布林] */
-function to_bool_activate($v) {
-    if ($v === true || $v === 1) return true;
-    $s = strtolower(trim((string)$v));
-    return ($s === "1" || $s === "true");
+function request_pick_str($input, $keys) {
+    foreach ($keys as $key) {
+        $v = pick_str($input, $key);
+        if ($v !== "") return $v;
+    }
+
+    foreach ($keys as $key) {
+        $v = pick_str($_POST, $key);
+        if ($v !== "") return $v;
+    }
+
+    foreach ($keys as $key) {
+        $v = pick_str($_GET, $key);
+        if ($v !== "") return $v;
+    }
+
+    return "";
 }
 
-/* [B3 統一輸出 JSON] */
 function json_out($payload) {
     echo json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
     exit;
 }
 
-/* [B4 建立資料庫連線] */
+function create_reset_token_pair() {
+    $token = bin2hex(random_bytes(32));
+    $tokenhash = hash("sha256", $token);
+
+    return [
+        "token" => $token,
+        "tokenhash" => $tokenhash
+    ];
+}
+
+function send_n8n_webhook($url, $payload) {
+    if ($url === "" || !preg_match('/^https?:\/\//', $url)) {
+        return [
+            "ok" => false,
+            "http_code" => 0,
+            "response" => "WEBHOOK_URL_NOT_SET"
+        ];
+    }
+
+    $ch = curl_init($url);
+
+    curl_setopt_array($ch, [
+        CURLOPT_POST => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => ["Content-Type: application/json; charset=utf-8"],
+        CURLOPT_POSTFIELDS => json_encode($payload, JSON_UNESCAPED_UNICODE),
+        CURLOPT_CONNECTTIMEOUT => 8,
+        CURLOPT_TIMEOUT => 15
+    ]);
+
+    $response = curl_exec($ch);
+    $error = curl_error($ch);
+    $httpCode = (int)curl_getinfo($ch, CURLINFO_HTTP_CODE);
+
+    curl_close($ch);
+
+    return [
+        "ok" => ($error === "" && $httpCode >= 200 && $httpCode < 300),
+        "http_code" => $httpCode,
+        "response" => ($error !== "" ? $error : $response)
+    ];
+}
+
+/* ==========================================================================
+[C 資料庫連線]
+========================================================================== */
+
 $serverName = "localhost\\SQLEXPRESS01";
 $connectionInfo = [
     "Database" => "AuroraBus",
@@ -52,6 +103,7 @@ $connectionInfo = [
 ];
 
 $conn = sqlsrv_connect($serverName, $connectionInfo);
+
 if ($conn === false) {
     json_out([
         "success" => false,
@@ -62,65 +114,60 @@ if ($conn === false) {
 }
 
 /* ==========================================================================
-[C 參數整理]
+[D 參數整理]
 ========================================================================== */
 
-/* [C1 讀取 JSON Body] */
 $raw = file_get_contents("php://input");
 $input = json_decode($raw, true);
 if (!is_array($input)) $input = [];
 
-/* [C2 讀取 memberID 與 activate] */
-$memberID = "";
-$activate = false;
-
-$memberID = pick_str($input, "memberID");
-if ($memberID === "") $memberID = pick_str($input, "memberid");
-if ($memberID === "") $memberID = pick_str($input, "account");
-if (isset($input["activate"])) $activate = to_bool_activate($input["activate"]);
-
-if ($memberID === "") $memberID = pick_str($_POST, "memberID");
-if ($memberID === "") $memberID = pick_str($_POST, "memberid");
-if ($memberID === "") $memberID = pick_str($_POST, "account");
-if (!$activate && isset($_POST["activate"])) $activate = to_bool_activate($_POST["activate"]);
-
-if ($memberID === "") $memberID = pick_str($_GET, "memberID");
-if ($memberID === "") $memberID = pick_str($_GET, "memberid");
-if ($memberID === "") $memberID = pick_str($_GET, "account");
-if (!$activate && isset($_GET["activate"])) $activate = to_bool_activate($_GET["activate"]);
+$memberID = request_pick_str($input, ["memberID", "memberid", "account"]);
+$membergmail = request_pick_str($input, ["membergmail", "gmail", "email"]);
 
 if ($memberID === "") {
     sqlsrv_close($conn);
+
     json_out([
         "success" => false,
         "code" => "MISSING_MEMBERID"
     ]);
 }
 
+if ($membergmail === "") {
+    sqlsrv_close($conn);
+
+    json_out([
+        "success" => false,
+        "code" => "MISSING_MEMBERGMAIL"
+    ]);
+}
+
 /* ==========================================================================
-[D 呼叫預存程序]
+[E 呼叫預存程序：只做會員前置檢查]
 ========================================================================== */
 
-/* [D1 執行 usp_loginforgetpassword] */
 $sql = "{CALL dbo.usp_loginforgetpassword(?, ?)}";
-$params = [$memberID, $activate ? 1 : 0];
+$params = [$memberID, $membergmail];
 
 $stmt = sqlsrv_query($conn, $sql, $params);
+
 if ($stmt === false) {
     sqlsrv_close($conn);
+
     json_out([
         "success" => false,
         "code" => "QUERY_FAIL",
-        "message" => "query_failed",
+        "message" => "usp_loginforgetpassword_failed",
         "detail" => sqlsrv_errors()
     ]);
 }
 
 $row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
 sqlsrv_free_stmt($stmt);
-sqlsrv_close($conn);
 
 if (!$row) {
+    sqlsrv_close($conn);
+
     json_out([
         "success" => false,
         "code" => "QUERY_FAIL",
@@ -128,27 +175,155 @@ if (!$row) {
     ]);
 }
 
+$dbSuccess = isset($row["success"]) ? (bool)$row["success"] : false;
+$code = strtoupper(trim((string)($row["code"] ?? "QUERY_FAIL")));
+$dbMemberID = (string)($row["id"] ?? $memberID);
+$dbMembername = (string)($row["membername"] ?? "");
+$dbMembergmail = (string)($row["membergmail"] ?? "");
+$purview = strtoupper(trim((string)($row["purview"] ?? "")));
+
+/* [E1 USP 判斷未通過：直接回前端，不產生 token、不送 n8n] */
+if (!$dbSuccess || $code !== "MAIL_SENT") {
+    sqlsrv_close($conn);
+
+    $result = [
+        "success" => false,
+        "code" => $code,
+        "id" => $dbMemberID
+    ];
+
+    if ($dbMembername !== "") $result["membername"] = $dbMembername;
+    if ($dbMembergmail !== "") $result["membergmail"] = $dbMembergmail;
+    if ($purview !== "") $result["purview"] = $purview;
+
+    json_out($result);
+}
+
 /* ==========================================================================
-[E 統一回傳]
+[F token 表：取消舊 pending，新增新 tokenhash]
 ========================================================================== */
 
-/* [E1 組合回傳格式] */
-$result = [
-    "success" => isset($row["success"]) ? (bool)$row["success"] : false,
-    "code" => (string)($row["code"] ?? "QUERY_FAIL")
+$pair = create_reset_token_pair();
+$token = $pair["token"];
+$tokenhash = $pair["tokenhash"];
+$requestIP = $_SERVER["REMOTE_ADDR"] ?? null;
+$useragent = $_SERVER["HTTP_USER_AGENT"] ?? null;
+
+if (!sqlsrv_begin_transaction($conn)) {
+    sqlsrv_close($conn);
+
+    json_out([
+        "success" => false,
+        "code" => "TX_BEGIN_FAIL",
+        "detail" => sqlsrv_errors()
+    ]);
+}
+
+$cancelStmt = sqlsrv_query(
+    $conn,
+    "
+    UPDATE dbo.[會員重設密碼驗證token]
+    SET tokenstate = 'cancelled',
+        verifiedresult = 'failed',
+        failreason = N'new_reset_token_requested'
+    WHERE RTRIM(memberID) = RTRIM(?)
+      AND tokenstate = 'pending'
+    ",
+    [$dbMemberID]
+);
+
+if ($cancelStmt === false) {
+    sqlsrv_rollback($conn);
+    sqlsrv_close($conn);
+
+    json_out([
+        "success" => false,
+        "code" => "TOKEN_CANCEL_FAIL",
+        "detail" => sqlsrv_errors()
+    ]);
+}
+
+sqlsrv_free_stmt($cancelStmt);
+
+$insertStmt = sqlsrv_query(
+    $conn,
+    "
+    INSERT INTO dbo.[會員重設密碼驗證token]
+        (memberID, membergmail, tokenhash, tokenstate, createdtime, expiredtime, requestIP, useragent)
+    VALUES
+        (?, ?, ?, 'pending', SYSDATETIME(), DATEADD(MINUTE, 5, SYSDATETIME()), ?, ?)
+    ",
+    [$dbMemberID, $dbMembergmail, $tokenhash, $requestIP, $useragent]
+);
+
+if ($insertStmt === false) {
+    sqlsrv_rollback($conn);
+    sqlsrv_close($conn);
+
+    json_out([
+        "success" => false,
+        "code" => "TOKEN_INSERT_FAIL",
+        "detail" => sqlsrv_errors()
+    ]);
+}
+
+sqlsrv_free_stmt($insertStmt);
+
+if (!sqlsrv_commit($conn)) {
+    sqlsrv_rollback($conn);
+    sqlsrv_close($conn);
+
+    json_out([
+        "success" => false,
+        "code" => "TX_COMMIT_FAIL",
+        "detail" => sqlsrv_errors()
+    ]);
+}
+
+/* ==========================================================================
+[G n8n webhook]
+========================================================================== */
+
+/*
+測試 URL：n8n Webhook 要按 Listen for test event
+正式 URL：workflow 啟用後可改成 /webhook/loginforgetpassword
+*/
+$n8nWebhookUrl = "http://localhost:5678/webhook-test/loginforgetpassword";
+
+$webhookPayload = [
+    "event" => "login_forget_password_token_created",
+    "memberID" => $dbMemberID,
+    "membername" => $dbMembername,
+    "membergmail" => $dbMembergmail,
+    "token" => $token,
+    "tokenhash" => $tokenhash
 ];
 
-if (isset($row["id"])) {
-    $result["id"] = (string)$row["id"];
+$webhookResult = send_n8n_webhook($n8nWebhookUrl, $webhookPayload);
+
+sqlsrv_close($conn);
+
+if ($webhookResult["ok"]) {
+    json_out([
+        "success" => true,
+        "code" => "MAIL_SENT",
+        "id" => $dbMemberID,
+        "membername" => $dbMembername,
+        "membergmail" => $dbMembergmail,
+        "purview" => $purview,
+        "webhook" => "sent"
+    ]);
 }
 
-if (isset($row["memberemail"]) && $row["memberemail"] !== null) {
-    $result["memberemail"] = (string)$row["memberemail"];
-}
-
-if (isset($row["purview"]) && $row["purview"] !== null) {
-    $result["purview"] = (string)$row["purview"];
-}
-
-json_out($result);
+json_out([
+    "success" => false,
+    "code" => "WEBHOOK_FAIL",
+    "id" => $dbMemberID,
+    "membername" => $dbMembername,
+    "membergmail" => $dbMembergmail,
+    "purview" => $purview,
+    "webhook" => "failed",
+    "http_code" => $webhookResult["http_code"],
+    "detail" => $webhookResult["response"]
+]);
 ?>

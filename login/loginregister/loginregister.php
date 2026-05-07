@@ -51,7 +51,7 @@ $action = trim((string)($input["action"] ?? "register"));
 $memberID       = trim((string)($input["memberID"] ?? ""));
 $membername     = trim((string)($input["membername"] ?? ""));
 $memberpassword = (string)($input["memberpassword"] ?? "");
-$memberemail    = trim((string)($input["memberemail"] ?? ""));
+$membergmail    = trim((string)($input["membergmail"] ?? ""));
 $memberbirthday = trim((string)($input["memberbirthday"] ?? ""));
 $membersex      = trim((string)($input["membersex"] ?? ""));
 $memberagree    = trim((string)($input["memberagree"] ?? ""));
@@ -114,23 +114,23 @@ if ($memberagree !== "No") {
 }
 
 /* [D6 信箱格式與網域檢查] */
-if ($memberemail !== "") {
-  if (!filter_var($memberemail, FILTER_VALIDATE_EMAIL)) {
+if ($membergmail !== "") {
+  if (!filter_var($membergmail, FILTER_VALIDATE_gmail)) {
     out($conn, [
       "success" => false,
-      "code" => "INVALID_EMAIL",
-      "message" => "invalid_email"
+      "code" => "INVALID_gmail",
+      "message" => "invalid_gmail"
     ]);
   }
 
-  $domain = strtolower(substr(strrchr($memberemail, "@"), 1));
+  $domain = strtolower(substr(strrchr($membergmail, "@"), 1));
   $ok = ($domain === "gmail.com" || $domain === "yahoo.com" || $domain === "yahoo.com.tw");
 
   if (!$ok) {
     out($conn, [
       "success" => false,
-      "code" => "EMAIL_DOMAIN_NOT_ALLOWED",
-      "message" => "email_domain_not_allowed"
+      "code" => "gmail_DOMAIN_NOT_ALLOWED",
+      "message" => "gmail_domain_not_allowed"
     ]);
   }
 }
@@ -181,7 +181,7 @@ $params = [
   $memberID,
   $membername,
   $memberpassword,
-  ($memberemail === "" ? null : $memberemail),
+  ($membergmail === "" ? null : $membergmail),
   ($birthdayISO === null ? null : $birthdayISO),
   $membersex,
   $memberagree
@@ -232,7 +232,7 @@ out($conn, [
   "data" => [
     "memberID" => (string)($row["memberID"] ?? $memberID),
     "membername" => (string)($row["membername"] ?? $membername),
-    "memberemail" => (string)($row["memberemail"] ?? $memberemail),
+    "membergmail" => (string)($row["membergmail"] ?? $membergmail),
     "memberbirthday" => ($birthdayNormalized ?? ""),
     "membersex" => (string)($row["membersex"] ?? $membersex),
     "memberagree" => (string)($row["memberagree"] ?? $memberagree),

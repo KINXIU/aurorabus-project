@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="
+    default-src 'self'; 
+    connect-src 'self' https://localhost:5020 ws://127.0.0.1:5000 ws://localhost:5000; 
+    script-src 'self' 'unsafe-inline'; 
+    style-src 'self' 'unsafe-inline' https://www.gstatic.com; 
+    img-src 'self' data:;
+  ">
+  <title>阿偌亞客運登入頁面-密碼重設驗證結果</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="loginverificationresult.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="loginverificationresult.js" defer></script>
+</head>
+
+<body class="loginverificationresultpage" data-page="loginverificationresult" data-root="../../" data-parent-href="../login.html">
+  <!-- ==========================================================================
+  [A 模組資訊]
+  檔案名稱：loginverificationresult.html
+  頁面層級：第三級頁面
+  頁面定位：忘記密碼 token 驗證結果頁
+  核心責任：
+  - 讀取 Gmail 連結 token
+  - 顯示密碼重設驗證成功 / 失敗
+  - 成功時提供新密碼設定
+  - 失敗時提供失敗原因與返回登入頁
+  ========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="loginverificationresultPage">
+        <div class="loginverificationresultMain">
+
+          <img
+            src="../../輔助檔案/html圖片素材/auroralogo.png"
+            class="loginverificationresultLogo"
+            alt="Aurora Bus Logo"
+          >
+
+          <div class="loginverificationresultBoard">
+            <div class="loginverificationresultBoardContent">
+
+              <img
+                id="loginverificationresultImage"
+                class="loginverificationresultImage"
+                src="../../輔助檔案/html圖片素材/ERROR.png"
+                alt="verification result"
+              >
+
+              <h1 id="loginverificationresultTitle" class="loginverificationresultTitle">
+                密碼重設驗證中
+              </h1>
+
+              <p id="loginverificationresultMessage" class="loginverificationresultMessage">
+                系統正在驗證您的密碼重設連結，請稍候...
+              </p>
+
+              <div id="loginverificationresultSuccessBox" class="loginverificationresultSuccessBox is-hidden">
+
+        <div class="loginverificationresultRow">
+          <label class="loginverificationresultLabel" for="loginverificationresultNewPassword">
+            輸入新密碼
+          </label>
+
+          <div class="loginverificationresultPwdWrap">
+            <input
+              id="loginverificationresultNewPassword"
+              class="loginverificationresultInput"
+              type="password"
+              autocomplete="new-password"
+              maxlength="20"
+            >
+            <button
+              id="loginverificationresultBtnToggleNewPassword"
+              class="loginverificationresultEyeButton"
+              type="button"
+              aria-pressed="false"
+              aria-label="顯示或隱藏新密碼"
+            >👁</button>
+          </div>
+        </div>
+
+        <div class="loginverificationresultRow">
+          <label class="loginverificationresultLabel" for="loginverificationresultConfirmPassword">
+            再次輸入
+          </label>
+
+          <div class="loginverificationresultPwdWrap">
+            <input
+              id="loginverificationresultConfirmPassword"
+              class="loginverificationresultInput"
+              type="password"
+              autocomplete="new-password"
+              maxlength="20"
+            >
+            <button
+              id="loginverificationresultBtnToggleConfirmPassword"
+              class="loginverificationresultEyeButton"
+              type="button"
+              aria-pressed="false"
+              aria-label="顯示或隱藏確認密碼"
+            >👁</button>
+          </div>
+        </div>
+
+                <div class="loginverificationresultHint">
+                  密碼須為 8～20 個半形字元，可包含英文、數字或特殊符號。
+                </div>
+
+                <button id="loginverificationresultBtnChangePassword" class="loginverificationresultButton" type="button">
+                  變更密碼
+                </button>
+              </div>
+
+              <div id="loginverificationresultFailBox" class="loginverificationresultFailBox is-hidden">
+                <p id="loginverificationresultFailReason" class="loginverificationresultFailReason">
+                  驗證失敗
+                </p>
+
+                <button id="loginverificationresultBtnBackLogin" class="loginverificationresultButton" type="button">
+                  返回登入頁面
+                </button>
+              </div>
+
+              <div class="loginverificationresultPowered">
+                Powered by <b>AURORA</b>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

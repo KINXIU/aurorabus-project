@@ -1,0 +1,303 @@
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：loginverificationresult.css
+作用頁面：loginverificationresult.html
+模組定位：忘記密碼驗證結果頁樣式
+命名規則：CLASS 全部使用 loginverificationresultXXX
+========================================================================== */
+
+:root{
+  --bg:white;
+  --title:blue;
+
+  --wood1:#ead6b8;
+  --wood2:#d6b894;
+  --cork1:#caa06d;
+  --cork2:#b88d5b;
+
+  --accent:purple;
+  --shadow: 0 14px 40px rgba(0,0,0,.25);
+  --r:18px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: black;
+}
+
+.loginverificationresultpage {
+  min-height: 100vh;
+}
+
+.loginverificationresultPage {
+  min-height: 100%;
+  background: linear-gradient(90deg, var(--bg1), var(--bg2));
+  padding: 22px 18px 48px;
+}
+
+.loginverificationresultMain {
+  max-width: 980px;
+  margin: 26px auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+
+.loginverificationresultLogo {
+  display: block;
+  max-width: 175px;
+  max-height: 110px;
+  width: auto;
+  height: auto;
+  margin: 0 auto 12px auto;
+  object-fit: contain;
+}
+
+.loginverificationresultBoard {
+  width: min(860px, 96vw);
+  border-radius: var(--r);
+  box-shadow: var(--shadow);
+  background: linear-gradient(135deg, var(--wood1), var(--wood2));
+  padding: 18px;
+  position: relative;
+}
+
+.loginverificationresultBoard::before {
+  content: "";
+  position: absolute;
+  inset: 14px;
+  border-radius: calc(var(--r) - 6px);
+  border: 10px solid rgba(255,255,255,.55);
+  pointer-events: none;
+}
+
+.loginverificationresultBoardContent {
+  position: relative;
+  z-index: 1;
+  border-radius: 14px;
+  padding: 30px 26px 22px;
+  background:
+    radial-gradient(circle at top, rgba(255,255,255,.15), transparent 45%),
+    linear-gradient(160deg, var(--cork1), var(--cork2));
+  text-align: center;
+  min-height: 490px;
+}
+
+.loginverificationresultImage {
+  display: block;
+  width: 33%;
+  max-width: 190px;
+  min-width: 120px;
+  height: auto;
+  margin: 0 auto 18px;
+  object-fit: contain;
+}
+
+.loginverificationresultTitle {
+  margin: 8px 0 16px;
+  font-size: 45px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 0.12em;
+  text-shadow: 0 5px 0 rgba(0,0,0,.12);
+}
+
+.loginverificationresultMessage {
+  margin: 0 auto 24px;
+  max-width: 620px;
+  font-size: 20px;
+  line-height: 1.7;
+  color: purple;
+  font-weight: 600;
+}
+
+.loginverificationresultSuccessBox,
+.loginverificationresultFailBox {
+  width: min(680px, 94%);
+  margin: 24px auto 0;
+}
+
+.loginverificationresultRow {
+  display: grid;
+  grid-template-columns: 210px 1fr;
+  align-items: center;
+  gap: 14px;
+  margin: 22px 0;
+  text-align: left;
+}
+
+.loginverificationresultLabel {
+  font-size: 30px;
+  font-weight: 600;
+  color: blue;
+  letter-spacing: .08em;
+}
+
+.loginverificationresultInput {
+  width: 100%;
+  height: 56px;
+  padding: 10px 14px;
+  font-size: 28px;
+  border-radius: 8px;
+  border: 3px solid rgba(0,0,0,.55);
+  background: white;
+  outline: none;
+  box-shadow: 0 6px 0 rgba(0,0,0,.12);
+}
+
+.loginverificationresultInput:focus {
+  border-color: purple;
+  box-shadow: 0 0 0 4px rgba(128, 0, 128, 0.16);
+}
+
+.loginverificationresultPwdWrap {
+  display: grid;
+  grid-template-columns: 1fr 64px;
+  gap: 10px;
+  align-items: center;
+}
+
+.loginverificationresultEyeButton {
+  height: 56px;
+  width: 64px;
+  border-radius: 10px;
+  border: 3px solid rgba(0,0,0,.55);
+  background: rgba(255,255,255,.85);
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0,0,0,.12);
+  font-size: 20px;
+}
+
+.loginverificationresultEyeButton:active {
+  transform: translateY(1px);
+}
+
+.loginverificationresultHint {
+  margin: 10px auto 24px;
+  color: green;
+  font-size: 20px;
+  line-height: 1.6;
+  font-weight: 500;
+}
+
+.loginverificationresultFailReason {
+  margin: 14px auto 28px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.55);
+  color: brown;
+  border: 4px solid rgba(255,255,255,.75);
+  font-size: 22px;
+  line-height: 1.7;
+  text-align: center;
+  font-weight: 700;
+}
+
+.loginverificationresultButton {
+  min-width: 230px;
+  height: 62px;
+  padding: 0 28px;
+  border-radius: 12px;
+  border: 4px solid rgba(255,255,255,.75);
+  background: rgba(230,230,230,.55);
+  color: blue;
+  font-size: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 10px 0 rgba(0,0,0,.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.loginverificationresultButton:hover {
+  filter: brightness(1.08);
+}
+
+.loginverificationresultButton:active {
+  transform: translateY(2px);
+  box-shadow: 0 8px 0 rgba(0,0,0,.16);
+}
+
+.loginverificationresultButton:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.loginverificationresultPowered {
+  margin-top: 26px;
+  text-align: center;
+  font-size: 20px;
+  color: rgba(0,0,0,.80);
+}
+
+.loginverificationresultPowered b {
+  letter-spacing: .08em;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+@media (max-width: 820px) {
+  .loginverificationresultTitle {
+    font-size: 34px;
+  }
+
+  .loginverificationresultMessage {
+    font-size: 18px;
+  }
+
+  .loginverificationresultLabel {
+    font-size: 24px;
+  }
+
+  .loginverificationresultInput {
+    font-size: 24px;
+    height: 50px;
+  }
+
+  .loginverificationresultButton {
+    font-size: 22px;
+    height: 56px;
+  }
+
+  .loginverificationresultRow {
+    grid-template-columns: 150px 1fr;
+    margin: 18px 0;
+  }
+}
+
+@media (max-width: 560px) {
+  .loginverificationresultBoardContent {
+    padding: 26px 18px 20px;
+  }
+
+  .loginverificationresultRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .loginverificationresultLabel {
+    text-align: left;
+  }
+
+  .loginverificationresultImage {
+    width: 42%;
+  }
+
+  .loginverificationresultPwdWrap {
+    grid-template-columns: 1fr 56px;
+}
+}

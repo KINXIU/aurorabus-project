@@ -8,7 +8,7 @@
 header("Content-Type: application/json; charset=utf-8");
 date_default_timezone_set("Asia/Taipei");
 
-/* ==========================================================================
+/* ========================================================================== 
 [B 共用功能]
 ========================================================================== */
 
@@ -56,7 +56,7 @@ function fetch_login_row($conn, string $action, string $loginID) {
     return [$row, null];
 }
 
-/* ==========================================================================
+/* ========================================================================== 
 [C 讀取輸入資料]
 ========================================================================== */
 
@@ -112,7 +112,7 @@ if ($loginID === "" || $password === "") {
     exit;
 }
 
-/* ==========================================================================
+/* ========================================================================== 
 [D 登入功能]
 ========================================================================== */
 
@@ -145,11 +145,12 @@ function try_login_member($conn, $memberID, $password) {
         ];
     }
 
-    $purview = trim((string)($row["purview"] ?? ""));
+    $purview = strtoupper(trim((string)($row["purview"] ?? "")));
+
     if ($purview === "C") {
         return [
             "ok" => false,
-            "code" => "MEMBER_DISABLED",
+            "code" => "MEMBER_BANNED",
             "message" => "此會員帳號已遭停權"
         ];
     }
@@ -157,7 +158,7 @@ function try_login_member($conn, $memberID, $password) {
     if ($purview === "B") {
         return [
             "ok" => false,
-            "code" => "MEMBER_BANNED",
+            "code" => "MEMBER_DISABLED",
             "message" => "此會員帳號目前停用"
         ];
     }
@@ -169,7 +170,7 @@ function try_login_member($conn, $memberID, $password) {
             "ID" => (string)($row["user_ID"] ?? ""),
             "name" => (string)($row["user_name"] ?? ""),
             "purview" => $purview,
-            "email" => (string)($row["email"] ?? ""),
+            "membergmail" => (string)($row["membergmail"] ?? ""),
             "birthday" => (string)($row["birthday"] ?? ""),
             "sex" => (string)($row["sex"] ?? ""),
             "memberagree" => (string)($row["memberagree"] ?? "No"),
@@ -209,7 +210,7 @@ function try_login_employee($conn, $employeeID, $password) {
         ];
     }
 
-    $purview = trim((string)($row["purview"] ?? ""));
+    $purview = strtoupper(trim((string)($row["purview"] ?? "")));
     if ($purview === "D") {
         return [
             "ok" => false,
@@ -258,12 +259,13 @@ function enable_member_B_to_A($conn, $memberID, $password) {
         ];
     }
 
-    $purview = trim((string)($row["purview"] ?? ""));
+    $purview = strtoupper(trim((string)($row["purview"] ?? "")));
+
     if ($purview === "C") {
         return [
             "ok" => false,
-            "code" => "MEMBER_DISABLED",
-            "message" => "此會員帳號已遭停權"
+            "code" => "MEMBER_BANNED",
+            "message" => "此會員帳號已遭停權，無法啟用"
         ];
     }
 
@@ -291,7 +293,7 @@ function enable_member_B_to_A($conn, $memberID, $password) {
     return try_login_member($conn, $memberID, $password);
 }
 
-/* ==========================================================================
+/* ========================================================================== 
 [E 流程分流]
 ========================================================================== */
 
@@ -349,7 +351,7 @@ if ($type === "member") {
 
 sqlsrv_close($conn);
 
-/* ==========================================================================
+/* ========================================================================== 
 [F 統一輸出]
 ========================================================================== */
 

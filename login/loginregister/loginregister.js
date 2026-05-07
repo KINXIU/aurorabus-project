@@ -42,14 +42,14 @@
     return { ok: true, value: norm };
   }
 
-  function isEmailFormat(email) {
-    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  function isgmailFormat(gmail) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(gmail);
   }
 
-  function isAllowedEmailDomain(email) {
-    var at = email.lastIndexOf("@");
+  function isAllowedgmailDomain(gmail) {
+    var at = gmail.lastIndexOf("@");
     if (at < 0) return false;
-    var domain = email.slice(at + 1).toLowerCase();
+    var domain = gmail.slice(at + 1).toLowerCase();
     return (domain === "gmail.com" || domain === "yahoo.com" || domain === "yahoo.com.tw");
   }
 
@@ -60,9 +60,9 @@
       case "MEMBER_ID_EXISTS": alert("目前輸入的會員帳號已有用戶使用"); break;
       case "INVALID_MEMBER_NAME": alert("會員名稱須輸入4~20半形字元，且不可輸入特殊符號或全形"); break;
       case "INVALID_PASSWORD": alert("密碼須輸入8~20半形字元，限英文、數字或特殊符號，且不可輸入全形"); break;
-      case "INVALID_EMAIL": alert("目前輸入的信箱格式不正確"); break;
-      case "EMAIL_DOMAIN_NOT_ALLOWED": alert("信箱僅接受gmail及yahoo信箱"); break;
-      case "EMAIL_EXISTS": alert("目前輸入的信箱已有用戶使用"); break;
+      case "INVALID_gmail": alert("目前輸入的信箱格式不正確"); break;
+      case "gmail_DOMAIN_NOT_ALLOWED": alert("信箱僅接受gmail及yahoo信箱"); break;
+      case "gmail_EXISTS": alert("目前輸入的信箱已有用戶使用"); break;
       case "INVALID_BIRTHDAY": alert("目前輸入的出生年月日格式錯誤"); break;
       case "INVALID_MEMBER_AGREE": alert("會員條款狀態錯誤"); break;
       default: alert("系統發生錯誤，請聯繫阿偌亞客運客服中心 (03)495-9758");
@@ -82,7 +82,7 @@
     var memberNameInput = $("memberNameInput");
     var passwordInput = $("passwordInput");
     var birthdayInput = $("birthdayInput");
-    var emailInput = $("emailInput");
+    var gmailInput = $("gmailInput");
     var sexSelect = $("sexSelect");
 
     if (!btnRegister) return;
@@ -106,7 +106,7 @@
       var memberID = String(memberIdInput && memberIdInput.value ? memberIdInput.value : "").trim();
       var membername = String(memberNameInput && memberNameInput.value ? memberNameInput.value : "").trim();
       var memberpassword = String(passwordInput && passwordInput.value ? passwordInput.value : "");
-      var memberemail = String(emailInput && emailInput.value ? emailInput.value : "").trim();
+      var membergmail = String(gmailInput && gmailInput.value ? gmailInput.value : "").trim();
       var memberbirthdayRaw = String(birthdayInput && birthdayInput.value ? birthdayInput.value : "").trim();
       var membersex = String(sexSelect && sexSelect.value ? sexSelect.value : "").trim();
       var memberagree = "No";
@@ -123,12 +123,12 @@
       if (!birthday.ok) { alert("目前輸入的出生年月日格式錯誤，須為YYYY/MM/DD"); return; }
       if (birthday.value && birthdayInput) birthdayInput.value = birthday.value;
 
-      if (!memberemail) {
-        var ok = confirm("當前檢測到未填寫email，email後續可接收後續訂票通知及重設密碼\n按確定繼續註冊，按取消停留在此頁面");
+      if (!membergmail) {
+        var ok = confirm("當前檢測到未填寫gmail，gmail後續可接收後續訂票通知及重設密碼\n按確定繼續註冊，按取消停留在此頁面");
         if (!ok) return;
       } else {
-        if (!isEmailFormat(memberemail)) { alert("目前輸入的信箱格式不正確"); return; }
-        if (!isAllowedEmailDomain(memberemail)) { alert("信箱僅接受gmail及yahoo信箱"); return; }
+        if (!isgmailFormat(membergmail)) { alert("目前輸入的信箱格式不正確"); return; }
+        if (!isAllowedgmailDomain(membergmail)) { alert("信箱僅接受gmail及yahoo信箱"); return; }
       }
 
       btnRegister.disabled = true;
@@ -141,7 +141,7 @@
           memberID: memberID,
           membername: membername,
           memberpassword: memberpassword,
-          memberemail: memberemail,
+          membergmail: membergmail,
           memberbirthday: birthday.value,
           membersex: membersex,
           memberagree: memberagree
@@ -184,7 +184,7 @@
           purview: "A",
           avatarUrl: "",
           profile: {
-            email: memberemail || "",
+            gmail: membergmail || "",
             birthday: birthday.value || "",
             sex: membersex || "",
             memberagree: memberagree,

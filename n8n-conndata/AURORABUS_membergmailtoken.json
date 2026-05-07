@@ -1,0 +1,77 @@
+{
+  "name": "AURORABUS_membergmailtoken",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "loginforgetpassword",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2.1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "8f2e68d5-80d3-499d-a1a3-e7fc4e0e08eb",
+      "name": "Webhook",
+      "webhookId": "598279b0-3f9c-466f-bd1f-2a1e48aad5ac"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.body.membergmail }}",
+        "subject": "阿偌亞客運會員密碼重設驗證信",
+        "message": "=<div style=\"margin:0; padding:0; background:#f3f6fb; font-family:'Microsoft JhengHei', Arial, sans-serif; color:#1f2937;\">\n  <div style=\"max-width:640px; margin:0 auto; padding:28px 16px;\">\n\n    <div style=\"background:linear-gradient(135deg,#003b73,#0b7285); border-radius:18px 18px 0 0; padding:28px 30px; text-align:center;\">\n      <div style=\"font-size:26px; font-weight:800; color:#ffffff; letter-spacing:2px;\">\n        阿偌亞客運\n      </div>\n      <div style=\"margin-top:8px; font-size:14px; color:#d7f9ff;\">\n        Aurora Bus Password Verification\n      </div>\n    </div>\n\n    <div style=\"background:#ffffff; padding:34px 32px; border-radius:0 0 18px 18px; box-shadow:0 12px 28px rgba(15,23,42,0.12);\">\n\n      <h2 style=\"margin:0 0 18px; font-size:24px; color:#003b73; text-align:center;\">\n        密碼重設驗證通知\n      </h2>\n\n      <p style=\"font-size:16px; line-height:1.8; margin:0 0 18px;\">\n        親愛的阿偌亞客運會員\n        <strong style=\"color:#0b7285;\">{{$json.body.membername || $json.body.memberID}}</strong>\n        您好：\n      </p>\n\n      <p style=\"font-size:16px; line-height:1.8; margin:0 0 18px;\">\n        我們已收到會員帳號\n        <strong style=\"color:#003b73;\">{{$json.body.memberID}}</strong>\n        的密碼重設申請。請點擊下方按鈕完成驗證。\n      </p>\n\n      <div style=\"text-align:center; margin:32px 0;\">\n        <a href=\"http://localhost/aurorabusPHP(Pro)/login/loginverificationresult/loginverificationresult.html?token={{$json.body.token}}\"\n           style=\"display:inline-block; background:#003b73; color:#ffffff; text-decoration:none; font-size:18px; font-weight:700; padding:15px 34px; border-radius:999px; box-shadow:0 8px 18px rgba(0,59,115,0.28);\">\n          前往密碼重設驗證\n        </a>\n      </div>\n\n      <div style=\"background:#fff7ed; border-left:5px solid #f97316; border-radius:10px; padding:16px 18px; margin:24px 0;\">\n        <p style=\"margin:0; font-size:15px; line-height:1.8; color:#9a3412;\">\n          此驗證連結將於 <strong>五分鐘內失效</strong>。若連結失效，請重新回到忘記密碼頁面申請新的驗證信。\n        </p>\n      </div>\n\n      <div style=\"background:#f8fafc; border:1px solid #e5e7eb; border-radius:12px; padding:18px 20px; margin-top:22px;\">\n        <p style=\"margin:0 0 8px; font-size:15px; line-height:1.7;\">\n          <strong>安全提醒：</strong>\n        </p>\n        <p style=\"margin:0; font-size:14px; line-height:1.8; color:#4b5563;\">\n          若您沒有申請重設密碼，請忽略此信。阿偌亞客運不會主動向您索取密碼、驗證碼或完整個人資料。\n        </p>\n      </div>\n\n      <hr style=\"border:none; border-top:1px solid #e5e7eb; margin:28px 0;\">\n\n      <p style=\"font-size:14px; line-height:1.8; color:#6b7280; margin:0; text-align:center;\">\n        如有疑問，請聯繫阿偌亞客運客服中心<br>\n        <strong style=\"color:#003b73;\">(03)495-9758</strong>\n      </p>\n\n      <p style=\"font-size:13px; color:#9ca3af; margin:24px 0 0; text-align:center;\">\n        © 2026 Aurora Bus. All rights reserved.\n      </p>\n\n    </div>\n  </div>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        208,
+        0
+      ],
+      "id": "df43e618-fb03-4ecd-a88a-41770519de2a",
+      "name": "Send a message",
+      "webhookId": "1cd59055-537f-45a6-b696-32742b30ad6b",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "E6i1IvitiG2UE8tZ",
+          "name": "Gmail account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false,
+    "timeSavedMode": "fixed",
+    "timezone": "Asia/Taipei",
+    "saveExecutionProgress": true,
+    "callerPolicy": "workflowsFromSameOwner",
+    "executionTimeout": -1,
+    "redactionPolicy": "none"
+  },
+  "versionId": "d8b4223b-b2bf-43cd-9ad4-17dc87eb5381",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "3f1c3f3abc890ed8d06312c866d14aff823cbe54a88243b826e4c66637f7ec59"
+  },
+  "id": "atZd7zfI2CN9qliP",
+  "tags": []
+}

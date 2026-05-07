@@ -3,7 +3,7 @@
    職責：
    1) 會員資料載入 / 編輯 / 儲存
    2) 會員條款同意
-   3) 密碼 modal：變更密碼 / 停用 / 刪除 / 信箱驗證
+   3) 密碼 modal：變更密碼 / 停用 / 刪除 / Gmail驗證
    4) 未儲存離頁攔截
    5) 僅控制 btnChangeAvatar 是否可按，不處理大頭貼上傳流程
    ========================================================================== */
@@ -111,7 +111,7 @@
   const elName = $("memberName");
   const elBirthday = $("memberBirthday");
   const elSex = $("memberSex");
-  const elEmail = $("memberEmail");
+  const elMembergmail = $("membergmail");
 
   const btnSave = $("btnSave");
   const btnEdit = $("btnEdit");
@@ -127,9 +127,6 @@
   const btnAgreeTerms = $("btnAgreeTerms");
   const memberAgreeResult = $("memberAgreeResult");
 
-  /* ======================================================================
-     密碼 modal
-     ====================================================================== */
   const memberPwdModal = $("memberPwdModal");
   const memberPwdTitle = $("memberPwdTitle");
   const memberPwdDesc = $("memberPwdDesc");
@@ -155,7 +152,7 @@
     name: "",
     birthday: "",
     sex: "男",
-    email: "",
+    membergmail: "",
     memberagree: "No",
     memberagreetime: ""
   };
@@ -171,6 +168,19 @@
     if (!s2?.auth) return;
     s2.auth.name = newName;
     s2.auth.membername = newName;
+    AuroraBusState.setState(s2);
+  };
+
+  const syncProfileState = ({ membergmail, birthday, sex }) => {
+    const s2 = AuroraBusState.getState();
+    if (!s2?.auth) return;
+
+    s2.profile = Object.assign({}, s2.profile || {}, {
+      membergmail: String(membergmail || ""),
+      birthday: String(birthday || ""),
+      sex: String(sex || "")
+    });
+
     AuroraBusState.setState(s2);
   };
 
@@ -193,7 +203,7 @@
     name: String(elName?.value || "").trim(),
     birthday: String(elBirthday?.value || "").trim(),
     sex: normalizeSex(elSex?.value),
-    email: String(elEmail?.value || "").trim(),
+    membergmail: String(elMembergmail?.value || "").trim(),
   });
 
   const formChanged = () => {
@@ -202,7 +212,7 @@
       cur.name !== original.name ||
       cur.birthday !== original.birthday ||
       cur.sex !== original.sex ||
-      cur.email !== original.email
+      cur.membergmail !== original.membergmail
     );
   };
 
@@ -214,7 +224,7 @@
     if (elName) elName.disabled = !isEditing;
     if (elBirthday) elBirthday.disabled = !isEditing;
     if (elSex) elSex.disabled = !isEditing;
-    if (elEmail) elEmail.disabled = !isEditing;
+    if (elMembergmail) elMembergmail.disabled = !isEditing;
 
     const lock = !isEditing;
     if (btnChangePwd) btnChangePwd.disabled = lock;
@@ -230,7 +240,7 @@
     if (elName) elName.value = original.name;
     if (elBirthday) elBirthday.value = original.birthday;
     if (elSex) elSex.value = original.sex;
-    if (elEmail) elEmail.value = original.email;
+    if (elMembergmail) elMembergmail.value = original.membergmail;
     setTitle(original.name);
     window.MemberPageState.externalChanged = false;
     setEditing(false);
@@ -433,7 +443,7 @@
     const name = String(m.membername || "");
     const birthday = formatDateToInput(m.memberbirthday || "");
     const sex = normalizeSex(m.membersex || "男");
-    const email = m.memberemail == null ? "" : String(m.memberemail);
+    const membergmail = m.membergmail == null ? "" : String(m.membergmail);
     const memberagree = String(m.memberagree || "No");
     const memberagreetime = String(m.memberagreetime || "");
 
@@ -442,12 +452,12 @@
     if (elName) elName.value = name;
     if (elBirthday) elBirthday.value = birthday;
     if (elSex) elSex.value = sex;
-    if (elEmail) elEmail.value = email;
+    if (elMembergmail) elMembergmail.value = membergmail;
 
     setTitle(name);
     renderAgreeStatus(name, memberagree, memberagreetime);
 
-    original = { name, birthday, sex, email, memberagree, memberagreetime };
+    original = { name, birthday, sex, membergmail, memberagree, memberagreetime };
     window.MemberPageState.externalChanged = false;
     setEditing(false);
   };
@@ -492,48 +502,48 @@
     if (birthday.value && elBirthday) elBirthday.value = birthday.value;
     cur.birthday = birthday.value;
 
-    if (cur.email.trim() !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cur.email)) {
-      alert("目前輸入的信箱格式不正確");
+    if (cur.membergmail.trim() !== "" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cur.membergmail)) {
+      alert("目前輸入的Gmail 格式不正確");
       return false;
     }
 
-    if (cur.email.trim() !== "") {
-      const lower = cur.email.trim().toLowerCase();
+    if (cur.membergmail.trim() !== "") {
+      const lower = cur.membergmail.trim().toLowerCase();
       const okDomain =
         lower.endsWith("@gmail.com") ||
         lower.endsWith("@yahoo.com") ||
         lower.endsWith("@yahoo.com.tw");
 
       if (!okDomain) {
-        alert("信箱僅接受 gmail 及 yahoo 信箱");
+        alert("Gmail 僅接受 gmail 及 yahoo 信箱");
         return false;
       }
     }
 
-    if (cur.email !== original.email) {
+    if (cur.membergmail !== original.membergmail) {
       const pwd = await requestSinglePassword({
-        title: "變更電子信箱",
-        subtitle: "變更信箱須輸入原密碼後方可繼續"
+        title: "變更 Gmail",
+        subtitle: "變更 Gmail須輸入原密碼後方可繼續"
       });
 
       if (pwd === null) {
-        alert("無法變更信箱，請再試一次");
+        alert("無法變更 Gmail，請再試一次");
         return false;
       }
 
-      const rEmail = await api({
-        action: "update_email",
+      const rgmail = await api({
+        action: "update_gmail",
         memberID,
         password: pwd,
-        memberemail: cur.email === "" ? null : cur.email,
+        membergmail: cur.membergmail === "" ? null : cur.membergmail,
       });
 
-      if (!rEmail.ok) {
-        alert(rEmail.message || "無法變更信箱，請再試一次");
+      if (!rgmail.ok) {
+        alert(rgmail.message || "無法變更 Gmail，請再試一次");
         return false;
       }
 
-      alert("信箱已成功變更");
+      alert("Gmail 已成功變更");
       window.MemberPageState.externalChanged = true;
     }
 
@@ -554,6 +564,11 @@
 
     setTitle(cur.name);
     syncStateName(cur.name);
+    syncProfileState({
+      membergmail: cur.membergmail,
+      birthday: cur.birthday,
+      sex: cur.sex
+    });
 
     alert("會員資料已成功儲存");
     await loadMember();

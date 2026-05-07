@@ -153,7 +153,7 @@
       avatarUrl: ""
     },
     profile: {
-      email: "",
+      membergmail: "",
       birthday: "",
       sex: ""
     }
