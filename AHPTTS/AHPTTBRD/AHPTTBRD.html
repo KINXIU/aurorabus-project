@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運國道客運訂票系統｜路線時刻與日期</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="AHPTTBRD.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
+
+  <!-- AHPTTS 第 2～7 步預留：訂票系統狀態模組 -->
+  <script src="../AHPTTSstate.js" defer></script>
+
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="AHPTTBRD.js" defer></script>
+</head>
+
+<body
+  class="AHPTTSBRDpage"
+  data-root="../../"
+  data-parent-href="../AHPTTS.html"
+  data-next-href="../AHPTTBST/AHPTTBST.html"> <!-- AHPTTBRD 為第三級 -->
+
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：AHPTTBRD.html
+頁面層級：第三級頁面
+所屬系統：AHPTTS 國道客運訂票系統
+流程編號：第 2 步
+頁面用途：訂票路線、方向與日期選擇
+頁面責任：
+- 顯示國道客運路線：routearea = FB 且 routestyle = freeway
+- routestate = driving 且 3～33 天內有可訂座位才可點選
+- stopped 或 3～33 天內無可訂座位時灰色顯示且不可點選
+- 選定路線後顯示順行 / 逆行方向，預設順行
+- 顯示臺灣時間基準之可訂票日期
+- 僅允許今天後第 3 天至第 33 天選擇
+資料處理：
+- 本頁不建立正式訂單
+- 本頁透過 AHPTTSbookingdata.php 取得訂票基礎資料
+- 本頁透過 AHPTTSbookingvalue.php 暫存第 2 步選擇值
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main class="AHPTTSBRD-main">
+      <section class="AHPTTSBRD-wrap" aria-labelledby="AHPTTSBRDTitle">
+
+        <header class="AHPTTSBRD-header">
+          <h1 id="AHPTTSBRDTitle" class="AHPTTSBRD-title">
+            國道客運訂票系統-路線時刻及日期
+          </h1>
+
+          <p class="AHPTTSBRD-subtitle">
+            請選擇欲搭乘之國道客運路線、方向與搭乘日期
+          </p>
+        </header>
+
+        <section class="AHPTTSBRD-card">
+
+          <section class="AHPTTSBRD-section" aria-label="路線選擇">
+            <h2 class="AHPTTSBRD-section-title">選擇路線</h2>
+
+            <div id="AHPTTSBRDRouteList" class="AHPTTSBRD-route-list">
+              <div class="AHPTTSBRD-loading">路線資料載入中...</div>
+            </div>
+          </section>
+
+          <section
+            id="AHPTTSBRDDirectionSection"
+            class="AHPTTSBRD-section AHPTTSBRD-direction-section is-hidden"
+            aria-label="方向選擇">
+
+            <h2 class="AHPTTSBRD-section-title">選擇方向</h2>
+
+            <div class="AHPTTSBRD-direction-box">
+              <label class="AHPTTSBRD-radio-label">
+                <input
+                  id="AHPTTSBRDRouteDirectionIn"
+                  class="AHPTTSBRD-radio"
+                  type="radio"
+                  name="AHPTTSBRDRouteDirection"
+                  value="in"
+                  checked>
+                <span id="AHPTTSBRDRouteDirectionInText">順行</span>
+              </label>
+
+              <label class="AHPTTSBRD-radio-label">
+                <input
+                  id="AHPTTSBRDRouteDirectionOut"
+                  class="AHPTTSBRD-radio"
+                  type="radio"
+                  name="AHPTTSBRDRouteDirection"
+                  value="out">
+                <span id="AHPTTSBRDRouteDirectionOutText">逆行</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="AHPTTSBRD-section" aria-label="日期選擇">
+            <h2 class="AHPTTSBRD-section-title">選擇搭乘日期</h2>
+
+            <p id="AHPTTSBRDDateHint" class="AHPTTSBRD-date-hint">
+              可訂票日期載入中...
+            </p>
+
+            <div id="AHPTTSBRDDateList" class="AHPTTSBRD-date-list">
+              <div class="AHPTTSBRD-loading">日期資料載入中...</div>
+            </div>
+          </section>
+
+          <section class="AHPTTSBRD-summary" aria-label="目前選擇摘要">
+            <h2 class="AHPTTSBRD-section-title">目前選擇</h2>
+
+            <div id="AHPTTSBRDSummaryBox" class="AHPTTSBRD-summary-box">
+              尚未完成路線、方向與日期選擇
+            </div>
+          </section>
+
+          <div id="AHPTTSBRDMessage" class="AHPTTSBRD-message" aria-live="polite"></div>
+
+          <div class="AHPTTSBRD-action">
+            <button
+              id="AHPTTSBRDNextBtn"
+              class="AHPTTSBRD-btn AHPTTSBRD-btn-primary"
+              type="button">
+              下一步，選擇時刻
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

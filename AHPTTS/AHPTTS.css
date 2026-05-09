@@ -4,27 +4,31 @@
 用途：AHPTTS.html（國道客運訂票系統條款首頁）
 作用範圍：.AHPTTSpage
 概略流程：
-1) 以 ticketfee 版型為基礎，維持 PDF 預覽與下載體驗
-2) 新增副標題與同意條款按鈕
-3) 提供桌機與手機版一致閱讀性
+1) 以條款 PDF 預覽為主體
+2) 提供條款說明與同意條款按鈕
+3) 維持桌機與手機版閱讀性
 ========================================================================== */
 
-.AHPTTSpage main{
+.AHPTTSpage main {
   padding: 18px 24px 34px;
 }
 
-.AHPTTSpage .AHPTTS-main{
+.AHPTTSpage .AHPTTS-main {
   display: flex;
   justify-content: center;
+  width: 100%;
 }
 
-.AHPTTSpage .AHPTTS-wrap{
+.AHPTTSpage .AHPTTS-wrap {
   width: min(1100px, 92%);
 }
 
-.AHPTTSpage .AHPTTS-title{
+.AHPTTSpage .AHPTTS-header {
+  text-align: center;
+}
+
+.AHPTTSpage .AHPTTS-title {
   margin: 8px 0 12px;
-  padding-left: 10px;
   font-size: 50px;
   font-weight: 900;
   color: blue;
@@ -32,7 +36,7 @@
   text-align: center;
 }
 
-.AHPTTSpage .AHPTTS-subtitle{
+.AHPTTSpage .AHPTTS-subtitle {
   margin: 0 0 18px;
   font-size: 25px;
   font-weight: 400;
@@ -41,49 +45,60 @@
   line-height: 1.7;
 }
 
-.AHPTTSpage .AHPTTS-card{
-  border-radius: 18px;
-  padding: 22px 22px 26px;
-  background: rgba(255,255,255,.18);
-  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+.AHPTTSpage .AHPTTS-card {
   max-width: 100%;
   overflow: hidden;
+  padding: 22px 22px 26px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .18);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, .18);
 }
 
-.AHPTTSpage .AHPTTSterms{
+.AHPTTSpage .AHPTTSterms {
   width: 100%;
   max-width: 960px;
-  margin: 0 auto;
   min-width: 0;
+  margin: 0 auto;
 }
 
-.AHPTTSpage .AHPTTSterms-pdf{
+.AHPTTSpage .AHPTTSterms-pdf {
   display: block;
   width: 100%;
   height: 920px;
   border: none;
   border-radius: 18px;
-  background: rgba(255,255,255,.85);
-  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+  background: rgba(255, 255, 255, .85);
+  box-shadow: 0 8px 18px rgba(0, 0, 0, .10);
 }
 
-.AHPTTSpage .AHPTTS-error{
-  text-align: center;
+.AHPTTSpage .AHPTTS-error {
+  padding: 22px 12px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .6);
   color: black;
   font-size: 25px;
   font-weight: 400;
-  padding: 22px 12px;
-  background: rgba(255,255,255,.6);
-  border-radius: 18px;
+  line-height: 1.7;
+  text-align: center;
 }
 
-.AHPTTSpage .AHPTTS-action{
-  margin-top: 26px;
+.AHPTTSpage .AHPTTS-pdf-note {
+  max-width: 960px;
+  margin: 14px auto 0;
+  color: #222;
+  font-size: 16px;
+  line-height: 1.7;
+  text-align: center;
+  opacity: .86;
+}
+
+.AHPTTSpage .AHPTTS-action {
   display: flex;
   justify-content: center;
+  margin-top: 26px;
 }
 
-.AHPTTSpage .AHPTTS-agree-btn{
+.AHPTTSpage .AHPTTS-agree-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -96,53 +111,64 @@
   font-size: 25px;
   font-weight: 400;
   cursor: pointer;
-  box-shadow: 0 10px 20px rgba(0,0,0,.20);
-  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .20);
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    opacity .18s ease;
 }
 
-.AHPTTSpage .AHPTTS-agree-btn:hover{
+.AHPTTSpage .AHPTTS-agree-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 24px rgba(0,0,0,.24);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, .24);
   opacity: .96;
 }
 
-.AHPTTSpage .AHPTTS-agree-btn:active{
+.AHPTTSpage .AHPTTS-agree-btn:active {
   transform: translateY(0);
 }
 
-.AHPTTSpage .AHPTTS-agree-btn:disabled{
+.AHPTTSpage .AHPTTS-agree-btn:disabled {
   cursor: not-allowed;
   opacity: .65;
-  box-shadow: 0 8px 16px rgba(0,0,0,.12);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .12);
 }
 
-@media (max-width: 720px){
-  .AHPTTSpage main{
+@media (max-width: 720px) {
+  .AHPTTSpage main {
     padding: 14px 14px 26px;
   }
 
-  .AHPTTSpage .AHPTTS-title{
-    font-size: 42px;
-    text-align: center;
-    padding-left: 0;
+  .AHPTTSpage .AHPTTS-wrap {
+    width: 100%;
   }
 
-  .AHPTTSpage .AHPTTS-subtitle{
+  .AHPTTSpage .AHPTTS-title {
+    font-size: 42px;
+    letter-spacing: 1px;
+  }
+
+  .AHPTTSpage .AHPTTS-subtitle {
     font-size: 20px;
     line-height: 1.8;
   }
 
-  .AHPTTSpage .AHPTTS-card{
+  .AHPTTSpage .AHPTTS-card {
     padding: 16px 14px 20px;
   }
 
-  .AHPTTSpage .AHPTTSterms-pdf{
+  .AHPTTSpage .AHPTTSterms-pdf {
     height: 72vh;
     min-height: 520px;
   }
 
-  .AHPTTSpage .AHPTTS-download-link{
+  .AHPTTSpage .AHPTTS-pdf-note {
+    font-size: 14px;
+  }
+
+  .AHPTTSpage .AHPTTS-agree-btn {
     width: 100%;
+    min-width: 0;
     max-width: 340px;
     font-size: 20px;
   }

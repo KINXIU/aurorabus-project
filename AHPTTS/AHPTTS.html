@@ -9,8 +9,8 @@
 
   <link rel="stylesheet" href="../common-aurorabusmenu/aurorabusmenulogoanimation.css">
   <link rel="stylesheet" href="../common-aurorabusmenu/aurorabusmenu.css">
-  <link rel="stylesheet" href="AHPTTS.css">
   <link rel="stylesheet" href="../aurorabustextstyle.css">
+  <link rel="stylesheet" href="AHPTTS.css">
 
   <script src="../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
   <script src="../aurorabusstate.js" defer></script>
@@ -19,7 +19,12 @@
   <script src="AHPTTS.js" defer></script>
 </head>
 
-<body class="AHPTTSpage" data-root="../" data-parent-href="../aurorabus.html"> <!-- AHPTTS 為第二級 -->
+<body
+  class="AHPTTSpage"
+  data-root="../"
+  data-parent-href="../aurorabus.html"
+  data-next-href="AHPTTBRD/AHPTTBRD.html">
+
 <!-- ==========================================================================
 [A 模組資訊]
 檔案名稱：AHPTTS.html
@@ -31,17 +36,21 @@
 - 按下按鈕即視為同意條款並導向下一步
 資料處理：
 - 本頁不直接建立訂單
+- 本頁不寫入 AHPTTS value
 - 本頁僅記錄使用者已同意條款之狀態，並導向下一步
 ========================================================================== -->
 
   <div class="menubackgroundcolor-bg">
-
     <div id="aurorabus-menu-root"></div>
 
     <main class="AHPTTS-main">
-      <section class="AHPTTS-wrap">
-        <h1 class="AHPTTS-title">國道客運訂票系統</h1>
-        <p class="AHPTTS-subtitle">請先詳閱會員及訂票條款，確認同意後再繼續辦理訂票</p>
+      <section class="AHPTTS-wrap" aria-labelledby="AHPTTSTitle">
+        <header class="AHPTTS-header">
+          <h1 id="AHPTTSTitle" class="AHPTTS-title">國道客運訂票系統</h1>
+          <p class="AHPTTS-subtitle">
+            請先詳閱會員及訂票條款，確認同意後再繼續辦理訂票
+          </p>
+        </header>
 
         <section class="AHPTTS-card" aria-label="國道客運訂票及退票條款內容">
           <div id="AHPTTSterms" class="AHPTTSterms">
@@ -49,9 +58,13 @@
               id="AHPTTStermsFrame"
               class="AHPTTSterms-pdf"
               title="國道客運訂票及退票條款 PDF"
-              src=""
+              src="AHPTTSterms.pdf"
               loading="lazy">
             </iframe>
+          </div>
+
+          <div class="AHPTTS-pdf-note">
+            若 PDF 無法正常顯示，請確認 <strong>AHPTTSterms.pdf</strong> 是否與本頁位於同一資料夾。
           </div>
 
           <div class="AHPTTS-action">
