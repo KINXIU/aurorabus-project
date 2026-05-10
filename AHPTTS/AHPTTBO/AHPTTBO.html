@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運國道客運訂票系統｜票種票數</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="AHPTTBO.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../AHPTTSstate.js" defer></script>
+  <script src="../AHPTTSgoback.js" defer></script>
+
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="AHPTTBO.js" defer></script>
+</head>
+
+<body
+  class="AHPTTSBOpage"
+  data-root="../../"
+  data-parent-href="../AHPTTBST/AHPTTBST.html"
+  data-next-href="../AHPTTBC/AHPTTBC.html"> <!-- AHPTTBO 為第三級 -->
+
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：AHPTTBO.html
+頁面層級：第三級頁面
+所屬系統：AHPTTS 國道客運訂票系統
+流程編號：第 4 步
+頁面用途：訂票票種與票數選擇
+頁面責任：
+- 讀取第 2～3 步暫存資料
+- 顯示路線、方向、日期、起訖站點、時刻
+- 取得全票票價與半票票價
+- 選擇全票、半票票數
+- 全票 + 半票總數至少 1 張，最多 6 張
+- 計算總票數與總金額
+資料處理：
+- 本頁不建立正式訂單
+- 本頁透過 AHPTTSbookingdata.php 取得票價資料
+- 本頁透過 AHPTTSbookingvalue.php 暫存第 4 步票種票數與總金額
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main class="AHPTTSBO-main">
+      <section class="AHPTTSBO-wrap" aria-labelledby="AHPTTSBOTitle">
+
+        <header class="AHPTTSBO-header">
+          <h1 id="AHPTTSBOTitle" class="AHPTTSBO-title">
+            國道客運訂票系統-票種及票數
+          </h1>
+
+          <p class="AHPTTSBO-subtitle">
+            請選擇欲購買之票種與票數，每筆訂單最多六張票
+          </p>
+        </header>
+
+        <section class="AHPTTSBO-card">
+
+          <section class="AHPTTSBO-section" aria-label="票價選擇">
+            <h2 class="AHPTTSBO-section-title">選擇票種票數</h2>
+
+            <div class="AHPTTSBO-ticket-grid">
+
+              <div class="AHPTTSBO-ticket-card">
+                <div class="AHPTTSBO-ticket-name">全票</div>
+                <div id="AHPTTSBOFullFare" class="AHPTTSBO-ticket-price">載入中...</div>
+
+                <div class="AHPTTSBO-counter">
+                  <button id="AHPTTSBOFullMinus" class="AHPTTSBO-count-btn" type="button">－</button>
+                  <span id="AHPTTSBOFullCount" class="AHPTTSBO-count-value">0</span>
+                  <button id="AHPTTSBOFullPlus" class="AHPTTSBO-count-btn" type="button">＋</button>
+                </div>
+              </div>
+
+              <div class="AHPTTSBO-ticket-card">
+                <div class="AHPTTSBO-ticket-name">半票</div>
+                <div id="AHPTTSBOHalfFare" class="AHPTTSBO-ticket-price">載入中...</div>
+
+                <div class="AHPTTSBO-counter">
+                  <button id="AHPTTSBOHalfMinus" class="AHPTTSBO-count-btn" type="button">－</button>
+                  <span id="AHPTTSBOHalfCount" class="AHPTTSBO-count-value">0</span>
+                  <button id="AHPTTSBOHalfPlus" class="AHPTTSBO-count-btn" type="button">＋</button>
+                </div>
+              </div>
+
+            </div>
+
+            <p class="AHPTTSBO-hint">
+              全票與半票合計至少 1 張，最多 6 張。
+            </p>
+          </section>
+
+          <section class="AHPTTSBO-summary" aria-label="目前選擇摘要">
+            <h2 class="AHPTTSBO-section-title">目前選擇</h2>
+
+            <div id="AHPTTSBOSummaryBox" class="AHPTTSBO-summary-box">
+              票價資料載入中...
+            </div>
+          </section>
+
+          <div id="AHPTTSBOMessage" class="AHPTTSBO-message" aria-live="polite"></div>
+
+          <div class="AHPTTSBO-action">
+            <button
+              id="AHPTTSBONextBtn"
+              class="AHPTTSBO-btn AHPTTSBO-btn-primary"
+              type="button">
+              下一步，確認訂單
+            </button>
+          </div>
+
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

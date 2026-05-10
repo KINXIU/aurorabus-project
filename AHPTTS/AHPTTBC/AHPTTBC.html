@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運國道客運訂票系統｜確認訂單</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="AHPTTBC.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../AHPTTSstate.js" defer></script>
+  <script src="../AHPTTSgoback.js" defer></script>
+
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="AHPTTBC.js" defer></script>
+</head>
+
+<body
+  class="AHPTTSBCpage"
+  data-root="../../"
+  data-parent-href="../AHPTTBO/AHPTTBO.html"
+  data-next-href="../AHPTTBP/AHPTTBP.html"> <!-- AHPTTBC 為第三級 -->
+
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：AHPTTBC.html
+頁面層級：第三級頁面
+所屬系統：AHPTTS 國道客運訂票系統
+流程編號：第 5 步
+頁面用途：訂單確認與正式建立訂單
+頁面責任：
+- 讀取 AHPTTSbookingvalue.php 的暫存資料
+- 顯示會員、路線、方向、日期、起訖站點、時刻、票數與金額
+- 使用者確認後呼叫 AHPTTBC.php?action=submitOrder
+- 正式寫入訂單表
+- 同時建立付款資料表付款編號
+資料處理：
+- 本頁才正式建立訂單
+- 本頁會建立 orderID
+- 本頁會建立 paymentID
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main class="AHPTTSBC-main">
+      <section class="AHPTTSBC-wrap" aria-labelledby="AHPTTSBCTitle">
+
+        <header class="AHPTTSBC-header">
+          <h1 id="AHPTTSBCTitle" class="AHPTTSBC-title">
+            國道客運訂票系統-確認訂單
+          </h1>
+
+          <p class="AHPTTSBC-subtitle">
+            請確認以下訂票資料，確認無誤後即可建立訂單並前往付款
+          </p>
+        </header>
+
+        <section class="AHPTTSBC-card">
+
+          <section class="AHPTTSBC-summary" aria-label="訂單確認資料">
+            <h2 class="AHPTTSBC-section-title">訂單確認</h2>
+
+            <div id="AHPTTSBCSummaryBox" class="AHPTTSBC-summary-box">
+              訂單資料載入中...
+            </div>
+          </section>
+
+          <div id="AHPTTSBCMessage" class="AHPTTSBC-message" aria-live="polite"></div>
+
+          <div class="AHPTTSBC-action">
+            <button
+              id="AHPTTSBCSubmitBtn"
+              class="AHPTTSBC-btn AHPTTSBC-btn-primary"
+              type="button">
+              前往付款
+            </button>
+          </div>
+
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

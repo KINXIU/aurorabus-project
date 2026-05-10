@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運國道客運訂票系統｜付款結果</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="AHPTTBPresult.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../AHPTTSstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
+
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="AHPTTBPresult.js" defer></script>
+</head>
+
+<body
+  class="AHPTTSBPresultpage"
+  data-root="../../"
+  data-parent-href="../AHPTTBP/AHPTTBP.html"
+  data-home-href="../AHPTTS.html"> <!-- AHPTTSBPresult 為第三級 -->
+
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：AHPTTBPresult.html
+頁面層級：第三級頁面
+所屬系統：AHPTTS 國道客運訂票系統
+流程編號：第 7 步
+頁面用途：付款結果查詢與顯示
+頁面責任：
+- 根據 orderID、paymentID 查詢付款結果
+- 查詢訂單表、付款資料表、付款驗證token
+- 三表狀態皆成功時顯示付款成功
+- 任一狀態不符合時顯示付款失敗
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main class="AHPTTSBPresult-main">
+      <section class="AHPTTSBPresult-wrap" aria-labelledby="AHPTTSBPresultTitle">
+
+        <header class="AHPTTSBPresult-header">
+          <h1 id="AHPTTSBPresultTitle" class="AHPTTSBPresult-title">
+            國道客運訂票系統-付款結果
+          </h1>
+
+          <p class="AHPTTSBPresult-subtitle">
+            系統將依據訂單、付款資料與付款驗證結果判定付款是否成功
+          </p>
+        </header>
+
+        <section class="AHPTTSBPresult-card">
+
+          <section class="AHPTTSBPresult-summary" aria-label="付款結果資料">
+            
+            <img
+            id="AHPTTSBPresultImage"
+            class="AHPTTSBPresult-image"
+            src="../../輔助檔案/html圖片素材/ERROR.png"
+            alt="付款結果"
+            >
+
+            <div id="AHPTTSBPresultSummaryBox" class="AHPTTSBPresult-summary-box">
+              付款結果載入中...
+            </div>
+          </section>
+
+          <div id="AHPTTSBPresultMessage" class="AHPTTSBPresult-message" aria-live="polite"></div>
+
+          <div class="AHPTTSBPresult-action">
+            <button
+              id="AHPTTSBPresultHomeBtn"
+              class="AHPTTSBPresult-btn AHPTTSBPresult-btn-primary"
+              type="button">
+              回到訂票系統首頁
+            </button>
+          </div>
+
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

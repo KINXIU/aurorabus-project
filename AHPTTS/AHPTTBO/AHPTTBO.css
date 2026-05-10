@@ -1,0 +1,240 @@
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：AHPTTBO.css
+用途：AHPTTBO.html（訂票票種票數）
+作用範圍：.AHPTTSBOpage
+原則：
+- class 一律使用 AHPTTSBO 前綴
+- 樣式比照 AHPTTBST
+- 票數限制：全票 + 半票至少 1 張，最多 6 張
+========================================================================== */
+
+.AHPTTSBOpage main {
+  padding: 18px 24px 40px;
+}
+
+.AHPTTSBOpage .AHPTTSBO-main {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.AHPTTSBOpage .AHPTTSBO-wrap {
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  padding: 0 0 56px;
+}
+
+.AHPTTSBOpage .AHPTTSBO-header {
+  text-align: center;
+}
+
+.AHPTTSBOpage .AHPTTSBO-title {
+  margin: 8px 0 12px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.AHPTTSBOpage .AHPTTSBO-subtitle {
+  margin: 0 0 18px;
+  font-size: 25px;
+  font-weight: 600;
+  color: purple;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.AHPTTSBOpage .AHPTTSBO-card {
+  border-radius: 18px;
+  padding: 24px 24px 28px;
+  background: rgba(255, 255, 255, .18);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, .18);
+}
+
+.AHPTTSBOpage .AHPTTSBO-section {
+  margin: 0 0 30px;
+}
+
+.AHPTTSBOpage .AHPTTSBO-section-title {
+  margin: 0 0 14px;
+  color: blue;
+  font-size: 36px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.AHPTTSBOpage .AHPTTSBO-ticket-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+.AHPTTSBOpage .AHPTTSBO-ticket-card {
+  border-radius: 18px;
+  padding: 22px 18px;
+  background: rgba(255, 255, 255, .78);
+  color: black;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
+}
+
+.AHPTTSBOpage .AHPTTSBO-ticket-name {
+  color: blue;
+  font-size: 30px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.AHPTTSBOpage .AHPTTSBO-ticket-price {
+  font-size: 25px;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+
+.AHPTTSBOpage .AHPTTSBO-counter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.AHPTTSBOpage .AHPTTSBO-count-btn {
+  width: 54px;
+  height: 54px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #00b894, #55efc4);
+  color: white;
+  font-size: 30px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .18);
+}
+
+.AHPTTSBOpage .AHPTTSBO-count-btn:disabled {
+  opacity: .45;
+  cursor: default;
+  box-shadow: none;
+}
+
+.AHPTTSBOpage .AHPTTSBO-count-value {
+  min-width: 60px;
+  color: blue;
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.AHPTTSBOpage .AHPTTSBO-hint {
+  margin: 18px 0 0;
+  color: black;
+  font-size: 20px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.AHPTTSBOpage .AHPTTSBO-summary-box {
+  border-radius: 18px;
+  padding: 18px;
+  background-color: antiquewhite;
+  color: black;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
+}
+
+.AHPTTSBOpage .AHPTTSBO-message {
+  min-height: 28px;
+  margin: 12px 0 0;
+  color: brown;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.AHPTTSBOpage .AHPTTSBO-message.is-success {
+  color: green;
+}
+
+.AHPTTSBOpage .AHPTTSBO-action {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.AHPTTSBOpage .AHPTTSBO-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 260px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  color: white;
+  font-size: 25px;
+  font-weight: 400;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .20);
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    opacity .18s ease;
+}
+
+.AHPTTSBOpage .AHPTTSBO-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, .24);
+  opacity: .96;
+}
+
+.AHPTTSBOpage .AHPTTSBO-btn:disabled {
+  opacity: .56;
+  cursor: default;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .12);
+}
+
+.AHPTTSBOpage .AHPTTSBO-btn-primary {
+  background: linear-gradient(135deg, #00b894, #55efc4);
+}
+
+@media (max-width: 760px) {
+  .AHPTTSBOpage main {
+    padding: 14px 14px 28px;
+  }
+
+  .AHPTTSBOpage .AHPTTSBO-wrap {
+    width: 100%;
+  }
+
+  .AHPTTSBOpage .AHPTTSBO-title {
+    font-size: 40px;
+  }
+
+  .AHPTTSBOpage .AHPTTSBO-subtitle {
+    font-size: 20px;
+  }
+
+  .AHPTTSBOpage .AHPTTSBO-card {
+    padding: 18px 14px 22px;
+  }
+
+  .AHPTTSBOpage .AHPTTSBO-section-title {
+    font-size: 25px;
+  }
+
+  .AHPTTSBOpage .AHPTTSBO-ticket-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .AHPTTSBOpage .AHPTTSBO-btn {
+    width: 100%;
+    min-width: 0;
+  }
+}

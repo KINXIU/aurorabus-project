@@ -1,0 +1,298 @@
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：AHPTTBST.css
+用途：AHPTTBST.html（訂票起訖站點與時刻）
+作用範圍：.AHPTTSBSTpage
+原則：
+- class 一律使用 AHPTTSBST 前綴
+- 不可選時刻照常顯示，但以灰色呈現
+- 禁止點選狀態不使用禁止符號游標
+- 選取時刻後字體變成藍色
+========================================================================== */
+
+.AHPTTSBSTpage main {
+  padding: 18px 24px 40px;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-main {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-wrap {
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  padding: 0 0 56px;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-header {
+  text-align: center;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-title {
+  margin: 8px 0 12px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-subtitle {
+  margin: 0 0 18px;
+  font-size: 25px;
+  font-weight: 600;
+  color: purple;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-card {
+  border-radius: 18px;
+  padding: 24px 24px 28px;
+  background: rgba(255, 255, 255, .18);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, .18);
+}
+
+.AHPTTSBSTpage .AHPTTSBST-section {
+  margin: 0 0 30px;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-section-title {
+  margin: 0 0 14px;
+  color: blue;
+  font-size: 36px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-info-box,
+.AHPTTSBSTpage .AHPTTSBST-summary-box {
+  border-radius: 18px;
+  padding: 18px;
+  background-color: antiquewhite;
+  color: black;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.7;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
+}
+
+.AHPTTSBSTpage .AHPTTSBST-station-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-label {
+  color: blue;
+  font-size: 25px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-select {
+  width: 100%;
+  min-height: 58px;
+  border: 2px solid rgba(255, 255, 255, .78);
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: rgba(255, 255, 255, .82);
+  color: black;
+  font-size: 22px;
+  font-weight: 500;
+  outline: none;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .10);
+}
+
+.AHPTTSBSTpage .AHPTTSBST-select:disabled {
+  color: darkgrey;
+  background: rgba(230, 230, 230, .65);
+  cursor: default;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-hint {
+  margin: 0 0 16px;
+  color: black;
+  font-size: 20px;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 14px;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-card {
+  min-height: 112px;
+  border: 2px solid rgba(255, 255, 255, .78);
+  border-radius: 18px;
+  padding: 14px 12px;
+  background: rgba(255, 255, 255, .78);
+  color: black;
+  font-size: 20px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .10);
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    border-color .18s ease,
+    background .18s ease;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, .16);
+  border-color: rgba(0, 184, 148, .8);
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-card.is-active {
+  border-color: aqua;
+  background: rgba(85, 239, 196, .75);
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-card.is-active,
+.AHPTTSBSTpage .AHPTTSBST-schedule-card.is-active .AHPTTSBST-schedule-time,
+.AHPTTSBSTpage .AHPTTSBST-schedule-card.is-active .AHPTTSBST-schedule-meta {
+  color: blue;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-card.is-disabled {
+  color: darkgrey;
+  background: rgba(230, 230, 230, .65);
+  border-color: rgba(200, 200, 200, .72);
+  cursor: default;
+  box-shadow: none;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-card.is-disabled:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-time {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-schedule-meta {
+  display: block;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-message {
+  min-height: 28px;
+  margin: 12px 0 0;
+  color: brown;
+  font-size: 18px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-message.is-success {
+  color: green;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-loading,
+.AHPTTSBSTpage .AHPTTSBST-empty {
+  padding: 22px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, .68);
+  color: black;
+  font-size: 25px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-action {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 260px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  color: white;
+  font-size: 25px;
+  font-weight: 400;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .20);
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    opacity .18s ease;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, .24);
+  opacity: .96;
+}
+
+.AHPTTSBSTpage .AHPTTSBST-btn:disabled {
+  opacity: .56;
+  cursor: default;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, .12);
+}
+
+.AHPTTSBSTpage .AHPTTSBST-btn-primary {
+  background: linear-gradient(135deg, #00b894, #55efc4);
+}
+
+@media (max-width: 760px) {
+  .AHPTTSBSTpage main {
+    padding: 14px 14px 28px;
+  }
+
+  .AHPTTSBSTpage .AHPTTSBST-wrap {
+    width: 100%;
+  }
+
+  .AHPTTSBSTpage .AHPTTSBST-title {
+    font-size: 40px;
+  }
+
+  .AHPTTSBSTpage .AHPTTSBST-subtitle {
+    font-size: 20px;
+  }
+
+  .AHPTTSBSTpage .AHPTTSBST-card {
+    padding: 18px 14px 22px;
+  }
+
+  .AHPTTSBSTpage .AHPTTSBST-section-title {
+    font-size: 25px;
+  }
+
+  .AHPTTSBSTpage .AHPTTSBST-station-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .AHPTTSBSTpage .AHPTTSBST-btn {
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,204 @@
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：AHPTTBPresult.css
+用途：AHPTTBPresult.html（付款結果頁）
+作用範圍：.AHPTTSBPresultpage
+原則：
+- class 一律使用 AHPTTSBPresult 前綴
+- 樣式比照 AHPTTBP
+- 成功與失敗狀態以不同文字顏色區分
+========================================================================== */
+
+.AHPTTSBPresultpage main {
+  padding: 18px 24px 40px;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-main {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-wrap {
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+  padding: 0 0 56px;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-header {
+  text-align: center;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-title {
+  margin: 8px 0 12px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-subtitle {
+  margin: 0 0 18px;
+  font-size: 25px;
+  font-weight: 600;
+  color: purple;
+  text-align: center;
+  line-height: 1.7;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-card {
+  border-radius: 18px;
+  padding: 24px 24px 28px;
+  background: rgba(255, 255, 255, .18);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, .18);
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-section-title {
+  margin: 0 0 14px;
+  color: blue;
+  font-size: 36px;
+  font-weight: 600;
+  text-align: center;
+  letter-spacing: 1px;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-image {
+  display: block;
+  width: 33%;
+  max-width: 190px;
+  min-width: 120px;
+  height: auto;
+  margin: 0 auto 18px;
+  object-fit: contain;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-section-title.is-success {
+  color: green;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-section-title.is-failed {
+  color: brown;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-summary-box {
+  border-radius: 18px;
+  padding: 22px 18px;
+  background-color: antiquewhite;
+  color: black;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.8;
+  text-align: center;
+  box-shadow: 0 12px 24px rgba(0, 0, 0, .12);
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-summary-box hr {
+  width: 80%;
+  margin: 14px auto;
+  border: 0;
+  border-top: 2px solid rgba(0, 0, 0, .16);
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-money {
+  color: blue;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-success {
+  color: green;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-failed {
+  color: brown;
+  font-size: 30px;
+  font-weight: 600;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-message {
+  min-height: 28px;
+  margin: 12px 0 0;
+  color: brown;
+  font-size: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-message.is-success {
+  color: green;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-action {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 26px;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 260px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: 999px;
+  color: white;
+  font-size: 25px;
+  font-weight: 400;
+  cursor: pointer;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, .20);
+  transition:
+    transform .18s ease,
+    box-shadow .18s ease,
+    opacity .18s ease;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px rgba(0, 0, 0, .24);
+  opacity: .96;
+}
+
+.AHPTTSBPresultpage .AHPTTSBPresult-btn-primary {
+  background: linear-gradient(135deg, #00b894, #55efc4);
+}
+
+@media (max-width: 760px) {
+  .AHPTTSBPresultpage main {
+    padding: 14px 14px 28px;
+  }
+
+  .AHPTTSBPresultpage .AHPTTSBPresult-wrap {
+    width: 100%;
+  }
+
+  .AHPTTSBPresultpage .AHPTTSBPresult-title {
+    font-size: 40px;
+  }
+
+  .AHPTTSBPresultpage .AHPTTSBPresult-subtitle {
+    font-size: 20px;
+  }
+
+  .AHPTTSBPresultpage .AHPTTSBPresult-card {
+    padding: 18px 14px 22px;
+  }
+
+  .AHPTTSBPresultpage .AHPTTSBPresult-section-title {
+    font-size: 25px;
+  }
+
+  .AHPTTSBPresultpage .AHPTTSBPresult-summary-box {
+    font-size: 21px;
+  }
+
+  .AHPTTSBPresultpage .AHPTTSBPresult-btn {
+    width: 100%;
+    min-width: 0;
+  }
+}

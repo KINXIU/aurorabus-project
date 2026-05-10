@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運國道客運訂票系統｜起訖站點與時刻</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="AHPTTBST.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../AHPTTSstate.js" defer></script>
+  <script src="../AHPTTSgoback.js" defer></script>
+
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="AHPTTBST.js" defer></script>
+</head>
+
+<body
+  class="AHPTTSBSTpage"
+  data-root="../../"
+  data-parent-href="../AHPTTBRD/AHPTTBRD.html"
+  data-next-href="../AHPTTBO/AHPTTBO.html"> <!-- AHPTTSBST 為第三級 -->
+
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：AHPTTBST.html
+頁面層級：第三級頁面
+所屬系統：AHPTTS 國道客運訂票系統
+流程編號：第 3 步
+頁面用途：訂票起訖站點與可預訂時刻選擇
+頁面責任：
+- 讀取第 2 步暫存資料：routeID、routedirection、traveldate、depday
+- 選擇上車站點與下車站點
+- 起訖站點都選好後才顯示可預訂時刻
+- 時刻依照座位表 seatlimit 與訂單表區間重疊占用計算剩餘座位
+- 若該起訖區間已滿，時刻灰色顯示且不可點選
+資料處理：
+- 本頁不建立正式訂單
+- 本頁透過 AHPTTSbookingdata.php 取得站點與可預訂時刻
+- 本頁透過 AHPTTSbookingvalue.php 暫存第 3 步選擇值
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main class="AHPTTSBST-main">
+      <section class="AHPTTSBST-wrap" aria-labelledby="AHPTTSBSTTitle">
+
+        <header class="AHPTTSBST-header">
+          <h1 id="AHPTTSBSTTitle" class="AHPTTSBST-title">
+            國道客運訂票系統-起訖站點及時刻
+          </h1>
+
+          <p class="AHPTTSBST-subtitle">
+            請選擇上車站點、下車站點與可預訂時刻
+          </p>
+        </header>
+
+        <section class="AHPTTSBST-card">
+
+          <section class="AHPTTSBST-section" aria-label="起訖站點選擇">
+            <h2 class="AHPTTSBST-section-title">選擇起訖站點</h2>
+
+            <div class="AHPTTSBST-station-grid">
+              <div class="AHPTTSBST-field">
+                <label class="AHPTTSBST-label" for="AHPTTSBSTStartStation">
+                  上車站點
+                </label>
+
+                <select id="AHPTTSBSTStartStation" class="AHPTTSBST-select">
+                  <option value="">站點載入中...</option>
+                </select>
+              </div>
+
+              <div class="AHPTTSBST-field">
+                <label class="AHPTTSBST-label" for="AHPTTSBSTFinishStation">
+                  下車站點
+                </label>
+
+                <select id="AHPTTSBSTFinishStation" class="AHPTTSBST-select" disabled>
+                  <option value="">請先選擇上車站點</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <section class="AHPTTSBST-section" aria-label="時刻選擇">
+            <h2 class="AHPTTSBST-section-title">選擇可預訂時刻</h2>
+
+            <p id="AHPTTSBSTScheduleHint" class="AHPTTSBST-schedule-hint">
+              請先選擇上車站點與下車站點
+            </p>
+
+            <div id="AHPTTSBSTScheduleList" class="AHPTTSBST-schedule-list">
+              <div class="AHPTTSBST-empty">請先選擇上車站點與下車站點</div>
+            </div>
+          </section>
+
+          <section class="AHPTTSBST-summary" aria-label="目前選擇摘要">
+            <h2 class="AHPTTSBST-section-title">目前選擇</h2>
+
+            <div id="AHPTTSBSTSummaryBox" class="AHPTTSBST-summary-box">
+              尚未完成起訖站點與時刻選擇
+            </div>
+          </section>
+
+          <div id="AHPTTSBSTMessage" class="AHPTTSBST-message" aria-live="polite"></div>
+
+          <div class="AHPTTSBST-action">
+            <button
+              id="AHPTTSBSTNextBtn"
+              class="AHPTTSBST-btn AHPTTSBST-btn-primary"
+              type="button">
+              下一步，選擇票種與票數
+            </button>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
