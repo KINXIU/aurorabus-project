@@ -1,4 +1,4 @@
-/* ==========================================================================
+/* ========================================================================== 
 [A 模組資訊]
 檔案名稱：AHPTTBP.js
 用途：AHPTTS 第 6 步｜付款驗證
@@ -8,7 +8,9 @@
 3) 顯示訂單、付款資料與驗證碼
 4) 使用者輸入信用卡號與 token
 5) fetch AHPTTBP.php?action=submitPayment 驗證付款
-6) 成功後導向付款結果頁
+6) 付款送出後只顯示「正在支付中」，結果交由第 7 步付款結果頁顯示
+7) 第 6 → 第 7 使用 AHPTTSstate.replace，不保留第 6 步瀏覽器歷史紀錄
+8) 付款未完成時離開第 6 步，需提示使用者，且確認離開後用 replace，避免回到第 6 步
 ========================================================================== */
 
 "use strict";
@@ -22,10 +24,20 @@ document.addEventListener("DOMContentLoaded", async () => {
   const messageEl = document.getElementById("AHPTTSBPMessage");
   const submitBtn = document.getElementById("AHPTTSBPSubmitBtn");
 
-  const parentHref = document.body.dataset.parentHref || "../AHPTTBC/AHPTTBC.html";
+  const parentHref = document.body.dataset.parentHref || "../AHPTTS.html";
   const nextHref = document.body.dataset.nextHref || "../AHPTTBPresult/AHPTTBPresult.html";
 
+  /*
+    第 6 步離開後重新付款入口：
+    AHPTTBP 位於 AHPTTS/AHPTTBP/
+    AHPTTBI 位於 AHPTTBI/
+  */
+  const paymentReentryHref = "../../AHPTTBI/AHPTTBI.html";
+
   const PAYMENT_API = "AHPTTBP.php";
+
+  const LEAVE_MESSAGE =
+    "當前未完成訂單付款。\n\n跳離此付款畫面將需要自國道客運訂票查詢中點選訂單重新付款。\n\n確定要離開嗎？";
 
   const state = {
     memberID: "",
@@ -33,7 +45,16 @@ document.addEventListener("DOMContentLoaded", async () => {
     orderID: "",
     paymentID: "",
     payment: null,
-    token: ""
+    token: "",
+
+    /*
+      guardActive：
+      - true：付款頁資料已載入，付款尚未送出完成
+      - false：資料載入失敗 / 正在送出付款 / 已進入第 7 步
+    */
+    guardActive: false,
+    submitting: false,
+    confirmedLeaving: false
   };
 
   function setMessage(text, type = "error") {
@@ -75,11 +96,35 @@ document.addEventListener("DOMContentLoaded", async () => {
     return new URL(window.location.href).searchParams.get(name) || "";
   }
 
+  function isPaymentUnfinished() {
+    if (!state.guardActive) return false;
+    if (state.submitting) return false;
+    if (state.confirmedLeaving) return false;
+
+    const paystate = String(state.payment?.paystate || "").toLowerCase();
+
+    return paystate !== "success";
+  }
+
+  function markSafeLeaving() {
+    state.guardActive = false;
+    state.confirmedLeaving = true;
+
+    try {
+      window.AHPTTSstate?.setInternalNavigation?.(true, 8000);
+    } catch {}
+  }
+
   async function goHref(target) {
     const href = String(target || "").trim();
     if (!href) return;
 
     try {
+      if (typeof window.AHPTTSstate?.href === "function") {
+        await window.AHPTTSstate.href(href);
+        return;
+      }
+
       if (typeof window.AuroraBusState?.href === "function") {
         await window.AuroraBusState.href(href);
         return;
@@ -89,6 +134,154 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     location.href = href;
+  }
+
+  async function goReplace(target) {
+    const href = String(target || "").trim();
+    if (!href) return;
+
+    markSafeLeaving();
+
+    try {
+      if (typeof window.AHPTTSstate?.replace === "function") {
+        await window.AHPTTSstate.replace(href);
+        return;
+      }
+
+      if (typeof window.AuroraBusState?.replace === "function") {
+        await window.AuroraBusState.replace(href);
+        return;
+      }
+    } catch (err) {
+      console.error("AHPTTBP replace failed:", err);
+    }
+
+    location.replace(href);
+  }
+
+  function resolveTargetHref(rawHref) {
+    const href = String(rawHref || "").trim();
+
+    if (!href) return "";
+
+    if (
+      href === "#" ||
+      href.toLowerCase().startsWith("javascript:") ||
+      href.toLowerCase().startsWith("mailto:") ||
+      href.toLowerCase().startsWith("tel:")
+    ) {
+      return "";
+    }
+
+    try {
+      return new URL(href, location.href).href;
+    } catch {
+      return href;
+    }
+  }
+
+  function findNavigationTarget(target) {
+    const el = target?.closest?.(
+      "a[href], button[data-href], button[data-url], [data-href], [data-url], #goback, #gobackBtn, .goback-btn, [data-action='goback']"
+    );
+
+    if (!el) return null;
+
+    const id = String(el.id || "");
+    const action = String(el.getAttribute("data-action") || "");
+
+    /*
+      付款送出按鈕不屬於離頁，不攔。
+    */
+    if (el === submitBtn || id === "AHPTTSBPSubmitBtn") {
+      return null;
+    }
+
+    /*
+      左上返回：
+      第 6 步離開後要重新從 AHPTTBI 點付款，
+      所以這裡不要回 AHPTTS.html，直接回訂票查詢。
+    */
+    if (
+      id === "goback" ||
+      id === "gobackBtn" ||
+      action === "goback" ||
+      el.classList?.contains("goback-btn")
+    ) {
+      return {
+        element: el,
+        href: resolveTargetHref(paymentReentryHref)
+      };
+    }
+
+    const href =
+      el.getAttribute("href") ||
+      el.getAttribute("data-href") ||
+      el.getAttribute("data-url") ||
+      "";
+
+    const resolved = resolveTargetHref(href);
+
+    if (!resolved) return null;
+
+    /*
+      同頁錨點不算離開付款頁。
+    */
+    try {
+      const u = new URL(resolved, location.href);
+
+      if (
+        u.origin === location.origin &&
+        u.pathname === location.pathname &&
+        u.search === location.search &&
+        u.hash
+      ) {
+        return null;
+      }
+    } catch {}
+
+    return {
+      element: el,
+      href: resolved
+    };
+  }
+
+  function bindPaymentLeaveGuard() {
+    /*
+      關閉分頁 / 重新整理 / 瀏覽器直接離頁：
+      瀏覽器基於安全限制，通常不顯示自訂文字，只顯示原生確認。
+    */
+    window.addEventListener("beforeunload", (e) => {
+      if (!isPaymentUnfinished()) return;
+
+      e.preventDefault();
+      e.returnValue = "";
+      return "";
+    });
+
+    /*
+      menu、左上 goback、一般連結：
+      顯示自訂 confirm，確認後用 replace 離開，避免之後返回第 6 步。
+    */
+    document.addEventListener("click", async (e) => {
+      const nav = findNavigationTarget(e.target);
+
+      if (!nav) return;
+      if (!isPaymentUnfinished()) return;
+
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+
+      const ok = window.confirm(LEAVE_MESSAGE);
+
+      if (!ok) {
+        return false;
+      }
+
+      await goReplace(nav.href);
+      return false;
+    }, true);
   }
 
   async function fetchJSON(url, payload) {
@@ -166,8 +359,8 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     if (tokenHintEl) {
       tokenHintEl.textContent = data.expiredtime
-        ? `請輸入上方驗證碼，驗證碼有效至 ${data.expiredtime}。`
-        : "請輸入上方驗證碼，驗證碼有效時間為 5 分鐘。";
+        ? `請輸入上方驗證碼，驗證碼有效至 ${data.expiredtime}`
+        : "請輸入上方驗證碼，驗證碼有效時間為 5 分鐘";
     }
   }
 
@@ -175,6 +368,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const member = getMemberFromAuroraState();
 
     if (!member) {
+      state.guardActive = false;
       setMessage("請先登入會員後再使用付款系統");
       await goHref(window.AuroraBusState?.getLoginUrl?.() || "../../login/login.html");
       return;
@@ -186,7 +380,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     state.paymentID = getUrlParam("paymentID");
 
     if (!state.orderID || !state.paymentID) {
-      setMessage("缺少訂單編號或付款編號，請返回訂單確認頁");
+      state.guardActive = false;
+      setMessage("缺少訂單編號或付款編號，請返回訂票系統首頁");
       await goHref(parentHref);
       return;
     }
@@ -210,11 +405,17 @@ document.addEventListener("DOMContentLoaded", async () => {
       window.AHPTTSstate?.updateBooking?.({
         memberID: state.memberID,
         orderID: state.orderID,
-        paymentID: state.paymentID
+        paymentID: state.paymentID,
+        paystate: state.payment?.paystate || "notpaying"
       });
     } catch (err) {
       console.warn("AHPTTSstate 尚未完成或不可用：", err);
     }
+
+    /*
+      付款資料成功載入後才啟動離頁守門。
+    */
+    state.guardActive = true;
   }
 
   function validateBeforeSubmit() {
@@ -244,8 +445,11 @@ document.addEventListener("DOMContentLoaded", async () => {
       return;
     }
 
+    state.submitting = true;
+    state.guardActive = false;
+
     submitBtn.disabled = true;
-    setMessage("付款驗證中，請稍候...", "success");
+    setMessage("正在支付中，請勿關閉此頁面...", "success");
 
     const cardNumber = onlyDigits(cardInputEl.value);
     const token = String(tokenInputEl.value || "").trim();
@@ -261,21 +465,42 @@ document.addEventListener("DOMContentLoaded", async () => {
       });
 
       const data = json.data || {};
+      const paystate = String(data.paystate || "").trim() || "failed";
+      const failreason = String(data.failreason || "").trim();
 
-      setMessage("付款成功，即將前往付款結果頁", "success");
+      try {
+        window.AHPTTSstate?.updateBooking?.({
+          memberID: state.memberID,
+          orderID: data.orderID || state.orderID,
+          paymentID: data.paymentID || state.paymentID,
+          paystate
+        });
+      } catch (err) {
+        console.warn("AHPTTSstate 更新付款狀態失敗：", err);
+      }
 
       const url = new URL(nextHref, window.location.href);
       url.searchParams.set("orderID", data.orderID || state.orderID);
       url.searchParams.set("paymentID", data.paymentID || state.paymentID);
-      url.searchParams.set("result", data.paystate || "success");
+      url.searchParams.set("result", paystate);
 
-      await goHref(url.toString());
+      if (failreason) {
+        url.searchParams.set("failreason", failreason);
+      }
+
+      await goReplace(url.toString());
     } catch (err) {
       console.error("AHPTTBP submit failed:", err);
-      setMessage(err.message || "付款失敗");
+      setMessage(err.message || "付款驗證失敗");
+
+      state.submitting = false;
+      state.guardActive = true;
+
       submitBtn.disabled = false;
     }
   }
+
+  bindPaymentLeaveGuard();
 
   if (cardInputEl) {
     cardInputEl.addEventListener("input", () => {
@@ -290,11 +515,13 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     await loadPayment();
   } catch (err) {
+    state.guardActive = false;
+
     console.error("AHPTTBP init failed:", err);
     setMessage(err.message || "付款資料載入失敗");
 
     if (summaryBoxEl) {
-      summaryBoxEl.innerHTML = "付款資料載入失敗，請返回上一頁重新確認。";
+      summaryBoxEl.innerHTML = "付款資料載入失敗，請返回訂票系統首頁重新操作";
     }
 
     if (tokenDisplayEl) {

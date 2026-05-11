@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>阿偌亞客運國道客運訂票查詢</title>
+  <title>阿偌亞客運訂票查詢</title>
 
   <link rel="icon" href="../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
 
@@ -19,45 +19,100 @@
   <script src="AHPTTBI.js" defer></script>
 </head>
 
-<body class="AHPTTBIpage" data-root="../" data-parent-href="../aurorabus.html"> <!-- AHPTTBI 為第二級-->
+<body class="AHPTTBIpage" data-root="../" data-parent-href="../aurorabus.html"> <!-- AHPTTBI 為第二級 -->
 <!-- ==========================================================================
 [A 模組資訊]
 檔案名稱：AHPTTBI.html
-頁面層級：第二級頁面（父層：aurorabus.html）
-頁面用途：國道客運訂票查詢入口頁（目前為狀態提示頁）
+頁面層級：第二級頁面
+所屬系統：AHPTTBI 國道客運訂票查詢系統
+頁面用途：會員查詢訂單、取消訂單、隱藏歷史訂單、前往付款
 頁面責任：
-- 顯示系統名稱與狀態提示文字
-- 提供全站一致操作介面（選單、返回）
-資料處理：
-- 本頁僅讀取、刪除訂票資料
+- 不使用 AHPTTS 公用流程模組
+- 使用 aurorabusstate / aurorabusgoback / aurorabusmenu
+- 會員僅能操作自己的訂單
+- 前往付款需帶 orderID 與 paymentID 至 AHPTTBP
 ========================================================================== -->
 
-  <!-- ==========================================================================
-  [B 公用模組] 全站背景容器
-  用途：包覆 Main
-  實作來源：
-  - CSS：aurorabusmenu.css
-  ========================================================================== -->
   <div class="menubackgroundcolor-bg">
-
-    <!-- [C 公用UI] 透過 aurorabusmenu.js 載入 aurorabusmenu.html -->
     <div id="aurorabus-menu-root"></div>
 
-    <!-- ==========================================================================
-    [D 本頁個別實作] AHPTTBI 主內容區
-    用途：顯示國道客運訂票系統的頁面標題與狀態提示
-    實作來源：
-    - HTML：本區塊
-    - CSS：AHPTTBI.css（標題與文字樣式）
-    - JS：AHPTTBI.js（專題階段擴充）
-    --PHP：AHPTTS.php（專題階段擴充）
-    ========================================================================== -->
     <main>
-      <section class="AHPTTBI-section">
-        <h1 class="AHPTTBI-title">國道客運訂票查詢</h1>
-        <p class="AHPTTBI-text">系統建置中，敬請期待</p>
+      <section class="AHPTTBI-page" aria-labelledby="AHPTTBITitle">
+        <section class="AHPTTBI-main" aria-label="訂票查詢管理">
+          <h1 id="AHPTTBITitle" class="AHPTTBI-title">
+            訂票查詢 <span id="AHPTTBITitleName" class="AHPTTBI-subtitle">user</span>
+          </h1>
+
+          <div class="AHPTTBI-board">
+            <div class="AHPTTBI-board-tabs" role="tablist" aria-label="訂單類型切換">
+              <button id="AHPTTBICurrentTab" class="AHPTTBI-tab is-active" type="button" role="tab" aria-selected="true">
+                目前訂單
+              </button>
+              <button id="AHPTTBIHistoryTab" class="AHPTTBI-tab" type="button" role="tab" aria-selected="false">
+                歷史訂單
+              </button>
+            </div>
+
+            <div class="AHPTTBI-board-content">
+              <section class="AHPTTBI-toolbar" aria-label="訂單查詢工具列">
+                <div class="AHPTTBI-search-wrap">
+                  <label class="AHPTTBI-search-label" for="AHPTTBISearchInput">關鍵字查詢</label>
+                  <input
+                    id="AHPTTBISearchInput"
+                    class="AHPTTBI-search-input"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="可輸入訂單或付款編號、路線、站點">
+                </div>
+
+                <button id="AHPTTBIRefreshBtn" class="AHPTTBI-small-btn" type="button">
+                  ⟳
+                </button>
+              </section>
+
+              <div id="AHPTTBIMessage" class="AHPTTBI-message" aria-live="polite"></div>
+
+              <section id="AHPTTBICurrentPanel" class="AHPTTBI-panel" role="tabpanel" aria-label="目前訂單">
+                <div id="AHPTTBICurrentList" class="AHPTTBI-list">
+                  目前訂單載入中...
+                </div>
+              </section>
+
+              <section id="AHPTTBIHistoryPanel" class="AHPTTBI-panel is-hidden" role="tabpanel" aria-label="歷史訂單">
+                <div id="AHPTTBIHistoryList" class="AHPTTBI-list">
+                  歷史訂單載入中...
+                </div>
+              </section>
+            </div>
+
+            <section class="AHPTTBI-note" aria-label="注意事項">
+              <ol class="AHPTTBI-note-list">
+                <li>未付款且已有付款編號的訂單可前往付款頁付款，付款失敗不可沿用舊付款編號重新付款</li>
+                <li>目前訂單中的未付款與已付款訂單皆可取消，取消後會同步更新座位數</li>
+                <li>歷史訂單中的取消、付款失敗、已完成搭乘紀錄可從列表隱藏，不會刪除交易紀錄</li>
+              </ol>
+            </section>
+          </div>
+        </section>
       </section>
     </main>
+  </div>
+
+  <div id="AHPTTBIConfirmModal" class="AHPTTBI-modal is-hidden" aria-hidden="true">
+    <div class="AHPTTBI-modal__backdrop" data-close="AHPTTBIConfirm"></div>
+    <div class="AHPTTBI-modal__card" role="dialog" aria-modal="true" aria-labelledby="AHPTTBIConfirmTitle">
+      <button id="AHPTTBIConfirmCloseBtn" class="AHPTTBI-modal__close" type="button" aria-label="關閉">✕</button>
+
+      <div class="AHPTTBI-modal__body">
+        <h2 id="AHPTTBIConfirmTitle" class="AHPTTBI-modal__title">操作確認</h2>
+        <p id="AHPTTBIConfirmDesc" class="AHPTTBI-modal__desc">請確認是否執行此操作</p>
+
+        <div class="AHPTTBI-modal__actions">
+          <button id="AHPTTBIConfirmOkBtn" class="AHPTTBI-modal__btn" type="button">確定</button>
+          <button id="AHPTTBIConfirmCancelBtn" class="AHPTTBI-modal__btn AHPTTBI-modal__btn--secondary" type="button">取消</button>
+        </div>
+      </div>
+    </div>
   </div>
 </body>
 </html>

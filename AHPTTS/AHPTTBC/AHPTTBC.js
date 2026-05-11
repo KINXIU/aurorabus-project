@@ -283,7 +283,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     setMessage(err.message || "訂單確認資料載入失敗");
 
     if (summaryBoxEl) {
-      summaryBoxEl.innerHTML = "訂單確認資料載入失敗，請返回上一頁重新確認。";
+      summaryBoxEl.innerHTML = "訂單確認資料載入失敗，請返回上一頁重新確認";
     }
   }
 });

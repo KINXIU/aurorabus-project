@@ -45,6 +45,7 @@ function read_json_body(): array
 {
     $raw = file_get_contents('php://input');
     $data = json_decode($raw ?: '{}', true);
+
     return is_array($data) ? $data : [];
 }
 
@@ -53,32 +54,59 @@ function sql_errors_array(): array
     return sqlsrv_errors(SQLSRV_ERR_ERRORS) ?: [];
 }
 
-function value_to_string(mixed $value, string $format = 'Y-m-d'): string
+function normalize_date_value(mixed $value): string
 {
     if ($value instanceof DateTimeInterface) {
-        return $value->format($format);
+        return $value->format('Y-m-d');
     }
-    return trim((string)($value ?? ''));
+
+    $s = trim((string)($value ?? ''));
+
+    if ($s === '') {
+        return '';
+    }
+
+    try {
+        return (new DateTimeImmutable($s))->format('Y-m-d');
+    } catch (Throwable $e) {
+        return '';
+    }
 }
 
-function time_to_string(mixed $value): string
+function normalize_time_value(mixed $value): string
 {
     if ($value instanceof DateTimeInterface) {
         return $value->format('H:i:s');
     }
-    return trim((string)($value ?? ''));
-}
 
-function normalize_time(string $time): string
-{
-    $time = trim($time);
-    if ($time === '') return '';
+    $s = trim((string)($value ?? ''));
+
+    if ($s === '') {
+        return '';
+    }
 
     try {
-        return (new DateTimeImmutable($time))->format('H:i:s');
+        return (new DateTimeImmutable($s))->format('H:i:s');
     } catch (Throwable $e) {
-        return $time;
+        return $s;
     }
+}
+
+function decode_data_json(mixed $dataJson): array
+{
+    if (is_array($dataJson)) {
+        return $dataJson;
+    }
+
+    $text = trim((string)($dataJson ?? ''));
+
+    if ($text === '') {
+        return [];
+    }
+
+    $decoded = json_decode($text, true);
+
+    return is_array($decoded) ? $decoded : [];
 }
 
 /* ========================================================================== */
@@ -96,8 +124,14 @@ $connectionOptions = [
 $conn = sqlsrv_connect($serverName, $connectionOptions);
 
 if ($conn === false) {
-    json_response(false, '資料庫連線失敗', ['errors' => sql_errors_array()], 500);
+    json_response(false, '資料庫連線失敗', [
+        'errors' => sql_errors_array()
+    ], 500);
 }
+
+/* ========================================================================== */
+/* [C 暫存結構]                                                              */
+/* ========================================================================== */
 
 function get_order_table_columns($conn): array
 {
@@ -130,8 +164,10 @@ function get_order_table_columns($conn): array
     }
 
     $columns = [];
+
     while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
         $name = trim((string)($row['COLUMN_NAME'] ?? ''));
+
         if ($name !== '' && $name !== 'id') {
             $columns[] = $name;
         }
@@ -162,12 +198,18 @@ function default_order_like_value(array $columns): array
     ];
 
     $value = [];
+
     foreach ($columns as $column) {
         $value[$column] = $defaultMap[$column] ?? '';
     }
 
-    if (!isset($value['orderstate'])) $value['orderstate'] = 'draft';
-    if (!isset($value['paystate'])) $value['paystate'] = 'notpaying';
+    if (!isset($value['orderstate'])) {
+        $value['orderstate'] = 'draft';
+    }
+
+    if (!isset($value['paystate'])) {
+        $value['paystate'] = 'notpaying';
+    }
 
     return $value;
 }
@@ -188,419 +230,126 @@ function save_current_value(array $value): void
     $_SESSION[AHPTTS_VALUE_KEY] = $value;
 }
 
-function get_route($conn, string $routeID): array
+/* ========================================================================== */
+/* [D USP 呼叫]                                                              */
+/* ========================================================================== */
+
+function call_usp_bookingvalue_save_step2($conn, array $body): array
 {
-    $sql = "
-        SELECT TOP 1
-            routeID,
-            routename,
-            routestart,
-            routefinish,
-            routestate,
-            routearea,
-            routestyle,
-            billing,
-            tickettype,
-            feetickettype
-        FROM 路線資料集
-        WHERE routeID = ?
-          AND routearea = 'FB'
-          AND routestyle = 'freeway'
-          AND feetickettype IN ('all', 'purchase tickets')
-    ";
+    $sql = "{CALL dbo.usp_AHPTTSbookingvalue(?, ?, ?, ?, ?, ?)}";
 
-    $stmt = sqlsrv_query($conn, $sql, [$routeID]);
-    if ($stmt === false) {
-        json_response(false, '路線資料查詢失敗', ['errors' => sql_errors_array()], 500);
-    }
+    $action = 'saveStep2';
+    $memberID = trim((string)($body['memberID'] ?? ''));
+    $routeID = trim((string)($body['routeID'] ?? ''));
+    $directionMode = trim((string)($body['directionMode'] ?? 'in'));
+    $clientDirection = trim((string)($body['routedirection'] ?? ''));
+    $traveldate = normalize_date_value($body['traveldate'] ?? '');
 
-    $route = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
-    if (!$route) {
-        json_response(false, '查無此可訂票國道客運路線', [], 404);
-    }
-
-    return $route;
-}
-
-function get_direction_mode(array $route, string $routedirection, string $fallback = 'in'): string
-{
-    if (in_array($fallback, ['in', 'out'], true)) return $fallback;
-
-    $start = value_to_string($route['routestart'] ?? '');
-    $finish = value_to_string($route['routefinish'] ?? '');
-
-    if ($routedirection === $start) return 'out';
-    if ($routedirection === $finish) return 'in';
-    return 'in';
-}
-
-function get_direction_keys(string $directionMode): array
-{
-    if ($directionMode === 'out') {
-        return [
-            'startKey' => 'staoutstartno',
-            'finishKey' => 'staoutfinishno',
-            'stopNoKey' => 'staoutno',
-            'fareTable' => '路線逆行方向票價表'
-        ];
-    }
-
-    return [
-        'startKey' => 'stainstartno',
-        'finishKey' => 'stainfinishno',
-        'stopNoKey' => 'stainno',
-        'fareTable' => '路線順行方向票價表'
+    $params = [
+        $action,
+        $memberID,
+        $routeID,
+        $directionMode,
+        $clientDirection,
+        $traveldate === '' ? null : $traveldate
     ];
-}
 
-function get_stops($conn, string $routeID, string $directionMode): array
-{
-    $keys = get_direction_keys($directionMode);
-    $stopNoKey = $keys['stopNoKey'];
+    $stmt = sqlsrv_query($conn, $sql, $params);
 
-    $sql = "
-        SELECT
-            staname,
-            stainno,
-            staoutno,
-            keysta
-        FROM 站點資訊
-        WHERE routeID = ?
-        ORDER BY {$stopNoKey}
-    ";
-
-    $stmt = sqlsrv_query($conn, $sql, [$routeID]);
     if ($stmt === false) {
-        json_response(false, '站點資料查詢失敗', ['errors' => sql_errors_array()], 500);
-    }
-
-    $stops = [];
-    while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
-        $no = (int)($row[$stopNoKey] ?? 0);
-        $name = value_to_string($row['staname'] ?? '');
-        if ($no <= 0 || $name === '') continue;
-
-        $stops[] = [
-            'no' => $no,
-            'name' => $name,
-            'stainno' => $row['stainno'] === null ? null : (int)$row['stainno'],
-            'staoutno' => $row['staoutno'] === null ? null : (int)$row['staoutno'],
-            'keysta' => $row['keysta'] === null ? null : (int)$row['keysta']
-        ];
-    }
-
-    return $stops;
-}
-
-function get_stop_maps(array $stops): array
-{
-    $namefinishNo = [];
-    $noToName = [];
-
-    foreach ($stops as $stop) {
-        $no = (int)$stop['no'];
-        $name = trim((string)$stop['name']);
-        if ($no <= 0 || $name === '') continue;
-        $namefinishNo[$name] = $no;
-        $noToName[$no] = $name;
-    }
-
-    return [$namefinishNo, $noToName];
-}
-
-function get_sellable_pair($conn, string $routeID, string $directionMode, int $startNo, int $finishNo): ?array
-{
-    $keys = get_direction_keys($directionMode);
-    $startKey = $keys['startKey'];
-    $finishKey = $keys['finishKey'];
-    $fareTable = $keys['fareTable'];
-
-    $sql = "
-        SELECT TOP 1
-            {$startKey} AS startNo,
-            {$finishKey} AS finishNo,
-            FBfare
-        FROM {$fareTable}
-        WHERE routeID = ?
-          AND TRY_CONVERT(int, {$startKey}) = ?
-          AND TRY_CONVERT(int, {$finishKey}) = ?
-          AND ISNULL(FBfare, 0) > 0
-    ";
-
-    $stmt = sqlsrv_query($conn, $sql, [$routeID, $startNo, $finishNo]);
-    if ($stmt === false) {
-        json_response(false, '票價區間查詢失敗', ['errors' => sql_errors_array()], 500);
+        json_response(false, 'AHPTTSbookingvalue USP 執行失敗', [
+            'errors' => sql_errors_array()
+        ], 500);
     }
 
     $row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
-    if (!$row) return null;
 
-    $fare = (int)($row['FBfare'] ?? 0);
+    if (!$row) {
+        json_response(false, 'AHPTTSbookingvalue USP 無回傳資料', [], 500);
+    }
+
+    $ok = (bool)($row['ok'] ?? false);
+    $status = (int)($row['status'] ?? ($ok ? 200 : 500));
+    $message = trim((string)($row['message'] ?? ($ok ? '資料已暫存' : '資料暫存失敗')));
+    $data = decode_data_json($row['dataJson'] ?? '{}');
+
+    if (!$ok) {
+        json_response(false, $message, $data, $status);
+    }
 
     return [
-        'startNo' => $startNo,
-        'finishNo' => $finishNo,
-        'fare' => $fare,
-        'halfFare' => (int)ceil($fare * 0.5)
+        'message' => $message,
+        'data' => $data,
+        'status' => $status
     ];
-}
-
-function get_seat_row($conn, string $routeID, string $routedirection, string $traveldate, string $schedule): ?array
-{
-    $sql = "
-        SELECT TOP 1
-            seatlimit,
-            seatordered,
-            seatremain
-        FROM 座位表
-        WHERE routeID = ?
-          AND routedirection = ?
-          AND [date] = ?
-          AND schedule = ?
-    ";
-
-    $stmt = sqlsrv_query($conn, $sql, [$routeID, $routedirection, $traveldate, $schedule]);
-    if ($stmt === false) {
-        json_response(false, '座位資料查詢失敗', ['errors' => sql_errors_array()], 500);
-    }
-
-    $row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC);
-    if (!$row) return null;
-
-    return [
-        'seatlimit' => (int)($row['seatlimit'] ?? 0),
-        'seatordered' => (int)($row['seatordered'] ?? 0),
-        'seatremain' => (int)($row['seatremain'] ?? 0)
-    ];
-}
-
-function get_segment_used($conn, string $routeID, string $routedirection, string $traveldate, string $schedule, int $selectedStart, int $selectedFinish, array $namefinishNo): int
-{
-    $sql = "
-        SELECT
-            routestain,
-            routestafinish,
-            ISNULL(fullticketvalue, 0) AS fullticketvalue,
-            ISNULL(halfticketvalue, 0) AS halfticketvalue,
-            orderstate,
-            paystate
-        FROM 訂單表
-        WHERE routeID = ?
-          AND routedirection = ?
-          AND traveldate = ?
-          AND schedule = ?
-          AND ISNULL(orderstate, '') NOT IN ('cancel', 'canceled', 'cancelled', 'deleted', 'expired')
-          AND ISNULL(paystate, '') NOT IN ('cancel', 'canceled', 'cancelled', 'refund', 'refunded', 'failed')
-    ";
-
-    $stmt = sqlsrv_query($conn, $sql, [$routeID, $routedirection, $traveldate, $schedule]);
-    if ($stmt === false) {
-        json_response(false, '訂單占用資料查詢失敗', ['errors' => sql_errors_array()], 500);
-    }
-
-    $used = 0;
-    while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
-        $startName = value_to_string($row['routestain'] ?? '');
-        $finishName = value_to_string($row['routestafinish'] ?? '');
-
-        if (!isset($namefinishNo[$startName], $namefinishNo[$finishName])) continue;
-
-        $existingStart = (int)$namefinishNo[$startName];
-        $existingFinish = (int)$namefinishNo[$finishName];
-        if ($existingStart <= 0 || $existingFinish <= $existingStart) continue;
-
-        $overlap = ($existingStart < $selectedFinish) && ($existingFinish > $selectedStart);
-        if (!$overlap) continue;
-
-        $used += max(0, (int)($row['fullticketvalue'] ?? 0) + (int)($row['halfticketvalue'] ?? 0));
-    }
-
-    return $used;
 }
 
 /* ========================================================================== */
-/* [C action：共用讀取 / 清除]                                                */
+/* [E Action 分流]                                                           */
 /* ========================================================================== */
 
 $body = read_json_body();
 $action = trim((string)($body['action'] ?? ''));
 $orderColumns = get_order_table_columns($conn);
-$tz = new DateTimeZone('Asia/Taipei');
-$today = new DateTimeImmutable('today', $tz);
+
+if ($action === '') {
+    json_response(false, '缺少 action', [], 400);
+}
+
+/* --------------------------------------------------------------------------
+   getCurrent
+   -------------------------------------------------------------------------- */
 
 if ($action === 'getCurrent') {
     $value = get_current_value($orderColumns);
+
     json_response(true, '目前訂票暫存資料讀取成功', [
         'columns' => $orderColumns,
         'value' => $value
     ]);
 }
 
+/* --------------------------------------------------------------------------
+   resetValue
+   -------------------------------------------------------------------------- */
+
 if ($action === 'resetValue') {
     unset($_SESSION[AHPTTS_VALUE_KEY]);
+
     json_response(true, '訂票暫存資料已清除', [
         'columns' => $orderColumns,
         'value' => default_order_like_value($orderColumns)
     ]);
 }
 
-/* ========================================================================== */
-/* [D saveStep2：暫存第 2 步路線、方向、日期]                                  */
-/* ========================================================================== */
+/* --------------------------------------------------------------------------
+   saveStep2：呼叫 USP
+   -------------------------------------------------------------------------- */
 
 if ($action === 'saveStep2') {
-    $memberID = trim((string)($body['memberID'] ?? ''));
-    $routeID = trim((string)($body['routeID'] ?? ''));
-    $directionMode = trim((string)($body['directionMode'] ?? 'in'));
-    $clientDirection = trim((string)($body['routedirection'] ?? ''));
-    $traveldate = trim((string)($body['traveldate'] ?? ''));
+    $result = call_usp_bookingvalue_save_step2($conn, $body);
+    $data = $result['data'];
 
-    if ($memberID === '') json_response(false, '缺少會員編號', [], 400);
-    if ($routeID === '') json_response(false, '請選擇路線', [], 400);
-    if (!in_array($directionMode, ['in', 'out'], true)) json_response(false, '方向格式錯誤', [], 400);
-    if ($traveldate === '') json_response(false, '請選擇搭乘日期', [], 400);
+    $value = $data['value'] ?? null;
 
-    $sqlMember = "
-        SELECT TOP 1
-            memberID,
-            membername,
-            membergmail,
-            memberagree
-        FROM 會員資料
-        WHERE memberID = ?
-    ";
-
-    $stmtMember = sqlsrv_query($conn, $sqlMember, [$memberID]);
-    if ($stmtMember === false) {
-        json_response(false, '會員資料查詢失敗', ['errors' => sql_errors_array()], 500);
+    if (!is_array($value)) {
+        json_response(false, 'USP 回傳第 2 步暫存格式錯誤', [
+            'raw' => $data
+        ], 500);
     }
-
-    $member = sqlsrv_fetch_array($stmtMember, SQLSRV_FETCH_ASSOC);
-    if (!$member) {
-        json_response(false, '查無會員資料，請重新登入', [], 403);
-    }
-
-    $route = get_route($conn, $routeID);
-    if (value_to_string($route['routestate'] ?? '') !== 'driving') {
-        json_response(false, '此路線目前停駛，無法訂票', [], 400);
-    }
-
-    $routeStart = value_to_string($route['routestart'] ?? '');
-    $routeFinish = value_to_string($route['routefinish'] ?? '');
-
-    $serverDirection = $directionMode === 'out' ? $routeStart : $routeFinish;
-    if ($serverDirection === '') $serverDirection = $clientDirection;
-    if ($serverDirection === '') json_response(false, '方向資料無法建立', [], 400);
-
-    try {
-        $travelDateObj = new DateTimeImmutable($traveldate, $tz);
-    } catch (Throwable $e) {
-        json_response(false, '搭乘日期格式錯誤', [], 400);
-    }
-
-    $diffDays = (int)$today->diff($travelDateObj)->format('%r%a');
-    if ($diffDays < 3 || $diffDays > 33) {
-        json_response(false, '搭乘日期僅可選擇今天後第 3 天至第 33 天', [], 400);
-    }
-
-    $sqlDate = "
-        SELECT TOP 1
-            [date],
-            [depday]
-        FROM 年份日期表
-        WHERE [date] = ?
-    ";
-
-    $stmtDate = sqlsrv_query($conn, $sqlDate, [$travelDateObj->format('Y-m-d')]);
-    if ($stmtDate === false) {
-        json_response(false, '日期資料查詢失敗', ['errors' => sql_errors_array()], 500);
-    }
-
-    $dateRow = sqlsrv_fetch_array($stmtDate, SQLSRV_FETCH_ASSOC);
-    if (!$dateRow) json_response(false, '查無此日期資料', [], 404);
-
-    $depday = value_to_string($dateRow['depday'] ?? '');
-
-    $sqlSeat = "
-        SELECT TOP 1
-            routeID,
-            routedirection,
-            [date],
-            schedule,
-            seatlimit,
-            seatremain
-        FROM 座位表
-        WHERE routeID = ?
-          AND routedirection = ?
-          AND [date] = ?
-          AND seatlimit > 0
-        ORDER BY schedule
-    ";
-
-    $stmtSeat = sqlsrv_query($conn, $sqlSeat, [$routeID, $serverDirection, $travelDateObj->format('Y-m-d')]);
-    if ($stmtSeat === false) {
-        json_response(false, '座位資料查詢失敗', ['errors' => sql_errors_array()], 500);
-    }
-
-    $seat = sqlsrv_fetch_array($stmtSeat, SQLSRV_FETCH_ASSOC);
-    if (!$seat) {
-        json_response(false, '此路線方向於指定日期尚無可訂班次', [], 400);
-    }
-
-    $value = get_current_value($orderColumns);
-
-    $value['memberID'] = $memberID;
-    $value['orderdate'] = $today->format('Y-m-d');
-    $value['traveldate'] = $travelDateObj->format('Y-m-d');
-    $value['routeID'] = $routeID;
-    $value['routedirection'] = $serverDirection;
-
-    $value['schedule'] = '';
-    $value['routestain'] = '';
-    $value['routestafinish'] = '';
-    $value['fullticketvalue'] = 0;
-    $value['halfticketvalue'] = 0;
-    $value['orderprice'] = 0;
-    $value['orderstate'] = 'draft';
-    $value['paystate'] = 'notpaying';
-
-    $value['_flow'] = [
-        'currentStep' => 2,
-        'directionMode' => $directionMode,
-        'depday' => $depday,
-        'routeName' => value_to_string($route['routename'] ?? ''),
-        'routeStart' => $routeStart,
-        'routeFinish' => $routeFinish,
-        'memberName' => value_to_string($member['membername'] ?? ''),
-        'memberGmail' => value_to_string($member['membergmail'] ?? ''),
-        'updatedtime' => (new DateTimeImmutable('now', $tz))->format('Y-m-d H:i:s')
-    ];
 
     save_current_value($value);
 
-    json_response(true, '第 2 步資料已暫存', [
+    json_response(true, $result['message'], [
         'columns' => $orderColumns,
         'value' => $value,
-        'saved' => [
-            'memberID' => $value['memberID'],
-            'orderdate' => $value['orderdate'],
-            'traveldate' => $value['traveldate'],
-            'routeID' => $value['routeID'],
-            'routedirection' => $value['routedirection'],
-            'directionMode' => $value['_flow']['directionMode'],
-            'depday' => $value['_flow']['depday'],
-            'routeName' => $value['_flow']['routeName'],
-            'routeStart' => $value['_flow']['routeStart'],
-            'routeFinish' => $value['_flow']['routeFinish'],
-            'orderstate' => $value['orderstate'],
-            'paystate' => $value['paystate']
-        ]
+        'saved' => $data['saved'] ?? $value
     ]);
 }
 
-/* ========================================================================== */
-/* [E saveStep3：暫存第 3 步起訖站與時刻]                                      */
-/* ========================================================================== */
+/* --------------------------------------------------------------------------
+   saveStep3：暫存起訖站與時刻
+   -------------------------------------------------------------------------- */
 
 if ($action === 'saveStep3') {
     $value = get_current_value($orderColumns);
@@ -609,80 +358,47 @@ if ($action === 'saveStep3') {
     $routeID = trim((string)($value['routeID'] ?? ''));
     $routedirection = trim((string)($value['routedirection'] ?? ''));
     $traveldate = trim((string)($value['traveldate'] ?? ''));
-    $directionMode = trim((string)($value['_flow']['directionMode'] ?? ''));
-
-    $startNo = (int)($body['startNo'] ?? ($body['startNo'] ?? 0));
-    $finishNo = (int)($body['finishNo'] ?? ($body['finishNo'] ?? 0));
-    $schedule = normalize_time((string)($body['schedule'] ?? ''));
 
     if ($memberID === '' || $routeID === '' || $routedirection === '' || $traveldate === '') {
         json_response(false, '尚未完成第 2 步資料，請先選擇路線、方向與日期', [], 400);
     }
 
+    $startNo = (int)($body['startNo'] ?? $body['fromNo'] ?? 0);
+    $finishNo = (int)($body['finishNo'] ?? $body['toNo'] ?? 0);
+    $routestain = trim((string)($body['routestain'] ?? ''));
+    $routestafinish = trim((string)($body['routestafinish'] ?? ''));
+    $schedule = normalize_time_value($body['schedule'] ?? '');
+
     if ($startNo <= 0 || $finishNo <= $startNo) {
-        json_response(false, '請選擇正確的起訖站點', [], 400);
+        json_response(false, '起訖站點格式錯誤', [], 400);
+    }
+
+    if ($routestain === '' || $routestafinish === '') {
+        json_response(false, '請選擇起訖站點', [], 400);
     }
 
     if ($schedule === '') {
-        json_response(false, '請選擇時刻', [], 400);
+        json_response(false, '請選擇可預訂時刻', [], 400);
     }
 
-    $route = get_route($conn, $routeID);
-    if (value_to_string($route['routestate'] ?? '') !== 'driving') {
-        json_response(false, '此路線目前停駛，無法訂票', [], 400);
-    }
-
-    $directionMode = get_direction_mode($route, $routedirection, $directionMode);
-    $stops = get_stops($conn, $routeID, $directionMode);
-    [$namefinishNo, $noToName] = get_stop_maps($stops);
-
-    if (!isset($noToName[$startNo], $noToName[$finishNo])) {
-        json_response(false, '起訖站點不存在', [], 400);
-    }
-
-    $pair = get_sellable_pair($conn, $routeID, $directionMode, $startNo, $finishNo);
-    if (!$pair) {
-        json_response(false, '此起訖站點區間未開放售票', [], 400);
-    }
-
-    $seat = get_seat_row($conn, $routeID, $routedirection, $traveldate, $schedule);
-    if (!$seat) {
-        json_response(false, '此時刻尚無座位資料', [], 400);
-    }
-
-    $seatlimit = (int)$seat['seatlimit'];
-    $segmentUsed = get_segment_used($conn, $routeID, $routedirection, $traveldate, $schedule, $startNo, $finishNo, $namefinishNo);
-    $segmentRemain = max(0, $seatlimit - $segmentUsed);
-
-    if ($seatlimit <= 0) {
-        json_response(false, '此班次未開放訂票', [], 400);
-    }
-
-    if ($segmentRemain <= 0) {
-        json_response(false, '此區間座位已滿，請選擇其他時刻或區間', [], 400);
-    }
-
+    $value['routestain'] = $routestain;
+    $value['routestafinish'] = $routestafinish;
     $value['schedule'] = $schedule;
-    $value['routestain'] = $noToName[$startNo];
-    $value['routestafinish'] = $noToName[$finishNo];
+
     $value['fullticketvalue'] = 0;
     $value['halfticketvalue'] = 0;
     $value['orderprice'] = 0;
     $value['orderstate'] = 'draft';
     $value['paystate'] = 'notpaying';
 
-    $value['_flow'] = array_merge(is_array($value['_flow'] ?? null) ? $value['_flow'] : [], [
-        'currentStep' => 3,
-        'directionMode' => $directionMode,
-        'startNo' => $startNo,
-        'finishNo' => $finishNo,
-        'fromName' => $noToName[$startNo],
-        'toName' => $noToName[$finishNo],
-        'fare' => (int)$pair['fare'],
-        'halfFare' => (int)$pair['halfFare'],
-        'segmentRemain' => $segmentRemain,
-        'updatedtime' => (new DateTimeImmutable('now', $tz))->format('Y-m-d H:i:s')
-    ]);
+    if (!isset($value['_flow']) || !is_array($value['_flow'])) {
+        $value['_flow'] = [];
+    }
+
+    $value['_flow']['currentStep'] = 3;
+    $value['_flow']['startNo'] = $startNo;
+    $value['_flow']['finishNo'] = $finishNo;
+    $value['_flow']['updatedtime'] = date('Y-m-d H:i:s');
 
     save_current_value($value);
 
@@ -690,131 +406,94 @@ if ($action === 'saveStep3') {
         'columns' => $orderColumns,
         'value' => $value,
         'saved' => [
-            'routeID' => $value['routeID'],
-            'routedirection' => $value['routedirection'],
-            'traveldate' => $value['traveldate'],
-            'routestain' => $value['routestain'],
-            'routestafinish' => $value['routestafinish'],
-            'schedule' => $value['schedule'],
+            'memberID' => $memberID,
+            'routeID' => $routeID,
+            'routedirection' => $routedirection,
+            'traveldate' => $traveldate,
+            'routestain' => $routestain,
+            'routestafinish' => $routestafinish,
             'startNo' => $startNo,
             'finishNo' => $finishNo,
-            'fare' => (int)$pair['fare'],
-            'halfFare' => (int)$pair['halfFare'],
-            'segmentRemain' => $segmentRemain
+            'schedule' => $schedule
         ]
     ]);
 }
 
-/* ========================================================================== */
-/* [F saveStep4：暫存第 4 步票種、票數與金額]                                  */
-/* ========================================================================== */
+/* --------------------------------------------------------------------------
+   saveStep4：暫存票種票數與金額
+   -------------------------------------------------------------------------- */
 
 if ($action === 'saveStep4') {
     $value = get_current_value($orderColumns);
 
-    $memberID = trim((string)($body['memberID'] ?? ''));
+    $memberID = trim((string)($value['memberID'] ?? ''));
     $routeID = trim((string)($value['routeID'] ?? ''));
     $routedirection = trim((string)($value['routedirection'] ?? ''));
     $traveldate = trim((string)($value['traveldate'] ?? ''));
-    $schedule = normalize_time((string)($value['schedule'] ?? ''));
-    $startNo = (int)($value['_flow']['startNo'] ?? 0);
-    $finishNo = (int)($value['_flow']['finishNo'] ?? 0);
+    $routestain = trim((string)($value['routestain'] ?? ''));
+    $routestafinish = trim((string)($value['routestafinish'] ?? ''));
+    $schedule = trim((string)($value['schedule'] ?? ''));
 
-    $fullCount = (int)($body['fullticketvalue'] ?? 0);
-    $halfCount = (int)($body['halfticketvalue'] ?? 0);
-    $clientFullFare = (int)($body['fullticketfare'] ?? 0);
-    $clientHalfFare = (int)($body['halfticketfare'] ?? 0);
-
-    if ($memberID === '' || $memberID !== trim((string)($value['memberID'] ?? ''))) {
-        json_response(false, '會員身分錯誤，請重新登入', [], 403);
-    }
-
-    if ($routeID === '' || $routedirection === '' || $traveldate === '' || $schedule === '' || $startNo <= 0 || $finishNo <= $startNo) {
+    if (
+        $memberID === '' ||
+        $routeID === '' ||
+        $routedirection === '' ||
+        $traveldate === '' ||
+        $routestain === '' ||
+        $routestafinish === '' ||
+        $schedule === ''
+    ) {
         json_response(false, '尚未完成第 3 步資料，請先選擇起訖站點與時刻', [], 400);
     }
 
-    $totalCount = $fullCount + $halfCount;
-    if ($fullCount < 0 || $halfCount < 0) {
+    $fullticketvalue = (int)($body['fullticketvalue'] ?? 0);
+    $halfticketvalue = (int)($body['halfticketvalue'] ?? 0);
+    $fullticketfare = (int)($body['fullticketfare'] ?? 0);
+    $halfticketfare = (int)($body['halfticketfare'] ?? 0);
+    $orderprice = (int)($body['orderprice'] ?? 0);
+
+    $tickettotalvalue = $fullticketvalue + $halfticketvalue;
+
+    if ($fullticketvalue < 0 || $halfticketvalue < 0) {
         json_response(false, '票數不可小於 0', [], 400);
     }
 
-    if ($totalCount < 1) {
+    if ($tickettotalvalue < 1) {
         json_response(false, '全票與半票合計至少需選擇 1 張', [], 400);
     }
 
-    if ($totalCount > 6) {
-        json_response(false, '全票與半票合計最多只能選擇 6 張', [], 400);
+    if ($tickettotalvalue > 6) {
+        json_response(false, '每筆訂單最多只能購買 6 張票', [], 400);
     }
 
-    $route = get_route($conn, $routeID);
-    if (value_to_string($route['routestate'] ?? '') !== 'driving') {
-        json_response(false, '此路線目前停駛，無法訂票', [], 400);
+    if ($fullticketfare < 0 || $halfticketfare < 0 || $orderprice <= 0) {
+        json_response(false, '票價或總金額格式錯誤', [], 400);
     }
 
-    $directionMode = trim((string)($value['_flow']['directionMode'] ?? ''));
-    $directionMode = get_direction_mode($route, $routedirection, $directionMode);
+    $serverOrderPrice = ($fullticketvalue * $fullticketfare) + ($halfticketvalue * $halfticketfare);
 
-    $farePair = get_sellable_pair($conn, $routeID, $directionMode, $startNo, $finishNo);
-    if (!$farePair) {
-        json_response(false, '查無此區間票價', [], 400);
-    }
-
-    $serverFullFare = (int)$farePair['fare'];
-    $serverHalfFare = (int)ceil($serverFullFare * 0.5);
-
-    if ($clientFullFare > 0 && $clientFullFare !== $serverFullFare) {
-        json_response(false, '全票票價與系統資料不一致，請重新整理頁面', [], 400);
-    }
-
-    if ($clientHalfFare > 0 && $clientHalfFare !== $serverHalfFare) {
-        json_response(false, '半票票價與系統資料不一致，請重新整理頁面', [], 400);
-    }
-
-    $stops = get_stops($conn, $routeID, $directionMode);
-    [$namefinishNo, $noToName] = get_stop_maps($stops);
-
-    if (!isset($noToName[$startNo], $noToName[$finishNo])) {
-        json_response(false, '起訖站點不存在', [], 400);
-    }
-
-    $seat = get_seat_row($conn, $routeID, $routedirection, $traveldate, $schedule);
-    if (!$seat) {
-        json_response(false, '此時刻尚無座位資料', [], 400);
-    }
-
-    $seatlimit = (int)$seat['seatlimit'];
-    if ($seatlimit <= 0) {
-        json_response(false, '此班次未開放訂票', [], 400);
-    }
-
-    $segmentUsed = get_segment_used($conn, $routeID, $routedirection, $traveldate, $schedule, $startNo, $finishNo, $namefinishNo);
-    $segmentRemain = max(0, $seatlimit - $segmentUsed);
-
-    if ($segmentRemain < $totalCount) {
-        json_response(false, '此區間剩餘座位不足，請調整票數或重新選擇時刻', [
-            'segmentRemain' => $segmentRemain,
-            'totalCount' => $totalCount
+    if ($serverOrderPrice !== $orderprice) {
+        json_response(false, '總金額驗算失敗，請重新選擇票數', [
+            'serverOrderPrice' => $serverOrderPrice,
+            'clientOrderPrice' => $orderprice
         ], 400);
     }
 
-    $totalPrice = ($fullCount * $serverFullFare) + ($halfCount * $serverHalfFare);
-
-    $value['fullticketvalue'] = $fullCount;
-    $value['halfticketvalue'] = $halfCount;
-    $value['orderprice'] = $totalPrice;
+    $value['fullticketvalue'] = $fullticketvalue;
+    $value['halfticketvalue'] = $halfticketvalue;
+    $value['orderprice'] = $serverOrderPrice;
     $value['orderstate'] = 'draft';
     $value['paystate'] = 'notpaying';
 
-    $value['_flow'] = array_merge(is_array($value['_flow'] ?? null) ? $value['_flow'] : [], [
-        'currentStep' => 4,
-        'directionMode' => $directionMode,
-        'fullticketfare' => $serverFullFare,
-        'halfticketfare' => $serverHalfFare,
-        'tickettotalvalue' => $totalCount,
-        'tickettotalprice' => $totalPrice,
-        'segmentRemain' => $segmentRemain,
-        'updatedtime' => (new DateTimeImmutable('now', $tz))->format('Y-m-d H:i:s')
-    ]);
+    if (!isset($value['_flow']) || !is_array($value['_flow'])) {
+        $value['_flow'] = [];
+    }
+
+    $value['_flow']['currentStep'] = 4;
+    $value['_flow']['fullticketfare'] = $fullticketfare;
+    $value['_flow']['halfticketfare'] = $halfticketfare;
+    $value['_flow']['tickettotalvalue'] = $tickettotalvalue;
+    $value['_flow']['updatedtime'] = date('Y-m-d H:i:s');
 
     save_current_value($value);
 
@@ -822,23 +501,16 @@ if ($action === 'saveStep4') {
         'columns' => $orderColumns,
         'value' => $value,
         'saved' => [
-            'memberID' => $value['memberID'],
-            'routeID' => $value['routeID'],
-            'routedirection' => $value['routedirection'],
-            'traveldate' => $value['traveldate'],
-            'schedule' => $value['schedule'],
-            'routestain' => $value['routestain'],
-            'routestafinish' => $value['routestafinish'],
-            'fullticketvalue' => $fullCount,
-            'halfticketvalue' => $halfCount,
-            'fullticketfare' => $serverFullFare,
-            'halfticketfare' => $serverHalfFare,
-            'tickettotalvalue' => $totalCount,
-            'tickettotalprice' => $totalPrice,
-            'orderprice' => $totalPrice,
-            'segmentRemain' => $segmentRemain
+            'memberID' => $memberID,
+            'fullticketvalue' => $fullticketvalue,
+            'halfticketvalue' => $halfticketvalue,
+            'fullticketfare' => $fullticketfare,
+            'halfticketfare' => $halfticketfare,
+            'tickettotalvalue' => $tickettotalvalue,
+            'orderprice' => $serverOrderPrice
         ]
     ]);
 }
 
 json_response(false, '不支援的 action', [], 400);
+?>

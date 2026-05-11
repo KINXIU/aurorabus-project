@@ -7,6 +7,8 @@
 2) 呼叫 AHPTTBPresult.php?action=getPaymentResult
 3) 查詢訂單表、付款資料表、付款驗證token
 4) 三表皆成功則顯示成功，否則顯示失敗
+5) 圖片下方只保留一個付款結果文字
+6) 回首頁使用 AHPTTSstate.replace，不保留第 7 步瀏覽器歷史紀錄
 ========================================================================== */
 
 "use strict";
@@ -76,6 +78,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     if (!href) return;
 
     try {
+      if (typeof window.AHPTTSstate?.href === "function") {
+        await window.AHPTTSstate.href(href);
+        return;
+      }
+
       if (typeof window.AuroraBusState?.href === "function") {
         await window.AuroraBusState.href(href);
         return;
@@ -85,6 +92,27 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     location.href = href;
+  }
+
+  async function goReplace(target) {
+    const href = String(target || "").trim();
+    if (!href) return;
+
+    try {
+      if (typeof window.AHPTTSstate?.replace === "function") {
+        await window.AHPTTSstate.replace(href);
+        return;
+      }
+
+      if (typeof window.AuroraBusState?.replace === "function") {
+        await window.AuroraBusState.replace(href);
+        return;
+      }
+    } catch (err) {
+      console.error("AHPTTBPresult replace failed:", err);
+    }
+
+    location.replace(href);
   }
 
   async function fetchJSON(url, payload) {
@@ -119,18 +147,19 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function renderResult() {
-    if (!summaryBoxEl || !statusTitleEl) return;
+    if (!summaryBoxEl) return;
 
     const r = state.result || {};
     const isSuccess = r.finalResult === "success";
 
-    statusTitleEl.classList.remove("is-success", "is-failed");
-    statusTitleEl.classList.add(isSuccess ? "is-success" : "is-failed");
-    statusTitleEl.textContent = isSuccess ? "付款成功" : "付款失敗";
+    if (statusTitleEl) {
+      statusTitleEl.classList.remove("is-success", "is-failed");
+      statusTitleEl.textContent = "付款結果";
+    }
 
     if (resultImageEl) {
-        resultImageEl.src = isSuccess ? OK_IMAGE : ERROR_IMAGE;
-        resultImageEl.alt = isSuccess ? "付款成功" : "付款失敗";
+      resultImageEl.src = isSuccess ? OK_IMAGE : ERROR_IMAGE;
+      resultImageEl.alt = isSuccess ? "付款成功" : "付款失敗";
     }
 
     const statusClass = isSuccess
@@ -154,19 +183,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       <div>全票：${Number(r.fullticketvalue || 0)} 張</div>
       <div>半票：${Number(r.halfticketvalue || 0)} 張</div>
       <div>總金額：<span class="AHPTTSBPresult-money">${Number(r.orderprice || 0)}</span> 元</div>
-      <hr>
-      <div>訂單狀態：${r.orderstate || "未確認"} / ${r.orderPayState || "未確認"}</div>
-      <div>付款狀態：${r.paymentPayState || "未確認"} / ${r.paymentVerifiedResult || "未確認"}</div>
-      <div>驗證狀態：${r.tokenstate || "未確認"} / ${r.tokenVerifiedResult || "未確認"}</div>
-      ${r.failreason ? `<div>失敗原因：${r.failreason}</div>` : ""}
+      ${r.failreason ? `<hr><div>失敗原因：${r.failreason}</div>` : ""}
     `;
 
-    setMessage(
-      isSuccess
-        ? "三表狀態皆成功，付款流程完成"
-        : "付款流程未通過三表成功檢查，請確認付款狀態",
-      isSuccess ? "success" : "error"
-    );
+    setMessage("");
   }
 
   async function loadResult() {
@@ -213,7 +233,7 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   if (homeBtn) {
     homeBtn.addEventListener("click", () => {
-      goHref(homeHref);
+      goReplace(homeHref);
     });
   }
 
@@ -224,7 +244,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     setMessage(err.message || "付款結果載入失敗");
 
     if (statusTitleEl) {
-      statusTitleEl.textContent = "付款結果載入失敗";
+      statusTitleEl.textContent = "付款結果";
+      statusTitleEl.classList.remove("is-success");
       statusTitleEl.classList.add("is-failed");
     }
 
@@ -234,7 +255,9 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 
     if (summaryBoxEl) {
-      summaryBoxEl.innerHTML = "付款結果載入失敗，請稍後再查詢";
+      summaryBoxEl.innerHTML = `
+        <div class="AHPTTSBPresult-failed">付款結果載入失敗</div>
+      `;
     }
   }
 });

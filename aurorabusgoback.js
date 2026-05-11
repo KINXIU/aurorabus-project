@@ -6,10 +6,14 @@
    2. Home 瀏覽器 Back 離站
    3. Auth 頁返回 parent
    4. Login 內部註冊 / 忘記密碼 replace 導頁
+   5. AHPTTS 第 1 步瀏覽器 Back 直接回 aurorabus.html
+
    原則：
    1. goback / state / menu 彼此獨立
    2. goback 自己負責呼叫 Logo Loading
    3. 不透過 menu 代管 goback
+   4. AHPTTS 頁面返回 parent 前先標記 internal navigation，避免被流程未完成提示擋住
+   5. 第 6～7 步不做 payment history guard，避免瀏覽器上一頁被吃掉
    ========================================================================== */
 
 "use strict";
@@ -33,9 +37,46 @@
   function isAuth() {
     const p = pageName();
 
-    return p === "login" ||
+    return (
+      p === "login" ||
       p === "loginregister" ||
-      p === "loginforgetpassword";
+      p === "loginforgetpassword"
+    );
+  }
+
+  function isAHPTTSPage() {
+    const body = document.body;
+
+    if (!body) return false;
+
+    if (location.pathname.toLowerCase().includes("/ahptts/")) {
+      return true;
+    }
+
+    return Array.from(body.classList || []).some((cls) => {
+      return String(cls || "").startsWith("AHPTTS");
+    });
+  }
+
+  function isAHPTTSRootPage() {
+    const body = document.body;
+    const path = location.pathname.toLowerCase();
+    const page = pageName();
+
+    return (
+      path.endsWith("/ahptts/ahptts.html") ||
+      path.endsWith("/ahptts.html") ||
+      page === "ahptts" ||
+      body?.classList?.contains("AHPTTSpage")
+    );
+  }
+
+  function markAHPTTSInternalNavigation() {
+    if (!isAHPTTSPage()) return;
+
+    try {
+      window.AHPTTSstate?.setInternalNavigation?.(true, 8000);
+    } catch {}
   }
 
   function rawParentHref() {
@@ -62,6 +103,8 @@
     const target = String(url || "").trim();
 
     if (!target) return;
+
+    markAHPTTSInternalNavigation();
 
     if (window.AuroraBusLogoAnimation?.replace) {
       await window.AuroraBusLogoAnimation.replace(target);
@@ -91,9 +134,7 @@
 
   function leaveToGoogleReplace() {
     try {
-      if (S()) {
-        S().resetState();
-      }
+      S().resetState?.();
     } catch {}
 
     try {
@@ -128,6 +169,7 @@
       }
 
       gobackBtn.removeAttribute("onclick");
+      markAHPTTSInternalNavigation();
 
       if (isAuth()) {
         goParentReplace();
@@ -140,11 +182,13 @@
       }
 
       const parent = absUrl(rawParentHref());
+
       if (parent) {
         auroraReplace(parent);
       } else {
         goHomeReplace();
       }
+
       return false;
     }, true);
   }
@@ -173,7 +217,6 @@
         if (!href) return;
 
         e.preventDefault();
-
         auroraReplace(absUrl(href));
       });
     };
@@ -193,8 +236,17 @@
 
     const installHomeGuard = () => {
       try {
-        history.replaceState({ aurora: "home-root" }, "", location.href);
-        history.pushState({ aurora: "home-guard", t: Date.now() }, "", location.href);
+        history.replaceState(
+          { aurora: "home-root", t: Date.now() },
+          "",
+          location.href
+        );
+
+        history.pushState(
+          { aurora: "home-guard", t: Date.now() },
+          "",
+          location.href
+        );
       } catch {}
     };
 
@@ -230,8 +282,17 @@
 
         if (st && st.aurora === "auth-guard") return;
 
-        history.replaceState({ aurora: "auth-root" }, "", location.href);
-        history.pushState({ aurora: "auth-guard" }, "", location.href);
+        history.replaceState(
+          { aurora: "auth-root", t: Date.now() },
+          "",
+          location.href
+        );
+
+        history.pushState(
+          { aurora: "auth-guard", t: Date.now() },
+          "",
+          location.href
+        );
       } catch {}
     };
 
@@ -250,6 +311,63 @@
       if (st && st.aurora === "auth-root") {
         lock = true;
         goParentReplace();
+      }
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     [E] AHPTTS 第 1 步：瀏覽器 Back 直接回 aurorabus.html
+     ------------------------------------------------------------------------
+     情境：
+     - 第 7 步 replace 回 AHPTTS.html
+     - history 內可能仍殘留舊訂單第 3～5 步
+     - 使用者在 AHPTTS.html 按瀏覽器上一頁時，不回舊流程
+     - 直接回 aurorabus.html
+     ------------------------------------------------------------------------ */
+
+  if (isAHPTTSRootPage()) {
+    let lock = false;
+
+    const installAHPTTSRootGuard = () => {
+      try {
+        const st = history.state || null;
+
+        if (st && st.aurora === "ahptts-root-guard") return;
+
+        history.replaceState(
+          { aurora: "ahptts-root-base", t: Date.now() },
+          "",
+          location.href
+        );
+
+        history.pushState(
+          { aurora: "ahptts-root-guard", t: Date.now() },
+          "",
+          location.href
+        );
+      } catch {}
+    };
+
+    document.addEventListener("DOMContentLoaded", installAHPTTSRootGuard);
+
+    window.addEventListener("pageshow", () => {
+      lock = false;
+      installAHPTTSRootGuard();
+    });
+
+    window.addEventListener("popstate", () => {
+      if (lock) return;
+
+      const st = history.state || null;
+
+      if (st && st.aurora === "ahptts-root-base") {
+        lock = true;
+
+        try {
+          window.AHPTTSstate?.setInternalNavigation?.(true, 8000);
+        } catch {}
+
+        goHomeReplace();
       }
     });
   }

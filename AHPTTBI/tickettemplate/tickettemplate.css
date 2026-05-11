@@ -1,0 +1,273 @@
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：tickettemplate.css
+用途：tickettemplate.html 票據模板樣式
+========================================================================== */
+
+.tickettemplatepage .tickettemplate-main {
+  padding: 18px 24px 52px;
+  position: relative;
+}
+
+.tickettemplatepage .tickettemplate-wrap {
+  width: min(980px, 94%);
+  margin: 0 auto;
+}
+
+.tickettemplatepage .tickettemplate-page-header {
+  text-align: center;
+  margin: 8px 0 16px;
+}
+
+.tickettemplatepage .tickettemplate-page-title {
+  margin: 0;
+  color: blue;
+  font-size: 50px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.tickettemplatepage .tickettemplate-actionbar {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.tickettemplatepage .tickettemplate-action-btn {
+  min-width: 180px;
+  height: 56px;
+  border: 2px solid rgba(255,255,255,.85);
+  border-radius: 14px;
+  color: blue;
+  background: rgba(180,160,255,.65);
+  font-size: 25px;
+  font-weight: 600;
+  box-shadow: 0 10px 18px rgba(0,0,0,.18);
+  cursor: pointer;
+}
+
+.tickettemplatepage .tickettemplate-action-btn--secondary {
+  background: rgba(230,230,230,.78);
+}
+
+.tickettemplatepage .tickettemplate-message {
+  min-height: 32px;
+  margin: 8px 0 16px;
+  color: brown;
+  font-size: 25px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.tickettemplatepage .tickettemplate-message.is-success {
+  color: green;
+}
+
+/* ==========================================================================
+   票據主體
+   ========================================================================== */
+
+.tickettemplatepage .tickettemplate-ticket {
+  --ticket-logo-bg: url("../../輔助檔案/html圖片素材/auroralogo.png");
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: rgba(255, 252, 218, .96);
+  border: 4px solid gold;
+  border-radius: 22px;
+  padding: 30px 36px 28px;
+  box-shadow: 0 16px 34px rgba(0,0,0,.24);
+  color: black;
+}
+
+.tickettemplatepage .tickettemplate-watermark {
+  position: absolute;
+  inset: -260px;
+  z-index: -1;
+  opacity: .08;
+  transform: rotate(-30deg);
+  transform-origin: center;
+  background-image: var(--ticket-logo-bg);
+  background-repeat: repeat;
+  background-size: var(--ticket-bg-size, 192px 192px);
+  background-position: 0 0;
+  pointer-events: none;
+}
+
+.tickettemplatepage .tickettemplate-ticket-header {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding-bottom: 18px;
+  border-bottom: 2px solid rgba(0,0,0,.15);
+}
+
+.tickettemplatepage .tickettemplate-logo {
+  width: 12.5%;
+  min-width: 90px;
+  max-width: 140px;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+
+.tickettemplatepage .tickettemplate-ticket-title {
+  margin: 0;
+  color: blue;
+  font-size: 45px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.tickettemplatepage .tickettemplate-ticket-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 34px;
+  padding: 26px 0;
+}
+
+.tickettemplatepage .tickettemplate-ticket-row {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  align-items: center;
+  gap: 14px;
+  min-height: 54px;
+  line-height: 1.45;
+}
+
+.tickettemplatepage .tickettemplate-ticket-row--wide {
+  grid-column: 1 / -1;
+  grid-template-columns: 160px 1fr;
+}
+
+.tickettemplatepage .tickettemplate-label {
+  color: blue;
+  font-size: 36px;
+  font-weight: 600;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.tickettemplatepage .tickettemplate-value {
+  color: black;
+  font-size: 30px;
+  font-weight: 400;
+  word-break: break-word;
+  text-align: left;
+}
+
+.tickettemplatepage .tickettemplate-money {
+  color: blue;
+  font-size: 36px;
+  font-weight: 600;
+}
+
+.tickettemplatepage .tickettemplate-ticket-footer {
+  border-top: 2px solid rgba(0,0,0,.15);
+  padding-top: 18px;
+  text-align: center;
+}
+
+.tickettemplatepage .tickettemplate-completed-note {
+  margin: 0 auto 14px;
+  width: fit-content;
+  padding: 10px 20px;
+  border-radius: 999px;
+  color: white;
+  background: brown;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.tickettemplatepage .tickettemplate-completed-note.is-hidden {
+  display: none !important;
+}
+
+.tickettemplatepage .tickettemplate-footer-text {
+  color: purple;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+/* ==========================================================================
+   PDF / Print
+   ========================================================================== */
+
+@media print {
+  .no-print,
+  #aurorabus-menu-root {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+  }
+
+  .tickettemplatepage .tickettemplate-main {
+    padding: 0 !important;
+  }
+
+  .tickettemplatepage .tickettemplate-wrap {
+    width: 100% !important;
+  }
+
+  .tickettemplatepage .tickettemplate-ticket {
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+}
+
+@media (max-width: 820px) {
+  .tickettemplatepage .tickettemplate-main {
+    padding: 14px 14px 42px;
+  }
+
+  .tickettemplatepage .tickettemplate-page-title {
+    font-size: 36px;
+  }
+
+  .tickettemplatepage .tickettemplate-actionbar {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .tickettemplatepage .tickettemplate-action-btn {
+    width: 100%;
+  }
+
+  .tickettemplatepage .tickettemplate-ticket {
+    padding: 24px 20px;
+  }
+
+  .tickettemplatepage .tickettemplate-logo {
+    width: 24%;
+    min-width: 90px;
+    max-width: 130px;
+  }
+
+  .tickettemplatepage .tickettemplate-ticket-title {
+    font-size: 36px;
+  }
+
+  .tickettemplatepage .tickettemplate-ticket-body {
+    grid-template-columns: 1fr;
+  }
+
+  .tickettemplatepage .tickettemplate-ticket-row,
+  .tickettemplatepage .tickettemplate-ticket-row--wide {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .tickettemplatepage .tickettemplate-label {
+    font-size: 30px;
+    text-align: center;
+  }
+
+  .tickettemplatepage .tickettemplate-value {
+    font-size: 25px;
+    text-align: center;
+  }
+}

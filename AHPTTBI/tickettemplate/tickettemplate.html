@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運電子票據預覽</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="tickettemplate.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+
+  <script src="tickettemplate.js" defer></script>
+</head>
+
+<body
+  class="tickettemplatepage"
+  data-root="../../"
+  data-parent-href="../AHPTTBI.html">
+
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：tickettemplate.html
+頁面層級：第三級頁面
+所屬系統：AHPTTBI 訂票查詢 / 票據模板
+頁面用途：依 URL orderID 顯示票據，並提供 PDF 下載
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root" class="no-print"></div>
+
+    <main class="tickettemplate-main">
+      <section class="tickettemplate-wrap" aria-labelledby="tickettemplateTitle">
+
+        <header class="tickettemplate-page-header no-print">
+          <h1 id="tickettemplateTitle" class="tickettemplate-page-title">
+            阿偌亞客運電子票據預覽
+          </h1>
+        </header>
+
+        <section class="tickettemplate-actionbar no-print" aria-label="票據操作">
+          <button id="tickettemplateDownloadBtn" class="tickettemplate-action-btn" type="button">
+            下載票據 PDF
+          </button>
+
+          <button id="tickettemplateBackBtn" class="tickettemplate-action-btn tickettemplate-action-btn--secondary" type="button">
+            回訂票查詢
+          </button>
+        </section>
+
+        <div id="tickettemplateMessage" class="tickettemplate-message no-print" aria-live="polite">
+          票據資料載入中...
+        </div>
+
+        <article id="tickettemplateTicket" class="tickettemplate-ticket" aria-label="電子票據">
+          <div class="tickettemplate-watermark" aria-hidden="true"></div>
+
+          <header class="tickettemplate-ticket-header">
+            <img
+              id="tickettemplateLogo"
+              class="tickettemplate-logo"
+              src="../../輔助檔案/html圖片素材/auroralogo.png"
+              alt="阿偌亞客運"
+              onerror="this.onerror=null;this.src='../../輔助檔案/html圖片素材/auroralogo.png';">
+
+            <h2 class="tickettemplate-ticket-title">國道客運電子票據預覽</h2>
+          </header>
+
+          <section class="tickettemplate-ticket-body">
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">訂單編號</span>
+              <span id="tickettemplateOrderID" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">會員姓名</span>
+              <span id="tickettemplateMemberName" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row tickettemplate-ticket-row--wide">
+              <span class="tickettemplate-label">付款編號</span>
+              <span id="tickettemplatePaymentID" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">訂單日期</span>
+              <span id="tickettemplateOrderDate" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">搭乘日期</span>
+              <span id="tickettemplateTravelDate" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row tickettemplate-ticket-row--wide">
+              <span class="tickettemplate-label">路線</span>
+              <span id="tickettemplateRoute" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">時刻</span>
+              <span id="tickettemplateSchedule" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">方向</span>
+              <span id="tickettemplateDirection" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row tickettemplate-ticket-row--wide">
+              <span class="tickettemplate-label">起訖站</span>
+              <span id="tickettemplateStation" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">全票</span>
+              <span id="tickettemplateFullTicket" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">半票</span>
+              <span id="tickettemplateHalfTicket" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">總票數</span>
+              <span id="tickettemplateTotalTicket" class="tickettemplate-value">-</span>
+            </div>
+
+            <div class="tickettemplate-ticket-row">
+              <span class="tickettemplate-label">總金額</span>
+              <span id="tickettemplateOrderPrice" class="tickettemplate-value tickettemplate-money">-</span>
+            </div>
+
+          </section>
+
+          <footer class="tickettemplate-ticket-footer">
+            <div id="tickettemplateCompletedNote" class="tickettemplate-completed-note is-hidden">
+              此訂單已完成搭乘
+            </div>
+
+            <div class="tickettemplate-footer-text">
+              本票據僅供阿偌亞客運訂票系統查驗使用，請妥善保存
+            </div>
+          </footer>
+        </article>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>

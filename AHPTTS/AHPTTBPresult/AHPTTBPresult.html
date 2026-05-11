@@ -24,7 +24,7 @@
 <body
   class="AHPTTSBPresultpage"
   data-root="../../"
-  data-parent-href="../AHPTTBP/AHPTTBP.html"
+  data-parent-href="../AHPTTS.html"
   data-home-href="../AHPTTS.html"> <!-- AHPTTSBPresult 為第三級 -->
 
 <!-- ==========================================================================
@@ -39,6 +39,7 @@
 - 查詢訂單表、付款資料表、付款驗證token
 - 三表狀態皆成功時顯示付款成功
 - 任一狀態不符合時顯示付款失敗
+- 左上角 goback 依全站第三層 data-parent-href 回 AHPTTS 首頁
 ========================================================================== -->
 
   <div class="menubackgroundcolor-bg">
@@ -60,13 +61,18 @@
         <section class="AHPTTSBPresult-card">
 
           <section class="AHPTTSBPresult-summary" aria-label="付款結果資料">
-            
+
+            <h2
+              id="AHPTTSBPresultStatusTitle"
+              class="AHPTTSBPresult-section-title">
+              付款結果查詢中
+            </h2>
+
             <img
-            id="AHPTTSBPresultImage"
-            class="AHPTTSBPresult-image"
-            src="../../輔助檔案/html圖片素材/ERROR.png"
-            alt="付款結果"
-            >
+              id="AHPTTSBPresultImage"
+              class="AHPTTSBPresult-image"
+              src="../../輔助檔案/html圖片素材/ERROR.png"
+              alt="付款結果">
 
             <div id="AHPTTSBPresultSummaryBox" class="AHPTTSBPresult-summary-box">
               付款結果載入中...

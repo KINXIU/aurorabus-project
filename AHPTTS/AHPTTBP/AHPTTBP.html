@@ -24,7 +24,7 @@
 <body
   class="AHPTTSBPpage"
   data-root="../../"
-  data-parent-href="../AHPTTBC/AHPTTBC.html"
+  data-parent-href="../AHPTTS.html"
   data-next-href="../AHPTTBPresult/AHPTTBPresult.html"> <!-- AHPTTBP 為第三級 -->
 
 <!-- ==========================================================================
@@ -37,9 +37,11 @@
 頁面責任：
 - 顯示訂單編號、付款編號、路線、方向、日期、時刻、票數與金額
 - 顯示付款驗證 token
-- 使用者輸入信用卡號與驗證 token
+- 使用者輸入信用卡號與付款驗證 token
 - 呼叫 AHPTTBP.php 進行付款驗證
-- 驗證成功後前往付款結果頁
+- 第六步只顯示支付處理中
+- 付款成功 / 失敗結果交由第七步 AHPTTBPresult 顯示
+- 左上角 goback 依全站第三層 data-parent-href 回 AHPTTS 首頁
 ========================================================================== -->
 
   <div class="menubackgroundcolor-bg">
@@ -77,7 +79,7 @@
                 載入中...
               </div>
               <div id="AHPTTSBPTokenHint" class="AHPTTSBP-token-hint">
-                請將上方驗證碼輸入至下方欄位，驗證碼有效時間為 5 分鐘。
+                請將上方驗證碼輸入至下方欄位，驗證碼有效時間為 5 分鐘
               </div>
             </div>
 

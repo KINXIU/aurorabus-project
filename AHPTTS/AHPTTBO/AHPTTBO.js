@@ -341,7 +341,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           fullticketvalue: saved.fullticketvalue ?? payload.fullticketvalue,
           halfticketvalue: saved.halfticketvalue ?? payload.halfticketvalue,
           tickettotalvalue: saved.tickettotalvalue ?? payload.tickettotalvalue,
-          tickettotalprice: saved.tickettotalprice ?? payload.tickettotalprice
+          orderprice: saved.orderprice ?? payload.orderprice
         });
       } catch (err) {
         console.warn("AHPTTSstate 尚未完成或不可用：", err);
@@ -382,7 +382,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     console.error("AHPTTBO init failed:", err);
     setMessage(err.message || "第四步資料載入失敗");
     if (summaryBoxEl) {
-      summaryBoxEl.innerHTML = "第四步資料載入失敗，請返回上一頁重新選擇。";
+      summaryBoxEl.innerHTML = "第四步資料載入失敗，請返回上一頁重新選擇";
     }
   }
 });
