@@ -88,12 +88,21 @@ document.addEventListener("DOMContentLoaded", async () => { // DOM 載入完成�
     document.body.classList.add("no-scroll"); // 鎖住背景捲動 //
   }; // openRoutePreview 結束 //
 
-  const closeRoutePreview = () => { // 關閉路線簡圖預覽 modal //
-    if (!routePreviewModal) return; // 無 modal 就結束 //
-    routePreviewModal.classList.add("is-hidden"); // 隱藏 modal //
-    routePreviewModal.setAttribute("aria-hidden", "true"); // 無障礙：標示已關閉 //
-    document.body.classList.remove("no-scroll"); // 還原背景捲動 //
-  }; // closeRoutePreview 結束 //
+  const closeRoutePreview = () => {
+    if (!routePreviewModal) return;
+
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+
+    routePreviewModal.classList.add("is-hidden");
+    routePreviewModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+
+    if (btnRoutePreview) {
+      btnRoutePreview.focus();
+    }
+}; // closeRoutePreview 結束 //
 
   if (!routeID) { // 若 routeID 缺失（也沒有舊 route） //
     setText(titleEl, "（缺少 routeID 參數）"); // 顯示缺參數提示 //
