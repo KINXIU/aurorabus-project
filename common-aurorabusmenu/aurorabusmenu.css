@@ -453,9 +453,20 @@ a.is-disabled {
   text-overflow: ellipsis;
 }
 
+/* --------------------------------------------------------------------------
+   [J] login / Register / ForgetPassword / VerificationResult Pages - Hide Menu Button
+   -------------------------------------------------------------------------- */
+
+body[data-page="login"] #menuBtn,
+body[data-page="loginregister"] #menuBtn,
+body[data-page="loginforgetpassword"] #menuBtn,
+body[data-page="loginverificationresult"] #menuBtn {
+  display: none !important;
+}
+
 
 /* --------------------------------------------------------------------------
-   [J] RWD
+   [K] RWD
    -------------------------------------------------------------------------- */
 
 @media (max-width: 720px) {
