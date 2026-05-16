@@ -7,7 +7,7 @@
 2) 載入我的訂票 / 歷史訂票
 3) 切換頁籤與關鍵字篩選
 4) 我的訂票：未付款且有付款編號可前往付款、未付款與已付款可取消、已付款可查看票據
-5) 歷史訂票：取消 / 付款失敗 / 已完成搭乘皆可隱藏；只有已完成搭乘且未取消可查看票據
+5) 歷史訂票：取消 / 付款失敗 / 已完成搭乘 / 逾期未付皆可依規則顯示與操作
 ========================================================================== */
 
 "use strict";
@@ -15,9 +15,13 @@
 (() => {
   const $ = (id) => document.getElementById(id);
 
+  // PHP 版固定走同層 AHPTTBI.php
   const API_URL = "AHPTTBI.php";
   const PAYMENT_PAGE = "../AHPTTS/AHPTTBP/AHPTTBP.html";
   const TICKET_PAGE = "tickettemplate/tickettemplate.html";
+
+  const CANCEL_ORDER_STATES = ["cancel", "canceled", "cancelled", "deleted"];
+  const CANCEL_PAY_STATES = ["cancel", "canceled", "cancelled", "refund", "refunded"];
 
   const els = {
     titleName: $("AHPTTBITitleName"),
@@ -55,6 +59,63 @@
       .replaceAll(">", "&gt;")
       .replaceAll('"', "&quot;")
       .replaceAll("'", "&#039;");
+  }
+
+  function stateText(value) {
+    return String(value || "").trim().toLowerCase();
+  }
+
+  function isCancelledOrder(order) {
+    const orderstate = stateText(order?.orderstate);
+    const paystate = stateText(order?.paystate);
+
+    return (
+      CANCEL_ORDER_STATES.includes(orderstate) ||
+      CANCEL_PAY_STATES.includes(paystate)
+    );
+  }
+
+  function isPaidOrder(order) {
+    const orderstate = stateText(order?.orderstate);
+    const paystate = stateText(order?.paystate);
+
+    return orderstate === "paid" || paystate === "success";
+  }
+
+  function isFailedOrder(order) {
+    const paystate = stateText(order?.paystate);
+    return paystate === "failed";
+  }
+
+  function parseDepartureAt(order) {
+    const traveldate = String(order?.traveldate || "").trim();
+    let schedule = String(order?.schedule || "").trim();
+
+    if (!traveldate || !schedule) return null;
+
+    // schedule 若為 HH:mm，補成 HH:mm:ss
+    if (/^\d{2}:\d{2}$/.test(schedule)) {
+      schedule += ":00";
+    }
+
+    const date = new Date(`${traveldate}T${schedule}`);
+    return Number.isNaN(date.getTime()) ? null : date;
+  }
+
+  function isExpiredUnpaidOrder(order) {
+    // 後端若已經有提供，優先採用
+    if (order?.isExpiredUnpaid === true) return true;
+
+    if (isCancelledOrder(order)) return false;
+    if (isPaidOrder(order)) return false;
+    if (isFailedOrder(order)) return false;
+
+    const departureAt = parseDepartureAt(order);
+    if (!departureAt) return false;
+
+    // 未付款且進入發車前三天，視為逾期未付
+    const expiredAt = new Date(departureAt.getTime() - 3 * 24 * 60 * 60 * 1000);
+    return new Date() >= expiredAt;
   }
 
   function getAuroraState() {
@@ -134,25 +195,33 @@
   }
 
   function normalizeStatus(order) {
-    const orderstate = String(order.orderstate || "").toLowerCase();
-    const paystate = String(order.paystate || "").toLowerCase();
+    /*
+      狀態優先順序：
+      1. 已取消：永遠最高優先
+      2. 付款失敗
+      3. 逾期未付：未付款、未取消、進入發車前三天仍未付款
+      4. 已完成搭乘：已付款、未取消、發車時間已過
+      5. 付款成功：已付款、未取消、尚未完成搭乘
+      6. 待付款
+    */
 
-    if (order.isCompleted === true) {
-      return { text: "已完成搭乘", cls: "is-completed" };
-    }
-
-    if (
-      ["cancel", "canceled", "cancelled"].includes(orderstate) ||
-      ["cancel", "canceled", "cancelled"].includes(paystate)
-    ) {
+    if (isCancelledOrder(order)) {
       return { text: "已取消", cls: "is-cancelled" };
     }
 
-    if (paystate === "failed") {
+    if (isFailedOrder(order)) {
       return { text: "付款失敗", cls: "is-failed" };
     }
 
-    if (orderstate === "paid" || paystate === "success") {
+    if (isExpiredUnpaidOrder(order)) {
+      return { text: "逾期未付", cls: "is-expired" };
+    }
+
+    if (order.isCompleted === true && isPaidOrder(order)) {
+      return { text: "已完成搭乘", cls: "is-completed" };
+    }
+
+    if (isPaidOrder(order)) {
       return { text: "付款成功", cls: "is-paid" };
     }
 
@@ -162,6 +231,8 @@
   function orderMatchesKeyword(order, keyword) {
     const k = String(keyword || "").trim().toLowerCase();
     if (!k) return true;
+
+    const status = normalizeStatus(order);
 
     const text = [
       order.orderID,
@@ -175,23 +246,16 @@
       order.schedule,
       order.orderstate,
       order.paystate,
-      order.paystateText
+      order.paystateText,
+      status.text
     ].join(" ").toLowerCase();
 
     return text.includes(k);
   }
 
-  function buildTicketButton(order, type) {
-    const orderstate = String(order.orderstate || "").toLowerCase();
-    const paystate = String(order.paystate || "").toLowerCase();
-
-    const isCancelled =
-      ["cancel", "canceled", "cancelled"].includes(orderstate) ||
-      ["cancel", "canceled", "cancelled"].includes(paystate);
-
+  function buildTicketButton(order) {
     if (order.canViewTicket !== true) return "";
-    if (isCancelled) return "";
-    if (type === "history" && order.isCompleted !== true) return "";
+    if (isCancelledOrder(order)) return "";
 
     return `
       <button
@@ -206,6 +270,8 @@
 
   function buildPayButton(order) {
     if (order.canPay !== true) return "";
+    if (isCancelledOrder(order)) return "";
+    if (isExpiredUnpaidOrder(order)) return "";
 
     return `
       <button
@@ -221,6 +287,8 @@
 
   function buildCancelButton(order) {
     if (order.canCancel !== true) return "";
+    if (isCancelledOrder(order)) return "";
+    if (isExpiredUnpaidOrder(order)) return "";
 
     return `
       <button
@@ -255,7 +323,7 @@
 
     const actions = [
       buildPayButton(order),
-      buildTicketButton(order, type),
+      buildTicketButton(order),
       buildCancelButton(order),
       buildHideButton(order, type)
     ].filter(Boolean).join("");
@@ -277,7 +345,7 @@
           <div><strong>起訖站：</strong>${escapeHtml(order.routestain || "未確認")} → ${escapeHtml(order.routestafinish || "未確認")}</div>
           <div><strong>票數：</strong>全票 ${full} 張 / 半票 ${half} 張 / 共 ${total} 張</div>
           <div><strong>總金額：</strong><span class="AHPTTBI-order-money">${Number(order.orderprice || 0)}</span> 元</div>
-          <div><strong>付款狀態：</strong>${escapeHtml(order.paystateText || order.paystate || "未確認")}</div>
+          <div><strong>付款狀態：</strong>${escapeHtml(order.paystateText || status.text || order.paystate || "未確認")}</div>
         </section>
 
         <footer class="AHPTTBI-order-actions">
@@ -319,9 +387,9 @@
     els.historyPanel?.classList.toggle("is-hidden", isCurrent);
   }
 
-    function openConfirm({ title, desc }) {
+  function openConfirm({ title, desc }) {
     if (!els.modal) {
-        return Promise.resolve(window.confirm(desc || title || "是否確定？"));
+      return Promise.resolve(window.confirm(desc || title || "是否確定？"));
     }
 
     els.modalTitle.textContent = title || "操作確認";
@@ -331,33 +399,32 @@
     els.modal.setAttribute("aria-hidden", "false");
 
     setTimeout(() => {
-        els.modalOk?.focus();
+      els.modalOk?.focus();
     }, 0);
 
     return new Promise((resolve) => {
-        state.confirmResolver = resolve;
+      state.confirmResolver = resolve;
     });
-    }
+  }
 
-    function closeConfirm(result) {
+  function closeConfirm(result) {
     if (els.modal) {
+      const active = document.activeElement;
 
-        const active = document.activeElement;
-
-        if (active && els.modal.contains(active)) {
+      if (active && els.modal.contains(active)) {
         active.blur();
-        }
+      }
 
-        els.modal.classList.add("is-hidden");
-        els.modal.setAttribute("aria-hidden", "true");
+      els.modal.classList.add("is-hidden");
+      els.modal.setAttribute("aria-hidden", "true");
     }
 
     if (typeof state.confirmResolver === "function") {
-        const resolver = state.confirmResolver;
-        state.confirmResolver = null;
-        resolver(result === true);
+      const resolver = state.confirmResolver;
+      state.confirmResolver = null;
+      resolver(result === true);
     }
-    }
+  }
 
   async function loadOrders() {
     setMessage("訂單資料載入中...", "success");
