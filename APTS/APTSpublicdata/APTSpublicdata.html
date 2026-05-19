@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSpublicdata.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+</head>
+
+<body class="APTSpublicdata-page" data-root="../../" data-parent-href="../APTS.html">
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：APTSpublicdata.html
+頁面層級：第三級頁面（父層：APTS.html）
+頁面用途：公開資料後臺入口頁
+頁面責任：
+- 顯示阿偌亞客運企業資訊系統標題
+- 顯示 APTS 英文全名
+- 將公開資料後臺入口放入遮罩面板最上方置中
+- 提供公開資料相關子模組入口
+- 先完成入口連結，不處理資料 CRUD
+資料處理：
+- 本頁不讀取、不送出資料
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+
+    <!-- [B 公用UI] 透過 aurorabusmenu.js 載入 aurorabusmenu.html -->
+    <div id="aurorabus-menu-root"></div>
+
+    <!-- ==========================================================================
+    [C 本頁個別實作] 公開資料後臺入口
+    ========================================================================== -->
+    <main>
+      <section class="APTSpublicdata-section">
+
+        <div class="APTSpublicdata-title-wrap">
+          <img src="../../輔助檔案/html圖片素材/auroralogo.png" class="APTSpublicdata-title-logo" alt="APTSpublicdata-title-logo">
+
+          <div class="APTSpublicdata-title-text-wrap">
+            <h1 class="APTSpublicdata-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSpublicdata-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSpublicdata-panel">
+          <h2 class="APTSpublicdata-panel-title">公開資料後臺入口</h2>
+
+          <p class="APTSpublicdata-text">請選擇要管理的公開資料模組入口</p>
+
+          <nav class="APTSpublicdata-entry-wrap" aria-label="公開資料後臺入口">
+            <a class="APTSpublicdata-entry-btn" href="APTStimeseatch/APTStimeseatch.html">
+              時刻調整
+              <span>APTStimeseatch</span>
+            </a>
+
+            <a class="APTSpublicdata-entry-btn" href="APTSticketseatch/APTSticketseatch.html">
+              票價里程及段次調整
+              <span>APTSticketseatch</span>
+            </a>
+
+            <a class="APTSpublicdata-entry-btn" href="APTSlostfind/APTSlostfind.html">
+              失物招領調整
+              <span>APTSlostfind</span>
+            </a>
+
+            <a class="APTSpublicdata-entry-btn" href="APTSmainsta/APTSmainsta.html">
+              站點調整
+              <span>APTSmainsta</span>
+            </a>
+
+            <a class="APTSpublicdata-entry-btn" href="APTSbusnews/APTSbusnews.html">
+              公告調整
+              <span>APTSbusnews</span>
+            </a>
+
+            <a class="APTSpublicdata-entry-btn" href="APTSroute/APTSroute.html">
+              路線調整
+              <span>APTSroute｜停復駛、重點站點、路線圖</span>
+            </a>
+          </nav>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>

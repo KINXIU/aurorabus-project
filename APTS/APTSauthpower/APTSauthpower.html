@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSauthpower.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+</head>
+
+<body class="APTSauthpower-page" data-root="../../" data-parent-href="../APTS.html">
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：APTSauthpower.html
+頁面層級：第三級頁面（父層：APTS.html）
+頁面用途：帳戶權限後臺入口頁
+頁面責任：
+- 顯示阿偌亞客運企業資訊系統標題
+- 顯示 APTS 英文全名
+- 將帳戶權限後臺入口放入遮罩面板最上方置中
+- 提供會員權限與員工權限調整入口
+- 先完成入口連結，不處理資料 CRUD
+資料處理：
+- 本頁不讀取、不送出資料
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+
+    <!-- [B 公用UI] 透過 aurorabusmenu.js 載入 aurorabusmenu.html -->
+    <div id="aurorabus-menu-root"></div>
+
+    <!-- ==========================================================================
+    [C 本頁個別實作] 帳戶權限後臺入口
+    ========================================================================== -->
+    <main>
+      <section class="APTSauthpower-section">
+
+        <div class="APTSauthpower-title-wrap">
+          <img src="../../輔助檔案/html圖片素材/auroralogo.png" class="APTSauthpower-title-logo" alt="APTSauthpower-title-logo">
+
+          <div class="APTSauthpower-title-text-wrap">
+            <h1 class="APTSauthpower-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSauthpower-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSauthpower-panel">
+          <h2 class="APTSauthpower-panel-title">帳戶權限後臺入口</h2>
+
+          <p class="APTSauthpower-text">請選擇要管理的帳戶權限模組入口</p>
+
+          <nav class="APTSauthpower-entry-wrap" aria-label="帳戶權限後臺入口">
+            <a class="APTSauthpower-entry-btn" href="APTSMP/APTSMP.html">
+              會員權限調整
+              <span>APTSMP</span>
+            </a>
+
+            <a class="APTSauthpower-entry-btn" href="APTSEP/APTSEP.html">
+              員工權限調整
+              <span>APTSEP</span>
+            </a>
+          </nav>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSpublicdocument.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+</head>
+
+<body class="APTSpublicdocument-page" data-root="../../" data-parent-href="../APTS.html">
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：APTSpublicdocument.html
+頁面層級：第三級頁面（父層：APTS.html）
+頁面用途：公開文件後臺入口頁
+頁面責任：
+- 顯示阿偌亞客運企業資訊系統標題
+- 顯示 APTS 英文全名
+- 將公開文件後臺入口放入遮罩面板最上方置中
+- 提供公開文件相關子模組入口
+- 先完成入口連結，不處理資料 CRUD
+資料處理：
+- 本頁不讀取、不送出資料
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+
+    <!-- [B 公用UI] 透過 aurorabusmenu.js 載入 aurorabusmenu.html -->
+    <div id="aurorabus-menu-root"></div>
+
+    <!-- ==========================================================================
+    [C 本頁個別實作] 公開文件後臺入口
+    ========================================================================== -->
+    <main>
+      <section class="APTSpublicdocument-section">
+
+        <div class="APTSpublicdocument-title-wrap">
+          <img src="../../輔助檔案/html圖片素材/auroralogo.png" class="APTSpublicdocument-title-logo" alt="APTSpublicdocument-title-logo">
+
+          <div class="APTSpublicdocument-title-text-wrap">
+            <h1 class="APTSpublicdocument-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSpublicdocument-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSpublicdocument-panel">
+          <h2 class="APTSpublicdocument-panel-title">公開文件後臺入口</h2>
+
+          <p class="APTSpublicdocument-text">請選擇要管理的公開文件模組入口</p>
+
+          <nav class="APTSpublicdocument-entry-wrap" aria-label="公開文件後臺入口">
+            <a class="APTSpublicdocument-entry-btn" href="APTSticketfee/APTSticketfee.html">
+              收費標準調整
+              <span>APTSticketfee</span>
+            </a>
+
+            <a class="APTSpublicdocument-entry-btn" href="APTSI/APTSI.html">
+              公司簡介調整
+              <span>APTSI</span>
+            </a>
+
+            <a class="APTSpublicdocument-entry-btn" href="APTSscope/APTSscope.html">
+              營運範圍調整
+              <span>APTSscope</span>
+            </a>
+
+            <a class="APTSpublicdocument-entry-btn" href="APTSnotice/APTSnotice.html">
+              客運須知調整
+              <span>APTSnotice</span>
+            </a>
+          </nav>
+        </div>
+
+      </section>
+    </main>
+
+  </div>
+</body>
+</html>

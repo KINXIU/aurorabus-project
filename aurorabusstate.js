@@ -56,15 +56,49 @@
      -------------------------------------------------------------------------- */
 
   function getProjectRootPath() {
-    const p = location.pathname;
-    const idx = p.indexOf("/aurorabusPHP(Pro)/");
+    const rawPath = location.pathname;
 
-    if (idx !== -1) {
-      return p.slice(0, idx + "/aurorabusPHP(Pro)/".length);
+    let decodedPath = rawPath;
+    try {
+      decodedPath = decodeURIComponent(rawPath);
+    } catch {
+      decodedPath = rawPath;
     }
 
-    const m = p.match(/^\/[^\/]+\/?/);
+    const markers = [
+      "/aurorabusPHP(Pro本地版)/",
+      "/aurorabusPHP本地版本/",
+      "/aurorabus本地端/",
+    ];
 
+    for (const marker of markers) {
+      const idx = decodedPath.indexOf(marker);
+
+      if (idx !== -1) {
+        const rootDecoded = decodedPath.slice(0, idx + marker.length);
+        return encodeURI(rootDecoded).replace(/%2F/g, "/");
+      }
+    }
+
+    const aptsIdx = decodedPath.indexOf("/APTS/");
+    if (aptsIdx !== -1) {
+      const rootDecoded = decodedPath.slice(0, aptsIdx + 1);
+      return encodeURI(rootDecoded).replace(/%2F/g, "/");
+    }
+
+    const memberIdx = decodedPath.indexOf("/member/");
+    if (memberIdx !== -1) {
+      const rootDecoded = decodedPath.slice(0, memberIdx + 1);
+      return encodeURI(rootDecoded).replace(/%2F/g, "/");
+    }
+
+    const loginIdx = decodedPath.indexOf("/login/");
+    if (loginIdx !== -1) {
+      const rootDecoded = decodedPath.slice(0, loginIdx + 1);
+      return encodeURI(rootDecoded).replace(/%2F/g, "/");
+    }
+
+    const m = rawPath.match(/^\/[^\/]+\/?/);
     return m ? m[0] : "/";
   }
 

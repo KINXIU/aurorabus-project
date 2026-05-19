@@ -1,0 +1,581 @@
+/* ==========================================================================
+   APTSemployee.css（完整整合版）
+   模組：APTSemployee（APTSemployee.html）
+   作用範圍：.APTSemployeepage
+   目標：
+   1) 保留原本員工資訊主框與 modal 結構
+   2) 移除員工條款區塊
+   3) 保留員工資料、操作按鈕、注意事項、密碼 modal 與頭貼 modal
+   ========================================================================== */
+
+.APTSemployeepage .APTSemployee-main{
+  padding: 18px 24px 48px;
+  position: relative;
+}
+
+.APTSemployeepage .APTSemployee-title{
+  margin: 8px 0 14px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.APTSemployeepage .APTSemployee-subtitle{
+  margin-left: 14px;
+  font-size: 50px;
+  font-weight: 900;
+  color: hotpink;
+  text-align: center;
+}
+
+.APTSemployeepage .avatar-float{
+  position: absolute;
+  right: 26px;
+  top: 14px;
+  width: 70px;
+  height: 70px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.APTSemployeepage .avatar-img{
+  width: 70px;
+  height: 70px;
+  border-radius: 999px;
+  object-fit: cover;
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 10px 18px rgba(0,0,0,.25);
+  border: 2px solid rgba(255,255,255,.9);
+}
+
+.APTSemployeepage .APTSemployee-board{
+  margin: 16px auto 0;
+  width: min(1100px, 92%);
+  background: gold;
+  border-radius: 18px;
+  padding: 26px 37px 26px;
+  box-shadow: 0 14px 28px rgba(0,0,0,.25);
+}
+
+.APTSemployeepage .board-grid{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.APTSemployeepage .APTSemployee-fields{
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.APTSemployeepage .field{
+  display: grid;
+  grid-template-columns: 230px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.APTSemployeepage .label{
+  font-size: 36px;
+  font-weight: 600;
+  color: blue;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.APTSemployeepage .input{
+  width: 100%;
+  max-width: 700px;
+  height: 56px;
+  border-radius: 16px;
+  border: 0;
+  padding: 0 18px;
+  font-size: 30px;
+  font-weight: 600;
+  color: black;
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 10px 18px rgba(0,0,0,.18);
+}
+
+.APTSemployeepage .select-wrap{
+  width: 100%;
+  max-width: 320px;
+}
+
+.APTSemployeepage .select{
+  width: 100%;
+  height: 56px;
+  border-radius: 16px;
+  border: 0;
+  padding: 0 18px;
+  font-size: 30px;
+  font-weight: 900;
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 10px 18px rgba(0,0,0,.18);
+}
+
+.APTSemployeepage .input-gmail{
+  background: rgba(255,255,255,.75);
+  box-shadow: 0 10px 18px rgba(0,0,0,.18);
+}
+
+/* --------------------------------------------------------------------------
+   操作按鈕：2×2
+   -------------------------------------------------------------------------- */
+.APTSemployeepage .APTSemployee-actions{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-content: start;
+}
+
+.APTSemployeepage .action-btn{
+  width: 80%;
+  justify-self: center;
+  height: 66px;
+  border-radius: 18px;
+  border: 0;
+  font-size: 36px;
+  font-weight: 400;
+  color: blue;
+  background: rgba(184, 136, 24, .65);
+  box-shadow: 0 12px 22px rgba(0,0,0,.22);
+  cursor: pointer;
+  transition: transform .1s ease, filter .1s ease, opacity .1s ease;
+}
+
+.APTSemployeepage .action-btn:hover{
+  filter: brightness(1.05);
+}
+
+.APTSemployeepage .action-btn:active{
+  transform: scale(.97);
+}
+
+/* --------------------------------------------------------------------------
+   注意事項
+   -------------------------------------------------------------------------- */
+.APTSemployeepage .APTSemployee-note{
+  margin-top: 18px;
+  padding: 16px 10px 0;
+  border-top: 2px solid rgba(255,255,255,.55);
+  width: 100%;
+}
+
+.APTSemployeepage .note-list{
+  margin: 0;
+  padding-left: 26px;
+  color: blue;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   底部：儲存 / 編輯
+   -------------------------------------------------------------------------- */
+.APTSemployeepage .APTSemployee-bottom{
+  margin-top: 18px;
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+}
+
+.APTSemployeepage .bottom-btn{
+  min-width: 160px;
+  height: 56px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,.85);
+  font-size: 25px;
+  font-weight: 400;
+  color: blue;
+  background: rgba(180, 160, 255, .55);
+  box-shadow: 0 10px 18px rgba(0,0,0,.20);
+  cursor: pointer;
+  transition: transform .1s ease, background-color .1s ease, opacity .1s ease;
+}
+
+.APTSemployeepage .bottom-btn:disabled{
+  opacity: .45;
+  cursor: default;
+}
+
+.APTSemployeepage .bottom-btn:active{
+  transform: scale(.97);
+}
+
+/* --------------------------------------------------------------------------
+   未編輯狀態
+   -------------------------------------------------------------------------- */
+.APTSemployeepage .input:disabled,
+.APTSemployeepage .select:disabled{
+  opacity: .4;
+  cursor: default;
+}
+
+.APTSemployeepage .action-btn:disabled{
+  opacity: .4;
+  cursor: default;
+  filter: none;
+}
+
+.APTSemployeepage .action-btn:disabled:hover{
+  filter: none;
+}
+
+.APTSemployeepage .action-btn:disabled:active{
+  transform: none;
+}
+
+/* --------------------------------------------------------------------------
+   Modal（大頭貼全清 / 裁切）
+   -------------------------------------------------------------------------- */
+.APTSemployeepage .m-modal{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.APTSemployeepage .m-modal.is-hidden{
+  display: none;
+}
+
+.APTSemployeepage .m-backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+}
+
+.APTSemployeepage .m-card{
+  position: relative;
+  width: min(1280px, 97%);
+  margin: 32px auto 0;
+  background: rgba(255,255,255,.90);
+  border-radius: 22px;
+  box-shadow: 0 18px 36px rgba(0,0,0,.35);
+  padding: 26px 88px 30px 26px;
+}
+
+.APTSemployeepage .m-close{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(0,0,0,.15);
+  font-size: 20px;
+  font-weight: 400;
+  color: black;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.APTSemployeepage .m-close:hover{
+  background: rgba(0,0,0,.22);
+}
+
+.APTSemployeepage .m-close:active{
+  transform: scale(.96);
+}
+
+.APTSemployeepage .m-body{
+  padding-top: 22px;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+}
+
+.APTSemployeepage .m-avatar{
+  width: min(800px, 92vw);
+  height: min(800px, 92vw);
+  aspect-ratio: 1 / 1;
+  border-radius: 999px;
+  object-fit: cover;
+  background: rgba(230,230,230,.85);
+}
+
+.APTSemployeepage .crop-wrap{
+  width: 100%;
+  display: grid;
+  justify-items: center;
+}
+
+.APTSemployeepage .crop-box{
+  width: min(800px, 92vw);
+  height: min(800px, 92vw);
+  border-radius: 18px;
+  overflow: hidden;
+  background: rgba(230,230,230,.85);
+  box-shadow: 0 10px 18px rgba(0,0,0,.22);
+  touch-action: none;
+}
+
+.APTSemployeepage .crop-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.APTSemployeepage .crop-actions{
+  display: flex;
+  gap: 14px;
+}
+
+.APTSemployeepage .crop-btn{
+  min-width: 140px;
+  height: 48px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,.85);
+  background: rgba(180, 160, 255, .55);
+  font-size: 25px;
+  font-weight: 400;
+  color: blue;
+  cursor: pointer;
+}
+
+.APTSemployeepage .file-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* --------------------------------------------------------------------------
+   RWD
+   -------------------------------------------------------------------------- */
+@media (max-width: 820px){
+  .APTSemployeepage .APTSemployee-main{
+    padding: 14px 14px 40px;
+  }
+
+  .APTSemployeepage .APTSemployee-title{
+    padding-left: 18px;
+    font-size: 45px;
+  }
+
+  .APTSemployeepage .APTSemployee-subtitle{
+    font-size: 45px;
+  }
+
+  .APTSemployeepage .avatar-float{
+    right: 16px;
+    top: 10px;
+    width: 70px;
+    height: 70px;
+  }
+
+  .APTSemployeepage .avatar-img{
+    width: 70px;
+    height: 70px;
+  }
+
+  .APTSemployeepage .APTSemployee-board{
+    width: 96%;
+    padding: 20px 24px 20px;
+  }
+
+  .APTSemployeepage .field{
+    grid-template-columns: 130px 1fr;
+  }
+
+  .APTSemployeepage .label{
+    font-size: 30px;
+    text-align: center;
+  }
+
+  .APTSemployeepage .input,
+  .APTSemployeepage .select{
+    height: 52px;
+    font-size: 25px;
+  }
+
+  .APTSemployeepage .input,
+  .APTSemployeepage .select-wrap{
+    margin-left: 20px;
+  }
+
+  .APTSemployeepage .APTSemployee-actions{
+    grid-template-columns: 1fr;
+  }
+
+  .APTSemployeepage .action-btn{
+    width: 90%;
+    height: 60px;
+    font-size: 20px;
+  }
+
+  .APTSemployeepage .note-list{
+    font-size: 20px;
+  }
+
+}
+
+/* --------------------------------------------------------------------------
+   員工密碼浮動視窗（APTSemployee***）
+   -------------------------------------------------------------------------- */
+.APTSemployeepage .APTSemployee-modal{
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+}
+
+.APTSemployeepage .APTSemployee-modal.is-hidden{
+  display: none !important;
+}
+
+.APTSemployeepage .APTSemployee-modal__backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+}
+
+.APTSemployeepage .APTSemployee-modal__card{
+  position: relative;
+  width: min(780px, 92vw);
+  margin: 56px auto 0;
+  border-radius: 18px;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 18px 36px rgba(0,0,0,.35);
+  padding: 24px 28px 26px;
+}
+
+.APTSemployeepage .APTSemployee-modal__close{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(0,0,0,.14);
+  color: black;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.APTSemployeepage .APTSemployee-modal__body{
+  display: grid;
+  gap: 16px;
+}
+
+.APTSemployeepage .APTSemployee-modal__title{
+  margin: 0;
+  font-size: 45px;
+  font-weight: 900;
+  color: blue;
+  text-align: center;
+}
+
+.APTSemployeepage .APTSemployee-modal__desc{
+  margin: 0;
+  font-size: 25px;
+  font-weight: 400;
+  color: purple;
+  text-align: center;
+  line-height: 1.6;
+}
+
+.APTSemployeepage .APTSemployee-modal__group{
+  display: grid;
+  gap: 8px;
+}
+
+.APTSemployeepage .APTSemployee-modal__label{
+  font-size: 30px;
+  font-weight: 600;
+  color: blue;
+}
+
+.APTSemployeepage .APTSemployee-pwd-wrap{
+  display: grid;
+  grid-template-columns: 1fr 64px;
+  gap: 10px;
+  align-items: center;
+}
+
+.APTSemployeepage .APTSemployee-input{
+  width: 100%;
+  height: 56px;
+  padding: 10px 14px;
+  font-size: 30px;
+  border-radius: 8px;
+  border: 3px solid rgba(0,0,0,.55);
+  background: white;
+  outline: none;
+  box-shadow: 0 6px 0 rgba(0,0,0,.12);
+}
+
+.APTSemployeepage .APTSemployee-input--pwd{
+  letter-spacing: .04em;
+}
+
+.APTSemployeepage .APTSemployee-icon-btn{
+  height: 56px;
+  width: 64px;
+  border-radius: 10px;
+  border: 3px solid rgba(0,0,0,.55);
+  background: rgba(255,255,255,.85);
+  cursor: pointer;
+  box-shadow: 0 6px 0 rgba(0,0,0,.12);
+  font-size: 20px;
+}
+
+.APTSemployeepage .APTSemployee-modal__actions{
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 8px;
+}
+
+.APTSemployeepage .APTSemployee-modal__btn{
+  min-width: 160px;
+  height: 56px;
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,.85);
+  font-size: 25px;
+  font-weight: 400;
+  color: blue;
+  background: rgba(180, 160, 255, .55);
+  box-shadow: 0 10px 18px rgba(0,0,0,.20);
+  cursor: pointer;
+}
+
+.APTSemployeepage .APTSemployee-modal__btn--secondary{
+  background: rgba(230,230,230,.75);
+}
+
+@media (max-width: 820px){
+  .APTSemployeepage .APTSemployee-modal__title{
+    font-size: 30px;
+  }
+
+  .APTSemployeepage .APTSemployee-modal__desc{
+    font-size: 20px;
+  }
+
+  .APTSemployeepage .APTSemployee-modal__label{
+    font-size: 20px;
+  }
+
+  .APTSemployeepage .APTSemployee-input,
+  .APTSemployeepage .APTSemployee-icon-btn{
+    height: 52px;
+    font-size: 20px;
+  }
+
+  .APTSemployeepage .APTSemployee-modal__btn{
+    min-width: 130px;
+    height: 52px;
+    font-size: 20px;
+  }
+}

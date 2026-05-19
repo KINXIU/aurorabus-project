@@ -346,7 +346,7 @@ if ($action === "upload_avatar") {
   if ($baseDir === false) out(false, "伺服器路徑解析失敗");
 
   $avatarDir = $baseDir . "/輔助檔案/account/member";
-  $fullDir   = $avatarDir . "/full";
+  $fullDir   = $avatarDir . "/memberfullphoto";
 
   if (!is_dir($avatarDir)) @mkdir($avatarDir, 0777, true);
   if (!is_dir($fullDir)) @mkdir($fullDir, 0777, true);

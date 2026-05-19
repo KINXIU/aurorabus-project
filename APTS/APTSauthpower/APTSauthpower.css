@@ -1,0 +1,273 @@
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：APTSauthpower.css
+用途：APTSauthpower.html（帳戶權限後臺入口頁）之頁面排版與入口按鈕樣式
+作用範圍：
+- .APTSauthpower-title-wrap：Logo + 系統標題橫向置中排列
+- .APTSauthpower-title-logo：Logo 尺寸限制與等比縮放
+- .APTSauthpower-title-text-wrap：中文主標題 + 英文副標題垂直排列
+- .APTSauthpower-title：阿偌亞客運企業資訊系統標題樣式
+- .APTSauthpower-title-en：APTS 英文全名副標題
+- .APTSauthpower-panel：帳戶權限後臺入口遮罩面板
+- .APTSauthpower-panel-title / .APTSauthpower-text：面板標題與提示文字樣式
+- .APTSauthpower-entry-wrap / .APTSauthpower-entry-btn：帳戶權限後臺子入口
+概略流程：
+1) HTML 以 .APTSauthpower-title-wrap 顯示系統標題
+2) .APTSauthpower-title-text-wrap 顯示中文與英文系統名稱
+3) .APTSauthpower-panel 作為帳戶權限後臺入口遮罩
+4) .APTSauthpower-panel-title 放在遮罩最上方置中
+5) .APTSauthpower-entry-wrap 使用 grid 建立雙欄入口
+6) 各入口連到對應子模組資料夾
+========================================================================== */
+
+
+/* ==========================================================================
+[B 系統標題區域]
+========================================================================== */
+
+.APTSauthpower-section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 24px 34px;
+}
+
+.APTSauthpower-title-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.APTSauthpower-title-logo{
+  max-width: 150px;
+  max-height: 90px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.APTSauthpower-title-text-wrap{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.APTSauthpower-title{
+  font-size: 50px;
+  color: blue;
+  margin: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.APTSauthpower-title-en{
+  width: 100%;
+  margin: 6px 0 0;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow:
+    0 0 6px rgba(0, 217, 255, 0.95),
+    0 0 12px rgba(0, 140, 255, 0.75),
+    0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+
+/* ==========================================================================
+[C 帳戶權限後臺遮罩區塊]
+用途：
+- 將帳戶權限後臺入口標題、提示文字、子模組入口包進遮罩
+- 遮罩樣式比照 APTSpublicdata / ticketseatch 的透明卡片風格
+========================================================================== */
+
+.APTSauthpower-panel{
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 22px 22px 26px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  border-radius: 18px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+}
+
+.APTSauthpower-panel-title{
+  width: 100%;
+  margin: 0 0 18px;
+  color: blue;
+  font-size: 45px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.APTSauthpower-text{
+  font-size: 30px;
+  color: purple;
+  text-align: center;
+  margin: 0;
+}
+
+
+/* ==========================================================================
+[D 帳戶權限後臺入口按鈕]
+用途：APTSauthpower 第三級頁面進入各帳戶權限管理子模組
+路徑規則：
+- APTSauthpower.html 位於第三層
+- 子模組入口統一為：{模組名稱}/{模組名稱}.html
+========================================================================== */
+
+.APTSauthpower-entry-wrap{
+  width: min(1000px, 92%);
+  margin: 28px auto 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 28px;
+}
+
+.APTSauthpower-entry-btn{
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 86px;
+  padding: 16px 28px;
+
+  color: white;
+  font-size: 25px;
+  font-weight: 400;
+  text-decoration: none;
+  text-align: center;
+  letter-spacing: 2px;
+
+  background: linear-gradient(135deg, #00d9ff, #008cff);
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  border-radius: 18px;
+
+  box-shadow:
+    0 0 18px rgba(0, 217, 255, 0.65),
+    inset 0 0 12px rgba(255, 255, 255, 0.35);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.APTSauthpower-entry-btn span{
+  display: block;
+  margin-top: 8px;
+  font-size: 15px;
+  letter-spacing: 1px;
+  opacity: 0.9;
+}
+
+.APTSauthpower-entry-btn:hover{
+  transform: translateY(-4px);
+  background: linear-gradient(135deg, #00f0ff, #006eff);
+  box-shadow:
+    0 0 28px rgba(0, 217, 255, 0.95),
+    inset 0 0 16px rgba(255, 255, 255, 0.45);
+}
+
+.APTSauthpower-entry-btn:active{
+  transform: translateY(-1px) scale(0.98);
+}
+
+.APTSauthpower-entry-btn:focus-visible{
+  outline: 4px solid yellow;
+  outline-offset: 5px;
+}
+
+
+/* ==========================================================================
+[E 入口按鈕文字狀態鎖定]
+用途：避免全域文字樣式覆蓋帳戶權限後臺入口按鈕文字顏色
+========================================================================== */
+
+.APTSauthpower-page .APTSauthpower-entry-wrap .APTSauthpower-entry-btn,
+.APTSauthpower-page .APTSauthpower-entry-wrap .APTSauthpower-entry-btn:link,
+.APTSauthpower-page .APTSauthpower-entry-wrap .APTSauthpower-entry-btn:visited,
+.APTSauthpower-page .APTSauthpower-entry-wrap .APTSauthpower-entry-btn:hover,
+.APTSauthpower-page .APTSauthpower-entry-wrap .APTSauthpower-entry-btn:active,
+.APTSauthpower-page .APTSauthpower-entry-wrap .APTSauthpower-entry-btn:focus{
+  color: white;
+}
+
+
+/* ==========================================================================
+[F RWD響應式設定]
+用途：小螢幕時改為單欄排列，避免入口按鈕過窄
+========================================================================== */
+
+@media (max-width: 900px){
+  .APTSauthpower-entry-wrap{
+    grid-template-columns: 1fr;
+    width: min(520px, 92%);
+    gap: 22px;
+  }
+}
+
+@media (max-width: 700px){
+  .APTSauthpower-section{
+    padding: 0 14px 44px;
+  }
+
+  .APTSauthpower-title-wrap{
+    flex-direction: column;
+    margin-top: 26px;
+    margin-bottom: 18px;
+  }
+
+  .APTSauthpower-title-text-wrap{
+    align-items: center;
+  }
+
+  .APTSauthpower-title{
+    font-size: 36px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .APTSauthpower-title-en{
+    font-size: 15px;
+    text-align: center;
+    letter-spacing: 1px;
+  }
+
+  .APTSauthpower-panel{
+    width: min(560px, 92%);
+    padding: 22px 18px 26px;
+  }
+
+  .APTSauthpower-panel-title{
+    font-size: 32px;
+  }
+
+  .APTSauthpower-text{
+    font-size: 24px;
+  }
+
+  .APTSauthpower-entry-btn{
+    font-size: 20px;
+    min-height: 76px;
+  }
+
+  .APTSauthpower-entry-btn span{
+    font-size: 12px;
+  }
+}

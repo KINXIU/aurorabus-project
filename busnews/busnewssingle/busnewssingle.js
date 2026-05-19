@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   /* [4] 若沒有 newsID，直接顯示提示並結束 */
   if (!newsID) {
     if (pageNewsId) pageNewsId.textContent = "（未指定公告編號）";
-    showMessage("請從公告列表點進來。");
+    showMessage("請從公告列表點進來");
     if (fileBlock) fileBlock.style.display = "none";
     return;
   }
@@ -117,7 +117,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (err) {
     /* [11] 若 API 請求失敗或解析失敗，顯示錯誤 */
     console.error("公告詳情載入失敗：", err);
-    showMessage("公告詳情載入失敗（請看 Console）");
+    showMessage("公告詳情載入失敗");
     if (fileBlock) fileBlock.style.display = "none";
   }
 });

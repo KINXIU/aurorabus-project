@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運員工中心</title>
+
+  <link rel="icon" href="../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSemployee.css">
+  <link rel="stylesheet" href="../../aurorabustextstyle.css">
+
+  <script src="../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../aurorabusstate.js" defer></script>
+  <script src="../../aurorabusgoback.js" defer></script>
+  <script src="../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSemployee.js" defer></script>
+  <script src="APTSemployeephotodisplay.js" defer></script>
+</head>
+
+<body class="APTSemployeepage" data-root="../../" data-parent-href="../APTS.html">
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：APTSemployee.html
+頁面層級：第三級頁面（父層：APTS.html）
+頁面用途：員工中心
+頁面責任：
+- 顯示登入員工資料
+- 提供員工基本資料、電子信箱、密碼與頭貼維護
+- 使用 dbo.[員工資料] 作為資料來源
+資料處理：
+- 前端呼叫 APTSemployee.php
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTSemployee-page">
+
+        <section class="APTSemployee-main" aria-label="員工資料管理">
+          <h1 class="APTSemployee-title">
+            員工中心 <span id="APTSemployeeTitleName" class="APTSemployee-subtitle">user</span>
+          </h1>
+
+          <button id="btnAvatarPreview" class="avatar-float" type="button" aria-label="查看大頭貼">
+            <img id="APTSemployeeAvatar" class="avatar-img" src="../../輔助檔案/account/employee/null.png" alt="員工大頭貼">
+          </button>
+
+          <div class="APTSemployee-board">
+            <div class="board-grid">
+              <div class="APTSemployee-fields">
+                <div class="field">
+                  <label class="label" for="APTSemployeeName">員工名稱</label>
+                  <input id="APTSemployeeName" class="input" type="text" disabled>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="APTSemployeeBirthday">生日</label>
+                  <input id="APTSemployeeBirthday" class="input" type="text" placeholder="YYYY-MM-DD" disabled>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="APTSemployeeSex">性別</label>
+                  <div class="select-wrap">
+                    <select id="APTSemployeeSex" class="select" disabled>
+                      <option value="男">男</option>
+                      <option value="女">女</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="field">
+                  <label class="label" for="APTSemployeegmail">電子信箱</label>
+                  <input id="APTSemployeegmail" class="input input-gmail" type="email" disabled>
+                </div>
+              </div>
+
+              <div class="APTSemployee-actions">
+                <button id="btnChangePwd" class="action-btn" type="button" disabled>變更密碼</button>
+                <button id="btnChangeAvatar" class="action-btn" type="button" disabled>變更頭貼</button>
+                <button id="btnDisableAccount" class="action-btn" type="button" disabled>停用帳號</button>
+                <button id="btnDeleteAccount" class="action-btn" type="button" disabled>刪除帳號</button>
+              </div>
+            </div>
+
+            <section class="APTSemployee-note" aria-label="注意事項">
+              <ol class="note-list">
+                <li>停用或刪除帳戶須輸入密碼方可停用/刪除帳戶</li>
+                <li>變更電子信箱/密碼皆須輸入原密碼後方可變更電子信箱/密碼</li>
+              </ol>
+            </section>
+
+            <div class="APTSemployee-bottom">
+              <button id="btnSave" class="bottom-btn" type="button" disabled>儲存資訊</button>
+              <button id="btnEdit" class="bottom-btn" type="button">編輯資訊</button>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div id="avatarPreviewModal" class="m-modal is-hidden" aria-hidden="true">
+    <div class="m-backdrop" data-close="avatarPreview"></div>
+    <div class="m-card" role="dialog" aria-label="大頭貼預覽">
+      <button id="btnCloseAvatarPreview" class="m-close" type="button" aria-label="關閉">✕</button>
+      <div class="m-body">
+        <img id="avatarPreviewImg" class="m-avatar" src="../../輔助檔案/account/employee/null.png" alt="大頭貼全清預覽">
+      </div>
+    </div>
+  </div>
+
+  <div id="avatarEditModal" class="m-modal is-hidden" aria-hidden="true">
+    <div class="m-backdrop" data-close="avatarEdit"></div>
+    <div class="m-card" role="dialog" aria-label="大頭貼變更">
+      <button id="btnCloseAvatarEdit" class="m-close" type="button" aria-label="關閉">✕</button>
+
+      <div class="m-body">
+        <div class="crop-wrap" aria-label="裁切預覽區">
+          <div class="crop-box">
+            <img id="avatarCropImg" class="crop-img" src="../../輔助檔案/account/employee/null.png" alt="裁切預覽">
+          </div>
+        </div>
+
+        <div class="crop-actions">
+          <button id="btnAvatarApply" class="crop-btn" type="button">變更圖片</button>
+
+          <label class="crop-btn file-btn" for="avatarFileInput">
+            選擇圖片
+            <input id="avatarFileInput" type="file" accept="image/png,image/jpeg" hidden>
+          </label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="APTSemployeePwdModal" class="APTSemployee-modal is-hidden" aria-hidden="true">
+    <div class="APTSemployee-modal__backdrop" data-close="APTSemployeePwd"></div>
+    <div class="APTSemployee-modal__card" role="dialog" aria-modal="true" aria-labelledby="APTSemployeePwdTitle">
+      <button id="btnCloseAPTSemployeePwdModal" class="APTSemployee-modal__close" type="button" aria-label="關閉">✕</button>
+
+      <div class="APTSemployee-modal__body">
+        <h2 id="APTSemployeePwdTitle" class="APTSemployee-modal__title">密碼驗證</h2>
+        <p id="APTSemployeePwdDesc" class="APTSemployee-modal__desc">請輸入密碼後繼續操作</p>
+
+        <div class="APTSemployee-modal__group">
+          <label class="APTSemployee-modal__label" for="APTSemployeePwdCurrent">原密碼</label>
+          <div class="APTSemployee-pwd-wrap">
+            <input id="APTSemployeePwdCurrent" class="APTSemployee-input APTSemployee-input--pwd" type="password" autocomplete="new-password">
+            <button id="btnToggleAPTSemployeePwdCurrent" class="APTSemployee-icon-btn" type="button" aria-pressed="false" aria-label="顯示或隱藏原密碼">👁</button>
+          </div>
+        </div>
+
+        <div id="APTSemployeePwdNewGroup" class="APTSemployee-modal__group is-hidden">
+          <label class="APTSemployee-modal__label" for="APTSemployeePwdNew">新密碼</label>
+          <div class="APTSemployee-pwd-wrap">
+            <input id="APTSemployeePwdNew" class="APTSemployee-input APTSemployee-input--pwd" type="password" autocomplete="new-password">
+            <button id="btnToggleAPTSemployeePwdNew" class="APTSemployee-icon-btn" type="button" aria-pressed="false" aria-label="顯示或隱藏新密碼">👁</button>
+          </div>
+        </div>
+
+        <div class="APTSemployee-modal__actions">
+          <button id="btnConfirmAPTSemployeePwdModal" class="APTSemployee-modal__btn" type="button">確定</button>
+          <button id="btnCancelAPTSemployeePwdModal" class="APTSemployee-modal__btn APTSemployee-modal__btn--secondary" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
