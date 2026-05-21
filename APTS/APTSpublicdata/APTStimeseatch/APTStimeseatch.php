@@ -106,3 +106,4 @@ function apts_usp_response(string $procedureName, array $payload): void
 }
 
 apts_usp_response("usp_APTStimeseatch", apts_request_payload());
+?>
