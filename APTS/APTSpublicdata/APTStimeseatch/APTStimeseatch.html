@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTStimeseatch.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTStimeseatch.js" defer></script>
+</head>
+
+<body class="APTStimeseatch-page" data-root="../../../" data-parent-href="../APTSpublicdata.html"> <!-- APTStimeseatch 為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTStimeseatch-section">
+        <div class="APTStimeseatch-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTStimeseatch-title-logo" alt="APTStimeseatch-title-logo">
+
+          <div class="APTStimeseatch-title-text-wrap">
+            <h1 class="APTStimeseatch-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTStimeseatch-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTStimeseatch-panel">
+          <h2 class="APTStimeseatch-panel-title">時刻調整</h2>
+
+          <section class="APTStimeseatch-selector" aria-label="時刻查詢條件">
+            <div class="APTStimeseatch-field">
+              <label class="APTStimeseatch-label" for="routeSelect">路線選擇</label>
+              <select id="routeSelect" class="APTStimeseatch-select">
+                <option value="">請選擇路線</option>
+              </select>
+            </div>
+
+            <div class="APTStimeseatch-field">
+              <label class="APTStimeseatch-label" for="daySelect">發車日選擇</label>
+              <select id="daySelect" class="APTStimeseatch-select">
+                <option value="">請選擇發車日</option>
+              </select>
+            </div>
+          </section>
+
+          <section id="editor" class="APTStimeseatch-editor is-hidden" aria-label="時刻編輯區">
+            <div class="APTStimeseatch-editor-head">
+              <h3 id="editorTitle" class="APTStimeseatch-route-title"></h3>
+              <div id="editorSummary" class="APTStimeseatch-summary"></div>
+            </div>
+
+            <div id="timeArea" class="APTStimeseatch-time-area"></div>
+
+            <div class="APTStimeseatch-actions">
+              <button id="btnAdd" class="APTStimeseatch-btn" type="button">新增時間</button>
+              <button id="btnSave" class="APTStimeseatch-btn" type="button" disabled>儲存</button>
+              <button id="btnReload" class="APTStimeseatch-btn APTStimeseatch-btn--sub" type="button" disabled>重新載入</button>
+              <button id="btnCancel" class="APTStimeseatch-btn APTStimeseatch-btn--sub" type="button" disabled>取消</button>
+            </div>
+          </section>
+
+          <div id="APTStimeseatchMessage" class="APTStimeseatch-message" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

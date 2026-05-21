@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSbusnews.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSbusnews.js" defer></script>
+</head>
+
+<body class="APTSbusnews-page" data-root="../../../" data-parent-href="../APTSpublicdata.html"> <!-- APTSbusnews 為第四層 -->
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：APTSbusnews.html
+頁面層級：第四級頁面（父層：APTSpublicdata.html）
+頁面用途：公告調整後臺管理頁
+頁面責任：
+- 顯示阿偌亞客運企業資訊系統標題
+- 透過日期或公告編號選擇公告
+- 顯示公告內容後允許修改相關、摘要、詳細資訊
+- 管理公告附件之新增、修改與刪除
+資料處理：
+- newsID 僅可選取，不可修改
+- 公告內容與附件管理由 APTSbusnews.php 處理
+========================================================================== -->
+
+  <div class="menubackgroundcolor-bg">
+
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTSbusnews-section">
+
+        <div class="APTSbusnews-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSbusnews-title-logo" alt="APTSbusnews-title-logo">
+
+          <div class="APTSbusnews-title-text-wrap">
+            <h1 class="APTSbusnews-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSbusnews-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSbusnews-panel">
+          <h2 class="APTSbusnews-panel-title">公告調整</h2>
+          <p class="APTSbusnews-text">請先選擇發布日期或公告編號，選擇後才會顯示公告資料</p>
+
+          <section class="APTSbusnews-selector" aria-label="公告選擇區">
+            <div class="APTSbusnews-field">
+              <label class="APTSbusnews-label" for="newsDateSelect">選擇日期</label>
+              <select id="newsDateSelect" class="APTSbusnews-select">
+                <option value="">請選擇日期</option>
+              </select>
+            </div>
+
+            <div class="APTSbusnews-field">
+              <label class="APTSbusnews-label" for="newsIdSelect">選擇公告編號</label>
+              <select id="newsIdSelect" class="APTSbusnews-select">
+                <option value="">請選擇公告編號</option>
+              </select>
+            </div>
+          </section>
+
+          <div class="APTSbusnews-top-actions" aria-label="公告新增與刪除操作">
+            <button id="btnCreateNews" class="APTSbusnews-btn" type="button">新增公告</button>
+            <button id="btnDeleteNews" class="APTSbusnews-btn APTSbusnews-btn--danger" type="button" disabled>刪除公告</button>
+          </div>
+
+          <section id="APTSbusnewsEditor" class="APTSbusnews-editor is-hidden" aria-label="公告資料編輯區">
+            <div class="APTSbusnews-form-grid">
+              <div id="newsIdField" class="APTSbusnews-field">
+                <label class="APTSbusnews-label" for="newsID">公告編號</label>
+                <input id="newsID" class="APTSbusnews-input" type="text" disabled>
+              </div>
+
+              <div id="newsDateField" class="APTSbusnews-field">
+                <label class="APTSbusnews-label" for="newsdate">發佈日期 <span class="must">*</span></label>
+                <input id="newsdate" class="APTSbusnews-input" type="date" disabled>
+              </div>
+
+              <div class="APTSbusnews-field APTSbusnews-field--full">
+                <label class="APTSbusnews-label" for="relat">相關</label>
+                <input id="relat" class="APTSbusnews-input" type="text" placeholder="請輸入相關路線、事項或分類">
+              </div>
+
+              <div class="APTSbusnews-field APTSbusnews-field--full">
+                <label class="APTSbusnews-label" for="summary">摘要 <span class="must">*</span></label>
+                <textarea id="summary" class="APTSbusnews-textarea" rows="3" placeholder="摘要不可空白"></textarea>
+              </div>
+
+              <div class="APTSbusnews-field APTSbusnews-field--full">
+                <label class="APTSbusnews-label" for="information">詳細資訊 <span class="must">*</span></label>
+                <textarea id="information" class="APTSbusnews-textarea" rows="6" placeholder="詳細資訊不可空白"></textarea>
+              </div>
+            </div>
+
+            <div class="APTSbusnews-actions">
+              <button id="btnSaveNews" class="APTSbusnews-btn" type="button">儲存</button>
+              <button id="btnReloadNews" class="APTSbusnews-btn APTSbusnews-btn--sub" type="button">重新載入</button>
+              <button id="btnCancelNews" class="APTSbusnews-btn APTSbusnews-btn--sub" type="button">取消</button>
+            </div>
+
+            <section class="APTSbusnews-files" aria-label="附件管理">
+              <h3 class="APTSbusnews-subtitle">附件管理</h3>
+              <p class="APTSbusnews-file-note">
+                新增附件需上傳檔案並輸入附件標題<br>修改附件可只改標題，亦可重新上傳檔案<br>刪除附件會刪除該筆附件資料
+              </p>
+
+              <div id="fileList" class="APTSbusnews-file-list"></div>
+
+              <div class="APTSbusnews-file-card APTSbusnews-file-card--new">
+                <h4 class="APTSbusnews-file-title">新增附件</h4>
+
+                <div class="APTSbusnews-file-grid">
+                  <label class="APTSbusnews-file-label" for="newFileTitle">附件標題名稱</label>
+                  <input id="newFileTitle" class="APTSbusnews-input" type="text" placeholder="上傳附件時必填">
+
+                  <label class="APTSbusnews-file-label" for="newFileInput">檔案上傳</label>
+                  <div class="APTSbusnews-file-choose-wrap">
+                    <input id="newFileInput" class="APTSbusnews-file-input" type="file">
+                    <label class="APTSbusnews-file-choose-btn" for="newFileInput">選擇檔案</label>
+                    <span id="newFileName" class="APTSbusnews-file-name-text">未選擇任何檔案</span>
+                  </div>
+                </div>
+
+                <div class="APTSbusnews-file-actions">
+                  <button id="btnAddFile" class="APTSbusnews-btn" type="button">新增附件</button>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <div id="APTSbusnewsMessage" class="APTSbusnews-message" aria-live="polite"></div>
+        </div>
+
+      </section>
+    </main>
+  </div>
+</body>
+</html>

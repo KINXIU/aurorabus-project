@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSticketseatch.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSticketseatch.js" defer></script>
+</head>
+
+<body class="APTSticketseatch-page" data-root="../../../" data-parent-href="../APTSpublicdata.html"> <!-- APTSticketseatch 為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTSticketseatch-section">
+        <div class="APTSticketseatch-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSticketseatch-title-logo" alt="APTSticketseatch-title-logo">
+
+          <div class="APTSticketseatch-title-text-wrap">
+            <h1 class="APTSticketseatch-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSticketseatch-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSticketseatch-panel">
+          <h2 class="APTSticketseatch-panel-title">路線票價、段次及售票區間調整</h2>
+          <p class="APTSticketseatch-text">請選擇路線種類與路線，選定後才會顯示調整資料</p>
+
+          <section class="APTSticketseatch-selector" aria-label="路線票價選擇區">
+            <div class="APTSticketseatch-field">
+              <label class="APTSticketseatch-label" for="routeTypeSelect">路線種類</label>
+              <select id="routeTypeSelect" class="APTSticketseatch-select">
+                <option value="">請選擇路線種類</option>
+                <option value="NTP_city">新北市區</option>
+                <option value="TY_city">桃園市區</option>
+                <option value="FB_freeway">國道客運</option>
+              </select>
+            </div>
+
+            <div class="APTSticketseatch-field">
+              <label class="APTSticketseatch-label" for="routeSelect">路線</label>
+              <select id="routeSelect" class="APTSticketseatch-select">
+                <option value="">請選擇路線</option>
+              </select>
+            </div>
+          </section>
+
+          <section id="APTSticketseatchEditor" class="APTSticketseatch-editor is-hidden" aria-label="路線票價調整資料區">
+            <div class="APTSticketseatch-editor-head">
+              <h3 id="routeTitle" class="APTSticketseatch-route-title"></h3>
+
+              <div class="APTSticketseatch-direction" role="radiogroup" aria-label="起訖方向">
+                <label class="APTSticketseatch-radio">
+                  <input id="dirGo" type="radio" name="rsDirection" value="go" checked>
+                  <span>順行</span>
+                </label>
+
+                <label class="APTSticketseatch-radio">
+                  <input id="dirBack" type="radio" name="rsDirection" value="back">
+                  <span>逆行</span>
+                </label>
+              </div>
+            </div>
+
+            <div id="modeHint" class="APTSticketseatch-mode-hint"></div>
+            <div id="dataArea" class="APTSticketseatch-data-area"></div>
+
+            <div class="APTSticketseatch-actions">
+              <button id="btnSave" class="APTSticketseatch-btn" type="button" disabled>儲存設定</button>
+              <button id="btnReload" class="APTSticketseatch-btn APTSticketseatch-btn--sub" type="button" disabled>重新載入</button>
+              <button id="btnCancel" class="APTSticketseatch-btn APTSticketseatch-btn--sub" type="button" disabled>取消變更</button>
+            </div>
+          </section>
+
+          <div id="APTSticketseatchMessage" class="APTSticketseatch-message" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,491 @@
+/* ==========================================================================
+[A 模組資訊]
+檔案名稱：APTSbusnews.css
+用途：APTSbusnews.html（公告調整後臺管理頁）之頁面排版、公告表單與附件管理樣式
+作用範圍：
+- .APTSbusnews-title-wrap：Logo + 系統標題橫向置中排列
+- .APTSbusnews-panel：公告調整遮罩面板
+- .APTSbusnews-selector：日期 / 公告編號選擇區
+- .APTSbusnews-editor：公告內容與附件管理區
+========================================================================== */
+
+/* ==========================================================================
+[B 系統標題區域]
+========================================================================== */
+
+.APTSbusnews-section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 24px 34px;
+}
+
+.APTSbusnews-title-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.APTSbusnews-title-logo{
+  max-width: 150px;
+  max-height: 90px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.APTSbusnews-title-text-wrap{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.APTSbusnews-title{
+  font-size: 50px;
+  color: blue;
+  margin: 0;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.APTSbusnews-title-en{
+  width: 100%;
+  margin: 6px 0 0;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow:
+    0 0 6px rgba(0, 217, 255, 0.95),
+    0 0 12px rgba(0, 140, 255, 0.75),
+    0 2px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* ==========================================================================
+[C 公告調整遮罩區塊]
+========================================================================== */
+
+.APTSbusnews-panel{
+  width: min(1180px, 94%);
+  margin: 0 auto;
+  padding: 22px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 18px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+}
+
+.APTSbusnews-panel-title{
+  width: 100%;
+  margin: 0 0 18px;
+  color: blue;
+  font-size: 45px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.APTSbusnews-text{
+  font-size: 30px;
+  color: purple;
+  text-align: center;
+  margin: 0 0 24px;
+}
+
+.APTSbusnews-selector{
+  width: min(1000px, 100%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.APTSbusnews-editor{
+  width: min(1040px, 100%);
+  display: grid;
+  gap: 24px;
+}
+
+.APTSbusnews-form-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(260px, 1fr));
+  gap: 20px 28px;
+  padding: 22px;
+  border-radius: 18px;
+  background: antiquewhite;
+}
+
+.APTSbusnews-field{
+  display: grid;
+  gap: 8px;
+}
+
+.APTSbusnews-field--full{
+  grid-column: 1 / -1;
+}
+
+.APTSbusnews-field--wide{
+  grid-column: 1 / -1;
+}
+
+.APTSbusnews-label,
+.APTSbusnews-file-label{
+  color: blue;
+  font-size: 30px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.must{
+  color: red;
+}
+
+.APTSbusnews-input,
+.APTSbusnews-select,
+.APTSbusnews-textarea{
+  width: 100%;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: black;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 10px 18px rgba(0,0,0,.14);
+  font-size: 24px;
+  font-weight: 500;
+  outline: none;
+}
+
+.APTSbusnews-input,
+.APTSbusnews-select{
+  min-height: 54px;
+}
+
+.APTSbusnews-textarea{
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.5;
+}
+
+.APTSbusnews-input:disabled{
+  opacity: .72;
+  cursor: default;
+}
+
+.APTSbusnews-select:disabled{
+  opacity: .72;
+  cursor: default;
+  color: rgba(0, 0, 0, .52);
+  background: rgba(210, 210, 210, .78);
+  box-shadow: 0 6px 12px rgba(0,0,0,.10);
+  filter: grayscale(.45);
+}
+
+.APTSbusnews-actions,
+.APTSbusnews-file-actions{
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.APTSbusnews-btn{
+  min-width: 160px;
+  min-height: 52px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,.85);
+  color: blue;
+  background: rgba(180, 160, 255, .62);
+  box-shadow: 0 10px 18px rgba(0,0,0,.20);
+  font-size: 25px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+}
+
+.APTSbusnews-btn:not(:disabled):hover{
+  filter: brightness(1.05);
+}
+
+.APTSbusnews-btn:not(:disabled):active{
+  transform: scale(.97);
+}
+
+.APTSbusnews-btn--sub{
+  background: rgba(255,255,255,.62);
+}
+
+.APTSbusnews-btn--danger{
+  background: rgba(255, 120, 120, .72);
+}
+
+.APTSbusnews-btn:disabled,
+.APTSbusnews-btn--sub:disabled,
+.APTSbusnews-btn--danger:disabled{
+  color: rgba(0, 0, 255, .45);
+  background: rgba(210, 210, 210, .78);
+  border-color: rgba(255,255,255,.6);
+  box-shadow: 0 6px 12px rgba(0,0,0,.10);
+  opacity: .68;
+  cursor: default;
+  filter: grayscale(.45);
+  transform: none;
+}
+
+.APTSbusnews-btn:disabled:hover,
+.APTSbusnews-btn--sub:disabled:hover,
+.APTSbusnews-btn--danger:disabled:hover,
+.APTSbusnews-btn:disabled:active,
+.APTSbusnews-btn--sub:disabled:active,
+.APTSbusnews-btn--danger:disabled:active{
+  filter: grayscale(.45);
+  transform: none;
+}
+
+/* ==========================================================================
+[D 附件管理]
+========================================================================== */
+
+.APTSbusnews-files{
+  display: grid;
+  gap: 18px;
+}
+
+.APTSbusnews-subtitle{
+  margin: 0;
+  color: blue;
+  font-size: 36px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.APTSbusnews-file-note{
+  margin: 0;
+  color: purple;
+  font-size: 22px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.APTSbusnews-file-list{
+  display: grid;
+  gap: 18px;
+}
+
+.APTSbusnews-file-card{
+  padding: 20px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.34);
+  box-shadow: 0 10px 20px rgba(0,0,0,.14);
+  display: grid;
+  gap: 16px;
+}
+
+.APTSbusnews-file-card--new{
+  background: rgba(255,255,255,.48);
+}
+
+.APTSbusnews-file-title{
+  margin: 0;
+  color: blue;
+  font-size: 30px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.APTSbusnews-file-grid{
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 14px 18px;
+  align-items: center;
+}
+
+.APTSbusnews-file-display,
+.APTSbusnews-file-choose-wrap{
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-radius: 14px;
+  padding: 8px 12px;
+  background: rgba(255,255,255,.82);
+  box-shadow: 0 10px 18px rgba(0,0,0,.14);
+  display: flex;
+  align-items: center;
+}
+
+.APTSbusnews-file-display{
+  opacity: .72;
+  cursor: default;
+}
+
+.APTSbusnews-file-input{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.APTSbusnews-file-choose-wrap{
+  justify-content: flex-start;
+  gap: 14px;
+  overflow: hidden;
+}
+
+.APTSbusnews-file-choose-btn{
+  min-width: 160px;
+  min-height: 52px;
+  padding: 0 18px;
+  border-radius: 14px;
+  border: 2px solid rgba(255,255,255,.85);
+  color: blue;
+  background: rgba(180, 160, 255, .62);
+  box-shadow: 0 10px 18px rgba(0,0,0,.20);
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+}
+
+.APTSbusnews-file-choose-btn:hover{
+  filter: brightness(1.05);
+}
+
+.APTSbusnews-file-choose-btn:active{
+  transform: scale(.97);
+}
+
+.APTSbusnews-file-name-text,
+.APTSbusnews-file-path{
+  color: black;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.APTSbusnews-file-path{
+  width: 100%;
+}
+
+.APTSbusnews-file-name-text{
+  flex: 1;
+  min-width: 0;
+  color: rgba(0,0,0,.56);
+  font-size: 25px;
+  font-weight: 400;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  user-select: none;
+}
+
+.APTSbusnews-file-name-text.is-empty{
+  opacity: 0;
+}
+
+.APTSbusnews-file-muted{
+  color: rgba(0,0,0,.68);
+  font-size: 25px;
+  text-align: center;
+}
+
+.APTSbusnews-message{
+  min-height: 36px;
+  margin-top: 18px;
+  color: blue;
+  font-size: 25px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.APTSbusnews-message.is-error{
+  color: red;
+}
+
+.is-hidden{
+  display: none !important;
+}
+
+/* ==========================================================================
+[E RWD響應式設定]
+========================================================================== */
+
+@media (max-width: 900px){
+  .APTSbusnews-selector,
+  .APTSbusnews-form-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .APTSbusnews-file-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .APTSbusnews-file-label{
+    text-align: left;
+  }
+}
+
+@media (max-width: 700px){
+  .APTSbusnews-section{
+    padding: 0 14px 44px;
+  }
+
+  .APTSbusnews-title-wrap{
+    flex-direction: column;
+    margin-top: 26px;
+    margin-bottom: 18px;
+  }
+
+  .APTSbusnews-title{
+    font-size: 36px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .APTSbusnews-title-en{
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .APTSbusnews-panel{
+    width: min(560px, 92%);
+    padding: 22px 18px 26px;
+  }
+
+  .APTSbusnews-panel-title{
+    font-size: 30px;
+  }
+
+  .APTSbusnews-text{
+    font-size: 25px;
+  }
+
+  .APTSbusnews-label,
+  .APTSbusnews-file-label{
+    font-size: 20px;
+  }
+
+  .APTSbusnews-input,
+  .APTSbusnews-select,
+  .APTSbusnews-textarea,
+  .APTSbusnews-btn,
+  .APTSbusnews-file-choose-btn{
+    font-size: 20px;
+  }
+}

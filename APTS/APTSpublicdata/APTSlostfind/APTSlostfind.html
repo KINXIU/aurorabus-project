@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSlostfind.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSlostfind.js" defer></script>
+</head>
+
+<body class="APTSlostfind-page" data-root="../../../" data-parent-href="../APTSpublicdata.html"> <!-- APTSlostfind 為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+    <main>
+    <section class="APTSlostfind-section">
+
+      <div class="APTSlostfind-title-wrap">
+        <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSlostfind-title-logo js-logo-animation" alt="APTSlostfind-title-logo">
+
+        <div class="APTSlostfind-title-text-wrap">
+          <h1 class="APTSlostfind-title">阿偌亞客運企業資訊系統</h1>
+          <p class="APTSlostfind-title-en">Aurora Passenger Transportation System</p>
+        </div>
+      </div>
+
+      <div class="APTSlostfind-panel">
+        <h2 class="APTSlostfind-panel-title">失物招領調整作業</h2>
+        <p class="APTSlostfind-text">請先選擇拾獲日期或失物編號，選擇後才會顯示失物資料</p>
+
+        <section class="APTSlostfind-selector" aria-label="失物招領選擇區">
+          <div class="APTSlostfind-field">
+            <label class="APTSlostfind-label" for="lostfindDateSelect">發佈日期</label>
+            <select id="lostfindDateSelect" class="APTSlostfind-select">
+              <option value="">請選擇日期</option>
+            </select>
+          </div>
+
+          <div class="APTSlostfind-field">
+            <label class="APTSlostfind-label" for="lostfindIdSelect">失物編號</label>
+            <select id="lostfindIdSelect" class="APTSlostfind-select">
+              <option value="">請選擇失物編號</option>
+            </select>
+          </div>
+        </section>
+
+        <div class="APTSlostfind-top-actions" aria-label="新增與刪除操作">
+          <button id="btnCreateLostfind" class="APTSlostfind-btn" type="button">新增失物資料</button>
+          <button id="btnDeleteLostfind" class="APTSlostfind-btn APTSlostfind-btn--danger" type="button" disabled>刪除失物資料</button>
+        </div>
+
+        <section id="APTSlostfindEditor" class="APTSlostfind-editor is-hidden" aria-label="失物資料編輯區">
+          <div class="APTSlostfind-form-grid">
+            <div id="lostfindIdField" class="APTSlostfind-field">
+              <label class="APTSlostfind-label" for="lostfindID">失物編號</label>
+              <input id="lostfindID" class="APTSlostfind-input" type="text" disabled placeholder="系統自動產生">
+            </div>
+
+            <div id="lostfindDateField" class="APTSlostfind-field">
+              <label class="APTSlostfind-label" for="lostfinddate">拾獲日期 <span class="must">*</span></label>
+              <input id="lostfinddate" class="APTSlostfind-input" type="date">
+            </div>
+
+            <div class="APTSlostfind-field APTSlostfind-field--full">
+              <label class="APTSlostfind-label" for="finditems">拾獲物品 <span class="must">*</span></label>
+              <input id="finditems" class="APTSlostfind-input" type="text" placeholder="請輸入物品名稱">
+            </div>
+
+            <div class="APTSlostfind-field APTSlostfind-field--full">
+              <label class="APTSlostfind-label" for="itemsstyle">物品特徵</label>
+              <textarea id="itemsstyle" class="APTSlostfind-textarea" rows="4" placeholder="請輸入物品特徵描述"></textarea>
+            </div>
+
+            <div class="APTSlostfind-field APTSlostfind-field--full">
+              <label class="APTSlostfind-label" for="mainstaID">拾獲場站 <span class="must">*</span></label>
+              <select id="mainstaID" class="APTSlostfind-select">
+                <option value="">請選擇場站</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="APTSlostfind-actions">
+            <button id="btnSaveLostfind" class="APTSlostfind-btn" type="button" disabled>儲存設定</button>
+            <button id="btnReloadLostfind" class="APTSlostfind-btn APTSlostfind-btn--sub" type="button" disabled>重新載入</button>
+            <button id="btnCancelLostfind" class="APTSlostfind-btn APTSlostfind-btn--sub" type="button" disabled>取消變更</button>
+          </div>
+        </section>
+
+        <div id="APTSlostfindMessage" class="APTSlostfind-message" aria-live="polite"></div>
+      </div>
+
+    </section>
+  </main>
+  </div>
+</body>
+</html>
