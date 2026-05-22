@@ -9,8 +9,10 @@ document.addEventListener("DOMContentLoaded", () => {
     titleDefault: "收費標準",
     fixedPdfName: "ticketfee.pdf",
     fixedWordName: "ticketfee.docx",
+    fixedTxtName: "ticketfee.txt",
     pdfUrl: "../../../ticketfee/ticketfee.pdf",
     wordUrl: "../../../ticketfee/ticketfee.docx",
+    txtUrl: "../../../ticketfee/ticketfee.txt",
     saveUrl: "APTSticketfee.php",
   };
 
@@ -22,6 +24,9 @@ document.addEventListener("DOMContentLoaded", () => {
     statusText: $("statusText"),
     pdfExistState: $("pdfExistState"),
     wordExistState: $("wordExistState"),
+    txtExistState: $("txtExistState"),
+    txtPreview: $("txtPreview"),
+    txtPreviewState: $("txtPreviewState"),
     pdfInput: $("pdfInput"),
     wordInput: $("wordInput"),
     pdfSelectedName: $("pdfSelectedName"),
@@ -43,6 +48,7 @@ document.addEventListener("DOMContentLoaded", () => {
     isValid: false,
     initialPdfExists: true,
     initialWordExists: true,
+    initialTxtExists: true,
     isSaving: false,
   };
 
@@ -77,6 +83,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     target.textContent = "尚未選擇檔案";
     target.classList.remove("has-file");
+  };
+
+  const setTxtPreview = (text = "", status = "尚未讀取", type = "") => {
+    if (els.txtPreview) {
+      els.txtPreview.value = text;
+    }
+
+    if (els.txtPreviewState) {
+      els.txtPreviewState.textContent = status;
+      els.txtPreviewState.classList.toggle("is-dirty", type === "dirty");
+      els.txtPreviewState.classList.toggle("is-delete", type === "error");
+    }
+  };
+
+  const fetchJson = async (url, options = {}) => {
+    const response = await fetch(url, {
+      cache: "no-store",
+      ...options,
+    });
+
+    let data = null;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("Word 文字讀取失敗");
+    }
+
+    if (!response.ok || !data.ok) {
+      throw new Error(data.message || "Word 文字讀取失敗");
+    }
+
+    return data;
   };
 
   const markDirty = () => {
@@ -208,14 +246,57 @@ document.addEventListener("DOMContentLoaded", () => {
     target.classList.toggle("is-missing", !exists);
   };
 
+  const loadOfficialWordText = async () => {
+    if (!state.initialWordExists) {
+      setTxtPreview("", "Word 不存在", "error");
+      return;
+    }
+
+    try {
+      const data = await fetchJson(`${MODULE_FILE.saveUrl}?action=getWordText&t=${Date.now()}`);
+      setTxtPreview(data.text || "", data.text ? "已讀取正式 Word 前 80 字" : "Word 無文字", data.text ? "" : "error");
+    } catch (error) {
+      setTxtPreview("", error.message || "Word 文字讀取失敗", "error");
+    }
+  };
+
+  const previewSelectedWordText = async () => {
+    if (!state.selectedWordFile) {
+      await loadOfficialWordText();
+      return;
+    }
+
+    if (!hasDocxExtension(state.selectedWordFile)) {
+      setTxtPreview("", "請選擇 .docx 檔", "error");
+      return;
+    }
+
+    setTxtPreview("", "讀取新 Word 中", "dirty");
+
+    const formData = new FormData();
+    formData.append("wordFile", state.selectedWordFile, state.selectedWordFile.name);
+
+    try {
+      const data = await fetchJson(`${MODULE_FILE.saveUrl}?action=previewWordText`, {
+        method: "POST",
+        body: formData,
+      });
+      setTxtPreview(data.text || "", data.text ? "新 Word 前 80 字預覽" : "Word 無文字", data.text ? "dirty" : "error");
+    } catch (error) {
+      setTxtPreview("", error.message || "Word 文字讀取失敗", "error");
+    }
+  };
+
   const loadInitialState = async () => {
-    const [pdfExists, wordExists] = await Promise.all([
+    const [pdfExists, wordExists, txtExists] = await Promise.all([
       checkFileExists(MODULE_FILE.pdfUrl),
       checkFileExists(MODULE_FILE.wordUrl),
+      checkFileExists(MODULE_FILE.txtUrl),
     ]);
 
     state.initialPdfExists = pdfExists;
     state.initialWordExists = wordExists;
+    state.initialTxtExists = txtExists;
 
     if (els.title) {
       els.title.value = MODULE_FILE.titleDefault;
@@ -223,13 +304,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     setExistBadge(els.pdfExistState, pdfExists, MODULE_FILE.fixedPdfName);
     setExistBadge(els.wordExistState, wordExists, MODULE_FILE.fixedWordName);
+    setExistBadge(els.txtExistState, txtExists, MODULE_FILE.fixedTxtName);
 
     if (!pdfExists || !wordExists) {
       setMessage("正式收費標準檔案需 PDF 與 Word 成對存在，請重新上傳完整檔案", "error");
+    } else if (!txtExists) {
+      setMessage("TXT 內容會在下次儲存時由 Word 自動產生", "error");
     } else {
       setMessage("");
     }
 
+    await loadOfficialWordText();
     updateButtonState();
   };
 
@@ -244,11 +329,12 @@ document.addEventListener("DOMContentLoaded", () => {
     updateButtonState();
   };
 
-  const handleWordChange = () => {
+  const handleWordChange = async () => {
     state.selectedWordFile = els.wordInput?.files?.[0] || null;
     setFileName(els.wordSelectedName, state.selectedWordFile);
     markDirty();
     updateButtonState();
+    await previewSelectedWordText();
   };
 
   const clearPdf = () => {
@@ -259,12 +345,13 @@ document.addEventListener("DOMContentLoaded", () => {
     updateButtonState();
   };
 
-  const clearWord = () => {
+  const clearWord = async () => {
     if (els.wordInput) els.wordInput.value = "";
     state.selectedWordFile = null;
     setFileName(els.wordSelectedName, null);
     markDirty();
     updateButtonState();
+    await loadOfficialWordText();
   };
 
   const markDelete = () => {
@@ -274,7 +361,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateButtonState();
   };
 
-  const cancelChanges = () => {
+  const cancelChanges = async () => {
     if (state.isDirty) {
       const confirmed = window.confirm("目前資料已有變動，確定要取消並清除未儲存的變更嗎？");
 
@@ -296,6 +383,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setFileName(els.pdfSelectedName, null);
     setFileName(els.wordSelectedName, null);
     setMessage("已取消變更", "success");
+    await loadOfficialWordText();
     alert("已取消變更");
     updateButtonState();
   };
