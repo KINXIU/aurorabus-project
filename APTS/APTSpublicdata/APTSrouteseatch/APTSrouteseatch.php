@@ -105,5 +105,5 @@ function apts_usp_response(string $procedureName, array $payload): void
     apts_json_response($decoded);
 }
 
-apts_usp_response("usp_APTSRS", apts_request_payload());
+apts_usp_response("usp_APTSrouteseatch", apts_request_payload());
 ?>

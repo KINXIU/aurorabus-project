@@ -1,0 +1,388 @@
+.APTSAHPTTSseatstate-section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 24px 34px;
+}
+
+.APTSAHPTTSseatstate-title-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.APTSAHPTTSseatstate-title-logo{
+  max-width: 150px;
+  max-height: 90px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.APTSAHPTTSseatstate-title-text-wrap{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.APTSAHPTTSseatstate-title{
+  margin: 0;
+  color: blue;
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.APTSAHPTTSseatstate-title-en{
+  width: 100%;
+  margin: 6px 0 0;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow:
+    0 0 6px rgba(0, 217, 255, .95),
+    0 0 12px rgba(0, 140, 255, .75),
+    0 2px 4px rgba(0, 0, 0, .35);
+}
+
+.APTSAHPTTSseatstate-panel{
+  width: min(1180px, 94%);
+  margin: 0 auto;
+  padding: 22px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 18px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+}
+
+.APTSAHPTTSseatstate-panel-title{
+  width: 100%;
+  margin: 0 0 8px;
+  color: blue;
+  font-size: 45px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.APTSAHPTTSseatstate-selector{
+  width: min(1120px, 100%);
+  display: grid;
+  grid-template-columns: minmax(380px, 1.6fr) minmax(260px, 1fr) minmax(220px, .9fr);
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.APTSAHPTTSseatstate-field{
+  display: grid;
+  gap: 8px;
+}
+
+.APTSAHPTTSseatstate-label{
+  color: blue;
+  font-size: 30px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.APTSAHPTTSseatstate-select,
+.APTSAHPTTSseatstate-input,
+.APTSAHPTTSseatstate-seat-input{
+  width: 100%;
+  min-height: 54px;
+  border: 0;
+  border-radius: 14px;
+  padding: 12px 16px;
+  color: black;
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 10px 18px rgba(0,0,0,.14);
+  font-size: 25px;
+  font-weight: 600;
+  outline: none;
+}
+
+.APTSAHPTTSseatstate-seat-input{
+  width: 120px;
+  min-height: 46px;
+  padding: 8px 10px;
+  text-align: center;
+  color: blue;
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 0 0 3px rgba(0,110,255,.16), 0 10px 18px rgba(0,0,0,.14);
+}
+
+.APTSAHPTTSseatstate-select:disabled,
+.APTSAHPTTSseatstate-input:disabled,
+.APTSAHPTTSseatstate-seat-input:disabled{
+  opacity: .72;
+  cursor: default;
+}
+
+.APTSAHPTTSseatstate-filter-actions,
+.APTSAHPTTSseatstate-actions{
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.APTSAHPTTSseatstate-filter-actions{
+  margin-bottom: 22px;
+}
+
+.APTSAHPTTSseatstate-editor{
+  width: min(760px, 100%);
+  display: grid;
+  gap: 18px;
+}
+
+.APTSAHPTTSseatstate-editor-head{
+  display: grid;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 18px;
+  background: antiquewhite;
+}
+
+.APTSAHPTTSseatstate-route-title{
+  margin: 0;
+  color: blue;
+  font-size: 36px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.APTSAHPTTSseatstate-route-title span{
+  display: block;
+  margin: 2px 0;
+}
+
+.APTSAHPTTSseatstate-summary{
+  color: purple;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.APTSAHPTTSseatstate-table-area{
+  display: grid;
+  gap: 16px;
+}
+
+.APTSAHPTTSseatstate-table-wrap{
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 18px;
+  background: antiquewhite;
+  box-shadow: 0 10px 20px rgba(0,0,0,.14);
+}
+
+.APTSAHPTTSseatstate-table{
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+}
+
+.APTSAHPTTSseatstate-table th,
+.APTSAHPTTSseatstate-table td{
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(0,0,0,.12);
+  color: black;
+  font-size: 25px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.APTSAHPTTSseatstate-table th{
+  color: blue;
+  font-size: 25px;
+  font-weight: 600;
+  background: rgba(255,255,255,.38);
+  white-space: nowrap;
+}
+
+.APTSAHPTTSseatstate-table .APTSAHPTTSseatstate-edit-th{
+  color: blue;
+  background: rgba(255,255,255,.38);
+}
+
+.APTSAHPTTSseatstate-table tr:last-child td{
+  border-bottom: 0;
+}
+
+.APTSAHPTTSseatstate-table tr.is-edited td{
+  background: rgba(255,244,202,.54);
+}
+
+.APTSAHPTTSseatstate-table tr.is-error td{
+  background: rgba(255,225,225,.66);
+}
+
+.APTSAHPTTSseatstate-tag{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  color: green;
+  background: rgba(223,255,235,.92);
+  font-size: 18px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.APTSAHPTTSseatstate-tag--stopped,
+.APTSAHPTTSseatstate-tag--danger{
+  color: red;
+  background: rgba(255,225,225,.92);
+}
+
+.APTSAHPTTSseatstate-tag--warn{
+  color: red;
+  background: rgba(255,244,202,.92);
+}
+
+.APTSAHPTTSseatstate-status{
+  max-width: 230px;
+  margin: 0 auto;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.APTSAHPTTSseatstate-btn{
+  min-width: 138px;
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 18px;
+  color: blue;
+  background: rgba(255,255,255,.78);
+  box-shadow: 0 8px 16px rgba(0,0,0,.14);
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.APTSAHPTTSseatstate-btn:not(:disabled):hover{
+  color: white;
+  background: linear-gradient(135deg, rgba(11,216,238,.95), rgba(29,126,255,.95));
+}
+
+.APTSAHPTTSseatstate-btn--sub{
+  background: rgba(255,255,255,.58);
+}
+
+.APTSAHPTTSseatstate-btn:disabled,
+.APTSAHPTTSseatstate-btn--sub:disabled{
+  color: rgba(0,0,255,.36);
+  background: rgba(230,230,230,.5);
+  cursor: default;
+  box-shadow: none;
+}
+
+.APTSAHPTTSseatstate-empty{
+  min-height: 150px;
+  display: grid;
+  place-items: center;
+  color: purple;
+  font-size: 25px;
+  font-weight: 600;
+  text-align: center;
+  border-radius: 18px;
+  background: antiquewhite;
+}
+
+.APTSAHPTTSseatstate-message{
+  width: min(980px, 100%);
+  min-height: 32px;
+  margin-top: 18px;
+  color: blue;
+  font-size: 20px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.APTSAHPTTSseatstate-message.is-error{
+  color: red;
+}
+
+.APTSAHPTTSseatstate-message.is-success{
+  color: green;
+}
+
+.is-hidden{
+  display: none !important;
+}
+
+@media (max-width: 1040px){
+  .APTSAHPTTSseatstate-selector{
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 760px){
+  .APTSAHPTTSseatstate-section{
+    padding: 12px 12px 28px;
+  }
+
+  .APTSAHPTTSseatstate-title-wrap{
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  .APTSAHPTTSseatstate-title{
+    white-space: normal;
+    font-size: 36px;
+  }
+
+  .APTSAHPTTSseatstate-title-en{
+    font-size: 15px;
+    letter-spacing: 1px;
+  }
+
+  .APTSAHPTTSseatstate-panel{
+    width: 100%;
+    padding: 16px 12px 24px;
+  }
+
+  .APTSAHPTTSseatstate-panel-title{
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+
+  .APTSAHPTTSseatstate-selector{
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .APTSAHPTTSseatstate-label,
+  .APTSAHPTTSseatstate-select,
+  .APTSAHPTTSseatstate-input,
+  .APTSAHPTTSseatstate-btn{
+    font-size: 20px;
+  }
+
+  .APTSAHPTTSseatstate-route-title{
+    font-size: 25px;
+  }
+
+  .APTSAHPTTSseatstate-summary{
+    font-size: 18px;
+  }
+}

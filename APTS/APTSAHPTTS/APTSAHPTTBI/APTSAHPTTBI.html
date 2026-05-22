@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSAHPTTBI.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSAHPTTBI.js" defer></script>
+</head>
+
+<body class="APTSAHPTTBI-page" data-root="../../../" data-parent-href="../APTSAHPTTS.html"> <!-- APTSAHPTTBI 為第四層 -->
+<!-- ==========================================================================
+[A 模組資訊]
+檔案名稱：APTSAHPTTBI.html
+頁面層級：第四級頁面（父層：APTSAHPTTS.html）
+頁面用途：訂票系統訂單異動後台
+頁面責任：
+- 查詢所有非歷史訂票訂單資料
+- 僅顯示 orderstate 為 notpaying / paid 的訂單
+- 僅未付與已付訂單可取消
+- 不修改訂單核心資料，例如路線、日期、票數、金額
+========================================================================== -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTSAHPTTBI-section">
+        <div class="APTSAHPTTBI-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSAHPTTBI-title-logo" alt="APTSAHPTTBI-title-logo">
+
+          <div class="APTSAHPTTBI-title-text-wrap">
+            <h1 class="APTSAHPTTBI-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSAHPTTBI-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSAHPTTBI-panel">
+          <h2 class="APTSAHPTTBI-panel-title">訂票系統訂單異動</h2>
+
+          <section class="APTSAHPTTBI-filter" aria-label="訂單查詢條件">
+            <div class="APTSAHPTTBI-field APTSAHPTTBI-field--keyword">
+              <label class="APTSAHPTTBI-label" for="keywordInput">關鍵字查詢</label>
+              <input id="keywordInput" class="APTSAHPTTBI-input" type="text" autocomplete="off" placeholder="訂單、付款、會員、路線、站點">
+            </div>
+
+            <div class="APTSAHPTTBI-field">
+              <label class="APTSAHPTTBI-label" for="orderStateSelect">訂單狀態</label>
+              <select id="orderStateSelect" class="APTSAHPTTBI-select">
+                <option value="">全部</option>
+                <option value="notpaying">未付</option>
+                <option value="paid">已付</option>
+              </select>
+            </div>
+
+            <div class="APTSAHPTTBI-field">
+              <label class="APTSAHPTTBI-label" for="sortSelect">篩選</label>
+              <select id="sortSelect" class="APTSAHPTTBI-select">
+                <option value="orderID">訂單編號</option>
+                <option value="orderdate">訂購日期</option>
+                <option value="traveldate">搭乘日期</option>
+              </select>
+            </div>
+
+            <div class="APTSAHPTTBI-field APTSAHPTTBI-field--date APTSAHPTTBI-field--date-from">
+              <label class="APTSAHPTTBI-label" for="dateFromInput">起始日期</label>
+              <input id="dateFromInput" class="APTSAHPTTBI-input" type="date">
+            </div>
+
+            <div class="APTSAHPTTBI-field APTSAHPTTBI-field--date APTSAHPTTBI-field--date-to">
+              <label class="APTSAHPTTBI-label" for="dateToInput">結束日期</label>
+              <input id="dateToInput" class="APTSAHPTTBI-input" type="date">
+            </div>
+          </section>
+
+          <div class="APTSAHPTTBI-filter-actions" aria-label="查詢操作">
+            <button id="btnSearch" class="APTSAHPTTBI-btn" type="button">查詢</button>
+            <button id="btnClear" class="APTSAHPTTBI-btn APTSAHPTTBI-btn--sub" type="button">清除條件</button>
+            <button id="btnReload" class="APTSAHPTTBI-btn APTSAHPTTBI-btn--sub" type="button">重新載入</button>
+          </div>
+
+          <div id="APTSAHPTTBIMessage" class="APTSAHPTTBI-message" aria-live="polite"></div>
+
+          <section class="APTSAHPTTBI-board" aria-label="非歷史訂單清單">
+            <div id="currentList" class="APTSAHPTTBI-list">請先查詢訂單資料</div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="confirmModal" class="APTSAHPTTBI-modal is-hidden" aria-hidden="true">
+    <div class="APTSAHPTTBI-modal__backdrop" data-close="confirm"></div>
+    <div class="APTSAHPTTBI-modal__card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <button id="confirmCloseBtn" class="APTSAHPTTBI-modal__close" type="button" aria-label="關閉">✕</button>
+      <div class="APTSAHPTTBI-modal__body">
+        <h2 id="confirmTitle" class="APTSAHPTTBI-modal__title">操作確認</h2>
+        <p id="confirmDesc" class="APTSAHPTTBI-modal__desc">請確認是否執行此操作</p>
+        <div class="APTSAHPTTBI-modal__actions">
+          <button id="confirmOkBtn" class="APTSAHPTTBI-modal__btn" type="button">確定</button>
+          <button id="confirmCancelBtn" class="APTSAHPTTBI-modal__btn APTSAHPTTBI-modal__btn--secondary" type="button">取消</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

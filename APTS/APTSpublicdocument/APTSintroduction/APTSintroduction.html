@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuroraBus 後台｜公司簡介調整</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="APTSintroduction.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSintroduction.js" defer></script>
+</head>
+
+<body class="APTSintroduction-page" data-root="../../../" data-parent-href="../APTSpublicdocument.html"> <!-- APTSintroduction 為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main class="APTSintroduction-main">
+      <section class="APTSintroduction-section" aria-labelledby="termsPageTitle">
+        <!-- APTSbusnews-style system header -->
+        <div class="APTSintroduction-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSintroduction-title-logo" alt="AuroraBus Logo">
+
+          <div class="APTSintroduction-title-text-wrap">
+            <h1 class="APTSintroduction-system-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSintroduction-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <!-- Main management panel -->
+        <div class="APTSintroduction-panel">
+          <h2 id="termsPageTitle" class="APTSintroduction-panel-title">公司簡介調整</h2>
+          <p class="APTSintroduction-text">管理會員端國道客運訂票系統使用的公司簡介 PDF 正式檔<br>Word 原始檔與系統自動產生的 TXT 摘要檔</p>
+
+          <form id="termsForm" class="APTSintroduction-form" novalidate>
+            <section class="APTSintroduction-card" aria-labelledby="termsInfoTitle">
+              <div class="APTSintroduction-card-head">
+                <h3 id="termsInfoTitle">公司簡介資訊</h3>
+                <span id="statusText" class="APTSintroduction-status">尚未變更</span>
+              </div>
+
+              <div class="APTSintroduction-field">
+                <label for="termsTitle">公司簡介標題</label>
+                <input id="termsTitle" class="APTSintroduction-input APTSintroduction-input--locked" type="text" value="公司簡介" readonly>
+              </div>
+            </section>
+
+            <section class="APTSintroduction-card" aria-labelledby="fixedFileTitle">
+              <div class="APTSintroduction-card-head">
+                <h3 id="fixedFileTitle">固定檔名</h3>
+              </div>
+
+              <div class="APTSintroduction-grid">
+                <div class="APTSintroduction-field">
+                  <label for="pdfFixedName">PDF 檔案名稱</label>
+                  <input id="pdfFixedName" class="APTSintroduction-input APTSintroduction-input--locked" type="text" value="introduction.pdf" readonly>
+                </div>
+
+                <div class="APTSintroduction-field">
+                  <label for="wordFixedName">Word 檔案名稱</label>
+                  <input id="wordFixedName" class="APTSintroduction-input APTSintroduction-input--locked" type="text" value="introduction.docx" readonly>
+                </div>
+
+                <div class="APTSintroduction-field">
+                  <label for="txtFixedName">TXT 摘要檔案名稱</label>
+                  <input id="txtFixedName" class="APTSintroduction-input APTSintroduction-input--locked" type="text" value="introduction.txt" readonly>
+                </div>
+              </div>
+
+              <div class="APTSintroduction-file-state" aria-label="正式檔案狀態">
+                <span id="pdfExistState">PDF 檢查中</span>
+                <span id="wordExistState">Word 檢查中</span>
+                <span id="txtExistState">TXT 檢查中</span>
+              </div>
+            </section>
+
+            <section class="APTSintroduction-card" aria-labelledby="uploadTitle">
+              <div class="APTSintroduction-card-head">
+                <h3 id="uploadTitle">檔案上傳</h3>
+                <button id="btnMarkDelete" class="APTSintroduction-btn APTSintroduction-btn--danger" type="button">刪除公司簡介</button>
+              </div>
+
+              <div class="APTSintroduction-upload-grid">
+                <div class="APTSintroduction-upload">
+                  <label for="pdfInput">PDF 重新上傳</label>
+                  <div class="APTSintroduction-upload-row">
+                    <input id="pdfInput" class="APTSintroduction-file-input" type="file" accept=".pdf,application/pdf">
+                    <label class="APTSintroduction-file-btn" for="pdfInput">選擇 PDF</label>
+                    <button id="btnClearPdf" class="APTSintroduction-btn APTSintroduction-btn--sub" type="button" disabled>清除</button>
+                  </div>
+                  <p id="pdfSelectedName" class="APTSintroduction-file-name">尚未選擇檔案</p>
+                </div>
+
+                <div class="APTSintroduction-upload">
+                  <label for="wordInput">Word 重新上傳</label>
+                  <div class="APTSintroduction-upload-row">
+                    <input id="wordInput" class="APTSintroduction-file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                    <label class="APTSintroduction-file-btn" for="wordInput">選擇 Word</label>
+                    <button id="btnClearWord" class="APTSintroduction-btn APTSintroduction-btn--sub" type="button" disabled>清除</button>
+                  </div>
+                  <p id="wordSelectedName" class="APTSintroduction-file-name">尚未選擇檔案</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="APTSintroduction-card APTSintroduction-card--actions" aria-label="操作按鈕">
+              <div id="termsMessage" class="APTSintroduction-message" aria-live="polite"></div>
+
+              <div class="APTSintroduction-actions">
+                <button id="btnSave" class="APTSintroduction-btn" type="submit" disabled>儲存</button>
+                <button id="btnReload" class="APTSintroduction-btn APTSintroduction-btn--sub" type="button">重新載入</button>
+                <button id="btnCancel" class="APTSintroduction-btn APTSintroduction-btn--sub" type="button" disabled>取消</button>
+              </div>
+            </section>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

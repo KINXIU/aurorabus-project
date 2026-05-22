@@ -31,7 +31,7 @@ $sql = "
     FROM dbo.[客運須知附件]
     ORDER BY
         CASE
-            WHEN type = N'運輸規範' THEN 1
+            WHEN type = N'運輸契約' THEN 1
             WHEN type = N'性騷擾防制' THEN 2
             ELSE 999
         END ASC,

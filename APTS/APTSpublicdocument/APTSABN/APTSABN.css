@@ -1,0 +1,511 @@
+/* ==========================================================================
+   APTSABN.css
+   AuroraBus 後台第四層：客運須知調整
+   ========================================================================== */
+
+.APTSABN-page{
+  min-height: auto;
+  background: white;
+}
+
+.APTSABN-main{
+  min-height: auto;
+}
+
+.APTSABN-section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 20px 28px;
+}
+
+.APTSABN-title-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 24px 0 18px;
+  text-align: center;
+}
+
+.APTSABN-title-logo{
+  max-width: 150px;
+  max-height: 90px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.APTSABN-title-text-wrap{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.APTSABN-system-title{
+  margin: 0;
+  color: blue;
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.APTSABN-title-en{
+  width: 100%;
+  margin: 6px 0 0;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow:
+    0 0 6px rgba(0, 217, 255, .95),
+    0 0 12px rgba(0, 140, 255, .75),
+    0 2px 4px rgba(0, 0, 0, .35);
+}
+
+.APTSABN-panel{
+  width: min(1120px, 94%);
+  margin: 0 auto;
+  padding: 22px 22px 28px;
+  border-radius: 18px;
+  background: rgba(255,255,255,.20);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+  display: grid;
+  gap: 16px;
+}
+
+.APTSABN-panel-title{
+  width: 100%;
+  margin: 0;
+  color: blue;
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.APTSABN-text{
+  margin: -4px 0 2px;
+  color: purple;
+  font-size: 22px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.APTSABN-form{
+  width: 100%;
+  display: grid;
+  gap: 16px;
+}
+
+.APTSABN-card{
+  width: 100%;
+  border-radius: 14px;
+  padding: 18px;
+  background: rgba(255,255,255,.25);
+  box-shadow: 0 14px 24px rgba(0,0,0,.14);
+  display: grid;
+  gap: 16px;
+}
+
+.APTSABN-card-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.APTSABN-card h3{
+  margin: 0;
+  color: blue;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.APTSABN-head-actions,
+.APTSABN-current-actions,
+.APTSABN-actions,
+.APTSABN-table-actions{
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.APTSABN-status{
+  min-height: 36px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  color: blue;
+  background: rgba(255,255,255,.78);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.64);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.APTSABN-status.is-dirty{
+  color: orange;
+  background: rgba(255,244,202,.94);
+}
+
+.APTSABN-status.is-delete{
+  color: red;
+  background: rgba(255,225,225,.94);
+}
+
+.APTSABN-grid,
+.APTSABN-upload-grid{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.APTSABN-field,
+.APTSABN-upload{
+  display: grid;
+  gap: 8px;
+}
+
+.APTSABN-field label,
+.APTSABN-upload > label{
+  color: blue;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.APTSABN-field label span,
+.APTSABN-upload > label span{
+  color: orange;
+}
+
+.APTSABN-input{
+  width: 100%;
+  min-height: 46px;
+  border: 0;
+  border-radius: 8px;
+  padding: 9px 13px;
+  color: black;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 8px 14px rgba(0,0,0,.12);
+  font-size: 18px;
+  font-weight: 400;
+  text-align: center;
+  outline: none;
+}
+
+.APTSABN-input:focus{
+  box-shadow:
+    0 8px 14px rgba(0,0,0,.12),
+    0 0 0 4px rgba(0, 140, 255, .22);
+}
+
+.APTSABN-input:disabled,
+.APTSABN-input[readonly],
+.APTSABN-input.is-readonly{
+  color: rgba(0,0,0,.58);
+  background: rgba(210,210,210,.80);
+  box-shadow: 0 6px 12px rgba(0,0,0,.10);
+  cursor: default;
+  filter: grayscale(.35);
+}
+
+.APTSABN-file-state{
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.APTSABN-file-state span{
+  min-height: 34px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  color: green;
+  background: rgba(223,255,235,.9);
+  font-size: 17px;
+  font-weight: 400;
+}
+
+.APTSABN-file-state span.is-missing{
+  color: orange;
+  background: rgba(255,225,225,.92);
+}
+
+.APTSABN-file-state span.is-empty{
+  color: blue;
+  background: rgba(255,255,255,.72);
+}
+
+.APTSABN-upload{
+  min-width: 0;
+  padding: 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.38);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.45);
+}
+
+.APTSABN-upload-row{
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.APTSABN-file-input{
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.APTSABN-file-btn,
+.APTSABN-btn{
+  min-height: 42px;
+  border: 2px solid rgba(255,255,255,.85);
+  border-radius: 8px;
+  color: blue;
+  background: rgba(180,160,255,.62);
+  box-shadow: 0 8px 14px rgba(0,0,0,.16);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease, opacity .12s ease;
+}
+
+.APTSABN-file-btn{
+  min-width: 116px;
+}
+
+.APTSABN-btn{
+  min-width: 110px;
+  padding: 0 14px;
+}
+
+.APTSABN-btn--sub{
+  background: rgba(255,255,255,.70);
+}
+
+.APTSABN-btn--danger{
+  color: red;
+  background: rgba(252,166,166,.76);
+}
+
+.APTSABN-file-btn:hover,
+.APTSABN-btn:not(:disabled):hover{
+  filter: brightness(1.05);
+}
+
+.APTSABN-file-btn:active,
+.APTSABN-btn:not(:disabled):active{
+  transform: scale(.97);
+}
+
+.APTSABN-file-input:disabled + .APTSABN-file-btn,
+.APTSABN-btn:disabled{
+  color: rgba(0,0,255,.42);
+  background: rgba(210,210,210,.78);
+  border-color: rgba(255,255,255,.62);
+  box-shadow: 0 6px 12px rgba(0,0,0,.10);
+  opacity: .68;
+  cursor: default;
+  filter: grayscale(.45);
+  transform: none;
+}
+
+.APTSABN-file-name{
+  min-height: 28px;
+  margin: 0;
+  color: rgba(0,0,0,.70);
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.APTSABN-file-name.has-file{
+  color: black;
+}
+
+.APTSABN-card--actions{
+  align-items: center;
+}
+
+.APTSABN-message{
+  min-height: 30px;
+  color: blue;
+  font-size: 18px;
+  font-weight: 400;
+  text-align: center;
+}
+
+.APTSABN-message.is-error{
+  color: red;
+}
+
+.APTSABN-message.is-success{
+  color: green;
+}
+
+.APTSABN-table-wrap{
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: rgba(255,255,255,.58);
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.55);
+}
+
+.APTSABN-table{
+  width: 100%;
+  min-width: 820px;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.APTSABN-table th,
+.APTSABN-table td{
+  padding: 10px 8px;
+  border-bottom: 1px solid rgba(0,0,255,.12);
+  text-align: center;
+  vertical-align: middle;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+.APTSABN-table th{
+  color: blue;
+  font-size: 17px;
+  font-weight: 700;
+  background: rgba(255,255,255,.68);
+}
+
+.APTSABN-table td{
+  color: black;
+}
+
+.APTSABN-table th:nth-child(1),
+.APTSABN-table td:nth-child(1){ width: 100px; }
+.APTSABN-table th:nth-child(2),
+.APTSABN-table td:nth-child(2){ width: 110px; }
+.APTSABN-table th:nth-child(3),
+.APTSABN-table td:nth-child(3){ width: auto; }
+.APTSABN-table th:nth-child(4),
+.APTSABN-table td:nth-child(4){ width: 58px; }
+.APTSABN-table th:nth-child(5),
+.APTSABN-table td:nth-child(5),
+.APTSABN-table th:nth-child(6),
+.APTSABN-table td:nth-child(6){ width: 64px; }
+.APTSABN-table th:nth-child(7),
+.APTSABN-table td:nth-child(7){ width: 132px; }
+
+.APTSABN-table-name{
+  overflow-wrap: anywhere;
+}
+
+.APTSABN-table .is-missing{
+  color: red;
+  font-weight: 700;
+}
+
+.APTSABN-table .is-ok{
+  color: green;
+  font-weight: 700;
+}
+
+.APTSABN-table-actions .APTSABN-btn{
+  min-width: 58px;
+  min-height: 34px;
+  padding: 0 8px;
+  font-size: 15px;
+}
+
+@media (max-width: 900px){
+  .APTSABN-grid,
+  .APTSABN-upload-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .APTSABN-panel{
+    width: min(640px, 92%);
+    padding: 20px 16px 24px;
+  }
+
+  .APTSABN-section{
+    padding: 0 12px 24px;
+  }
+
+  .APTSABN-title-wrap{
+    flex-direction: column;
+    margin-top: 18px;
+    margin-bottom: 14px;
+  }
+
+  .APTSABN-system-title{
+    font-size: 34px;
+    white-space: normal;
+  }
+
+  .APTSABN-title-en{
+    font-size: 14px;
+    letter-spacing: 1px;
+  }
+
+  .APTSABN-panel-title{
+    font-size: 30px;
+  }
+
+  .APTSABN-text{
+    font-size: 18px;
+  }
+
+  .APTSABN-card{
+    padding: 14px;
+  }
+
+  .APTSABN-card h3{
+    font-size: 22px;
+  }
+
+  .APTSABN-field label,
+  .APTSABN-upload > label{
+    font-size: 18px;
+  }
+
+  .APTSABN-input,
+  .APTSABN-btn,
+  .APTSABN-file-btn{
+    font-size: 16px;
+  }
+
+  .APTSABN-card-head{
+    align-items: stretch;
+  }
+
+  .APTSABN-status,
+  .APTSABN-head-actions,
+  .APTSABN-card-head .APTSABN-btn{
+    width: 100%;
+  }
+
+  .APTSABN-head-actions > *,
+  .APTSABN-actions > *,
+  .APTSABN-upload-row > *{
+    flex: 1 1 120px;
+  }
+
+  .APTSABN-table{
+    min-width: 760px;
+  }
+}

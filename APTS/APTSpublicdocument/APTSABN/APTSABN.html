@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuroraBus 後台｜客運須知調整</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="APTSABN.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSABN.js" defer></script>
+</head>
+
+<body class="APTSABN-page" data-root="../../../" data-parent-href="../APTSpublicdocument.html"> <!-- APTSABN 為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main class="APTSABN-main">
+      <section class="APTSABN-section" aria-labelledby="noticePageTitle">
+        <div class="APTSABN-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSABN-title-logo" alt="AuroraBus Logo">
+
+          <div class="APTSABN-title-text-wrap">
+            <h1 class="APTSABN-system-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSABN-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSABN-panel">
+          <h2 id="noticePageTitle" class="APTSABN-panel-title">客運須知調整</h2>
+          <p class="APTSABN-text">管理會員端客運須知附件資料、PDF 正式檔與 Word 原始檔<br>新增與修改時 PDF / Word 缺一不可</p>
+
+          <section class="APTSABN-card" aria-labelledby="listTitle">
+            <div class="APTSABN-card-head">
+              <h3 id="listTitle">目前文件資料</h3>
+              <div class="APTSABN-head-actions">
+                <button id="btnNew" class="APTSABN-btn" type="button">新增文件</button>
+                <button id="btnDeleteAll" class="APTSABN-btn APTSABN-btn--danger" type="button">標記全部刪除</button>
+              </div>
+            </div>
+
+            <div class="APTSABN-table-wrap">
+              <table class="APTSABN-table" aria-label="客運須知附件資料列表">
+                <thead>
+                  <tr>
+                    <th>發佈日期</th>
+                    <th>項目種類</th>
+                    <th>文件名稱</th>
+                    <th>排序</th>
+                    <th>PDF</th>
+                    <th>Word</th>
+                    <th>操作</th>
+                  </tr>
+                </thead>
+                <tbody id="noticeTbody">
+                  <tr><td colspan="7">載入中...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <form id="noticeForm" class="APTSABN-form" novalidate>
+            <section class="APTSABN-card" aria-labelledby="editTitle">
+              <div class="APTSABN-card-head">
+                <h3 id="editTitle">文件編輯</h3>
+                <span id="statusText" class="APTSABN-status">尚未選擇</span>
+              </div>
+
+              <div class="APTSABN-grid">
+                <div class="APTSABN-field">
+                  <label for="noticeType">項目種類 <span>*</span></label>
+                  <select id="noticeType" class="APTSABN-input" required disabled>
+                    <option value="">請選擇項目種類</option>
+                    <option value="運輸規範">運輸規範</option>
+                    <option value="性騷擾防制">性騷擾防制</option>
+                  </select>
+                </div>
+
+                <div class="APTSABN-field">
+                  <label for="noticeDate">發布日期 <span>*</span></label>
+                  <input id="noticeDate" class="APTSABN-input" type="date" required disabled>
+                </div>
+
+                <div class="APTSABN-field">
+                  <label for="noticeName">文件名稱 <span>*</span></label>
+                  <input id="noticeName" class="APTSABN-input" type="text" placeholder="例如：運輸契約.pdf" required disabled>
+                </div>
+
+                <div class="APTSABN-field">
+                  <label for="noticeSortOrder">排序 <span>*</span></label>
+                  <input id="noticeSortOrder" class="APTSABN-input" type="number" min="1" step="1" required disabled>
+                </div>
+              </div>
+
+              <div class="APTSABN-file-state" aria-label="目前檔案狀態">
+                <span id="currentPdfState">PDF 尚未選擇資料</span>
+                <span id="currentWordState">Word 尚未選擇資料</span>
+              </div>
+
+              <div class="APTSABN-current-actions">
+                <button id="btnOpenPdf" class="APTSABN-btn APTSABN-btn--sub" type="button" disabled>查看目前 PDF</button>
+              </div>
+            </section>
+
+            <section class="APTSABN-card" aria-labelledby="uploadTitle">
+              <div class="APTSABN-card-head">
+                <h3 id="uploadTitle">PDF / Word 上傳</h3>
+              </div>
+
+              <div class="APTSABN-upload-grid">
+                <div class="APTSABN-upload">
+                  <label for="pdfInput">PDF 檔案 <span>*</span></label>
+                  <div class="APTSABN-upload-row">
+                    <input id="pdfInput" class="APTSABN-file-input" type="file" accept=".pdf,application/pdf" disabled>
+                    <label class="APTSABN-file-btn" for="pdfInput">選擇 PDF</label>
+                    <button id="btnClearPdf" class="APTSABN-btn APTSABN-btn--sub" type="button" disabled>清除</button>
+                  </div>
+                  <p id="pdfSelectedName" class="APTSABN-file-name">尚未選擇檔案</p>
+                </div>
+
+                <div class="APTSABN-upload">
+                  <label for="wordInput">Word 檔案 <span>*</span></label>
+                  <div class="APTSABN-upload-row">
+                    <input id="wordInput" class="APTSABN-file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document" disabled>
+                    <label class="APTSABN-file-btn" for="wordInput">選擇 Word</label>
+                    <button id="btnClearWord" class="APTSABN-btn APTSABN-btn--sub" type="button" disabled>清除</button>
+                  </div>
+                  <p id="wordSelectedName" class="APTSABN-file-name">尚未選擇檔案</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="APTSABN-card APTSABN-card--actions" aria-label="操作按鈕">
+              <div id="noticeMessage" class="APTSABN-message" aria-live="polite"></div>
+
+              <div class="APTSABN-actions">
+                <button id="btnSave" class="APTSABN-btn" type="submit" disabled>儲存</button>
+                <button id="btnReload" class="APTSABN-btn APTSABN-btn--sub" type="button">重新載入</button>
+                <button id="btnCancel" class="APTSABN-btn APTSABN-btn--sub" type="button" disabled>取消</button>
+              </div>
+            </section>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

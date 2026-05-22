@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSmemberpower.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSmemberpower.js" defer></script>
+</head>
+
+<body class="APTSmemberpower-page APTSauthpower-page" data-root="../../../" data-parent-href="../APTSauthpower.html" data-authpower-api="APTSmemberpower.php"> <!-- APTSmemberpower為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTSauthpower-section">
+        <div class="APTSauthpower-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSauthpower-title-logo" alt="AuroraBus">
+
+          <div class="APTSauthpower-title-text-wrap">
+            <h1 class="APTSauthpower-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSauthpower-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSauthpower-layout">
+          <section id="APTSmemberpower" class="APTSauthpower-panel" aria-labelledby="APTSmemberpowerTitle">
+            <div class="APTSauthpower-panel-head">
+              <div>
+                <h2 id="APTSmemberpowerTitle" class="APTSauthpower-panel-title">會員權限管理</h2>
+                <p class="APTSauthpower-text">管理會員 A/B/C 權限代碼</p>
+              </div>
+              <div id="memberSummary" class="APTSauthpower-summary" aria-live="polite">載入中</div>
+            </div>
+
+            <div class="APTSauthpower-toolbar">
+              <label class="APTSauthpower-field">
+                <span>查詢會員</span>
+                <input id="memberKeyword" class="APTSauthpower-input" type="search" autocomplete="off" placeholder="輸入會員ID或姓名">
+              </label>
+              <button id="memberRefresh" class="APTSauthpower-btn APTSauthpower-btn--sub" type="button">重新載入</button>
+            </div>
+
+            <div class="APTSauthpower-table-wrap">
+              <table class="APTSauthpower-table">
+                <thead>
+                  <tr>
+                    <th>會員ID</th>
+                    <th>會員姓名</th>
+                    <th>權限/狀態代碼</th>
+                    <th>權限/狀態說明</th>
+                  </tr>
+                </thead>
+                <tbody id="memberTableBody">
+                  <tr><td colspan="4">載入中...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="APTSauthpower-actions">
+              <button id="memberSave" class="APTSauthpower-btn" type="button" disabled>儲存會員權限</button>
+            </div>
+            <div id="memberMessage" class="APTSauthpower-message" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

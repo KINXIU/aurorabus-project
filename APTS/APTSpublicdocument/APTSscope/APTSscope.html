@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuroraBus 後台｜營運範圍調整</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="APTSscope.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSscope.js" defer></script>
+</head>
+
+<body class="APTSscope-page" data-root="../../../" data-parent-href="../APTSpublicdocument.html"> <!-- APTSscope 為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main class="APTSscope-main">
+      <section class="APTSscope-section" aria-labelledby="termsPageTitle">
+        <!-- APTSbusnews-style system header -->
+        <div class="APTSscope-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSscope-title-logo" alt="AuroraBus Logo">
+
+          <div class="APTSscope-title-text-wrap">
+            <h1 class="APTSscope-system-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSscope-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <!-- Main management panel -->
+        <div class="APTSscope-panel">
+          <h2 id="termsPageTitle" class="APTSscope-panel-title">營運範圍調整</h2>
+          <p class="APTSscope-text">管理會員端國道客運訂票系統使用的營運範圍 PDF 正式檔與 Word 原始檔</p>
+
+          <form id="termsForm" class="APTSscope-form" novalidate>
+            <section class="APTSscope-card" aria-labelledby="termsInfoTitle">
+              <div class="APTSscope-card-head">
+                <h3 id="termsInfoTitle">營運範圍資訊</h3>
+                <span id="statusText" class="APTSscope-status">尚未變更</span>
+              </div>
+
+              <div class="APTSscope-field">
+                <label for="termsTitle">營運範圍標題</label>
+                <input id="termsTitle" class="APTSscope-input APTSscope-input--locked" type="text" value="營運範圍" readonly>
+              </div>
+            </section>
+
+            <section class="APTSscope-card" aria-labelledby="fixedFileTitle">
+              <div class="APTSscope-card-head">
+                <h3 id="fixedFileTitle">固定檔名</h3>
+              </div>
+
+              <div class="APTSscope-grid">
+                <div class="APTSscope-field">
+                  <label for="pdfFixedName">PDF 檔案名稱</label>
+                  <input id="pdfFixedName" class="APTSscope-input APTSscope-input--locked" type="text" value="scope.pdf" readonly>
+                </div>
+
+                <div class="APTSscope-field">
+                  <label for="wordFixedName">Word 檔案名稱</label>
+                  <input id="wordFixedName" class="APTSscope-input APTSscope-input--locked" type="text" value="scope.docx" readonly>
+                </div>
+              </div>
+
+              <div class="APTSscope-file-state" aria-label="正式檔案狀態">
+                <span id="pdfExistState">PDF 檢查中</span>
+                <span id="wordExistState">Word 檢查中</span>
+              </div>
+            </section>
+
+            <section class="APTSscope-card" aria-labelledby="uploadTitle">
+              <div class="APTSscope-card-head">
+                <h3 id="uploadTitle">檔案上傳</h3>
+                <button id="btnMarkDelete" class="APTSscope-btn APTSscope-btn--danger" type="button">刪除營運範圍</button>
+              </div>
+
+              <div class="APTSscope-upload-grid">
+                <div class="APTSscope-upload">
+                  <label for="pdfInput">PDF 重新上傳</label>
+                  <div class="APTSscope-upload-row">
+                    <input id="pdfInput" class="APTSscope-file-input" type="file" accept=".pdf,application/pdf">
+                    <label class="APTSscope-file-btn" for="pdfInput">選擇 PDF</label>
+                    <button id="btnClearPdf" class="APTSscope-btn APTSscope-btn--sub" type="button" disabled>清除</button>
+                  </div>
+                  <p id="pdfSelectedName" class="APTSscope-file-name">尚未選擇檔案</p>
+                </div>
+
+                <div class="APTSscope-upload">
+                  <label for="wordInput">Word 重新上傳</label>
+                  <div class="APTSscope-upload-row">
+                    <input id="wordInput" class="APTSscope-file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                    <label class="APTSscope-file-btn" for="wordInput">選擇 Word</label>
+                    <button id="btnClearWord" class="APTSscope-btn APTSscope-btn--sub" type="button" disabled>清除</button>
+                  </div>
+                  <p id="wordSelectedName" class="APTSscope-file-name">尚未選擇檔案</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="APTSscope-card APTSscope-card--actions" aria-label="操作按鈕">
+              <div id="termsMessage" class="APTSscope-message" aria-live="polite"></div>
+
+              <div class="APTSscope-actions">
+                <button id="btnSave" class="APTSscope-btn" type="submit" disabled>儲存</button>
+                <button id="btnReload" class="APTSscope-btn APTSscope-btn--sub" type="button">重新載入</button>
+                <button id="btnCancel" class="APTSscope-btn APTSscope-btn--sub" type="button" disabled>取消</button>
+              </div>
+            </section>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

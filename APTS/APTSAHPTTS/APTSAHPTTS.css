@@ -176,6 +176,12 @@
   opacity: 0.9;
 }
 
+.APTSAHPTTS-entry-wrap .APTSAHPTTS-entry-btn:nth-child(3){
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: min(900px, 100%);
+}
+
 .APTSAHPTTS-entry-btn:hover{
   transform: translateY(-4px);
   background: linear-gradient(135deg, #00f0ff, #006eff);
@@ -219,6 +225,12 @@
     grid-template-columns: 1fr;
     width: min(520px, 92%);
     gap: 22px;
+  }
+
+  .APTSAHPTTS-entry-wrap .APTSAHPTTS-entry-btn:nth-child(3){
+    grid-column: auto;
+    justify-self: stretch;
+    width: 100%;
   }
 }
 

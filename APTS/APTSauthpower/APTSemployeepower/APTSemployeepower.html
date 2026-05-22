@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSemployeepower.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSemployeepower.js" defer></script>
+</head>
+
+<body class="APTSemployeepower-page APTSauthpower-page" data-root="../../../" data-parent-href="../APTSauthpower.html" data-authpower-api="APTSemployeepower.php"> <!-- APTSemployeepower為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTSauthpower-section">
+        <div class="APTSauthpower-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSauthpower-title-logo" alt="AuroraBus">
+
+          <div class="APTSauthpower-title-text-wrap">
+            <h1 class="APTSauthpower-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSauthpower-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSauthpower-layout">
+          <section id="APTSemployeepower" class="APTSauthpower-panel" aria-labelledby="APTSemployeepowerTitle">
+            <div class="APTSauthpower-panel-head">
+              <div>
+                <h2 id="APTSemployeepowerTitle" class="APTSauthpower-panel-title">員工權限管理</h2>
+                <p class="APTSauthpower-text">管理後台員工 A/B/C/D 權限代碼</p>
+              </div>
+              <div id="employeeSummary" class="APTSauthpower-summary" aria-live="polite">載入中</div>
+            </div>
+
+            <div class="APTSauthpower-toolbar">
+              <label class="APTSauthpower-field">
+                <span>查詢員工</span>
+                <input id="employeeKeyword" class="APTSauthpower-input" type="search" autocomplete="off" placeholder="輸入員工ID或姓名">
+              </label>
+              <button id="employeeRefresh" class="APTSauthpower-btn APTSauthpower-btn--sub" type="button">重新載入</button>
+            </div>
+
+            <div class="APTSauthpower-table-wrap">
+              <table class="APTSauthpower-table">
+                <thead>
+                  <tr>
+                    <th>員工ID</th>
+                    <th>員工姓名</th>
+                    <th>權限代碼</th>
+                    <th>權限說明</th>
+                  </tr>
+                </thead>
+                <tbody id="employeeTableBody">
+                  <tr><td colspan="4">載入中...</td></tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="APTSauthpower-actions">
+              <button id="employeeSave" class="APTSauthpower-btn" type="button" disabled>儲存員工權限</button>
+            </div>
+            <div id="employeeMessage" class="APTSauthpower-message" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

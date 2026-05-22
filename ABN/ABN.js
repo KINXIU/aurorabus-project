@@ -10,7 +10,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const PAGE_SIZE = 15;
 
   let allList = [];
-  let currentType = "運輸規範";
+  let currentType = "運輸契約";
   let currentPage = 0;
 
   async function loadData() {

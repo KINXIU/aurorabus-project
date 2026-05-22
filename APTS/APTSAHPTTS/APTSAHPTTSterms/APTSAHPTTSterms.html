@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AuroraBus 後台｜訂票系統會員條款管理</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+  <link rel="stylesheet" href="APTSAHPTTSterms.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSAHPTTSterms.js" defer></script>
+</head>
+
+<body class="APTSAHPTTSterms-page" data-root="../../../" data-parent-href="../APTSAHPTTS.html"> <!-- APTSAHPTTSterms 為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main class="APTSAHPTTSterms-main">
+      <section class="APTSAHPTTSterms-section" aria-labelledby="termsPageTitle">
+        <!-- APTSbusnews-style system header -->
+        <div class="APTSAHPTTSterms-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSAHPTTSterms-title-logo" alt="AuroraBus Logo">
+
+          <div class="APTSAHPTTSterms-title-text-wrap">
+            <h1 class="APTSAHPTTSterms-system-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSAHPTTSterms-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <!-- Main management panel -->
+        <div class="APTSAHPTTSterms-panel">
+          <h2 id="termsPageTitle" class="APTSAHPTTSterms-panel-title">訂票系統會員條款管理</h2>
+          <p class="APTSAHPTTSterms-text">管理會員端國道客運訂票系統使用的條款標題、PDF 正式檔與 Word 原始檔</p>
+
+          <form id="termsForm" class="APTSAHPTTSterms-form" novalidate>
+            <section class="APTSAHPTTSterms-card" aria-labelledby="termsInfoTitle">
+              <div class="APTSAHPTTSterms-card-head">
+                <h3 id="termsInfoTitle">條款資訊</h3>
+                <span id="statusText" class="APTSAHPTTSterms-status">尚未變更</span>
+              </div>
+
+              <div class="APTSAHPTTSterms-field">
+                <label for="termsTitle">條款標題</label>
+                <input id="termsTitle" class="APTSAHPTTSterms-input APTSAHPTTSterms-input--locked" type="text" value="訂票系統會員條款" readonly>
+              </div>
+            </section>
+
+            <section class="APTSAHPTTSterms-card" aria-labelledby="fixedFileTitle">
+              <div class="APTSAHPTTSterms-card-head">
+                <h3 id="fixedFileTitle">固定檔名</h3>
+              </div>
+
+              <div class="APTSAHPTTSterms-grid">
+                <div class="APTSAHPTTSterms-field">
+                  <label for="pdfFixedName">PDF 檔案名稱</label>
+                  <input id="pdfFixedName" class="APTSAHPTTSterms-input APTSAHPTTSterms-input--locked" type="text" value="AHPTTSterms.pdf" readonly>
+                </div>
+
+                <div class="APTSAHPTTSterms-field">
+                  <label for="wordFixedName">Word 檔案名稱</label>
+                  <input id="wordFixedName" class="APTSAHPTTSterms-input APTSAHPTTSterms-input--locked" type="text" value="AHPTTSterms.docx" readonly>
+                </div>
+              </div>
+
+              <div class="APTSAHPTTSterms-file-state" aria-label="正式檔案狀態">
+                <span id="pdfExistState">PDF 檢查中</span>
+                <span id="wordExistState">Word 檢查中</span>
+              </div>
+            </section>
+
+            <section class="APTSAHPTTSterms-card" aria-labelledby="uploadTitle">
+              <div class="APTSAHPTTSterms-card-head">
+                <h3 id="uploadTitle">檔案上傳</h3>
+                <button id="btnMarkDelete" class="APTSAHPTTSterms-btn APTSAHPTTSterms-btn--danger" type="button">刪除條款</button>
+              </div>
+
+              <div class="APTSAHPTTSterms-upload-grid">
+                <div class="APTSAHPTTSterms-upload">
+                  <label for="pdfInput">PDF 重新上傳</label>
+                  <div class="APTSAHPTTSterms-upload-row">
+                    <input id="pdfInput" class="APTSAHPTTSterms-file-input" type="file" accept=".pdf,application/pdf">
+                    <label class="APTSAHPTTSterms-file-btn" for="pdfInput">選擇 PDF</label>
+                    <button id="btnClearPdf" class="APTSAHPTTSterms-btn APTSAHPTTSterms-btn--sub" type="button" disabled>清除</button>
+                  </div>
+                  <p id="pdfSelectedName" class="APTSAHPTTSterms-file-name">尚未選擇檔案</p>
+                </div>
+
+                <div class="APTSAHPTTSterms-upload">
+                  <label for="wordInput">Word 重新上傳</label>
+                  <div class="APTSAHPTTSterms-upload-row">
+                    <input id="wordInput" class="APTSAHPTTSterms-file-input" type="file" accept=".docx,application/vnd.openxmlformats-officedocument.wordprocessingml.document">
+                    <label class="APTSAHPTTSterms-file-btn" for="wordInput">選擇 Word</label>
+                    <button id="btnClearWord" class="APTSAHPTTSterms-btn APTSAHPTTSterms-btn--sub" type="button" disabled>清除</button>
+                  </div>
+                  <p id="wordSelectedName" class="APTSAHPTTSterms-file-name">尚未選擇檔案</p>
+                </div>
+              </div>
+            </section>
+
+            <section class="APTSAHPTTSterms-card APTSAHPTTSterms-card--actions" aria-label="操作按鈕">
+              <div id="termsMessage" class="APTSAHPTTSterms-message" aria-live="polite"></div>
+
+              <div class="APTSAHPTTSterms-actions">
+                <button id="btnSave" class="APTSAHPTTSterms-btn" type="submit" disabled>儲存</button>
+                <button id="btnReload" class="APTSAHPTTSterms-btn APTSAHPTTSterms-btn--sub" type="button">重新載入</button>
+                <button id="btnCancel" class="APTSAHPTTSterms-btn APTSAHPTTSterms-btn--sub" type="button" disabled>取消</button>
+              </div>
+            </section>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

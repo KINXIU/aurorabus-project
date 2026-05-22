@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSAHPTTSseatstate.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSAHPTTSseatstate.js" defer></script>
+</head>
+
+<body class="APTSAHPTTSseatstate-page" data-root="../../../" data-parent-href="../APTSAHPTTS.html"> <!-- APTSAHPTTSseatstate為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTSAHPTTSseatstate-section">
+        <div class="APTSAHPTTSseatstate-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSAHPTTSseatstate-title-logo" alt="APTSAHPTTSseatstate-title-logo">
+
+          <div class="APTSAHPTTSseatstate-title-text-wrap">
+            <h1 class="APTSAHPTTSseatstate-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSAHPTTSseatstate-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSAHPTTSseatstate-panel">
+          <h2 class="APTSAHPTTSseatstate-panel-title">訂票系統座位控管</h2>
+
+          <section class="APTSAHPTTSseatstate-selector" aria-label="座位控管查詢條件">
+            <div class="APTSAHPTTSseatstate-field">
+              <label class="APTSAHPTTSseatstate-label" for="routeSelect">路線</label>
+              <select id="routeSelect" class="APTSAHPTTSseatstate-select">
+                <option value="">請選擇路線</option>
+              </select>
+            </div>
+
+            <div class="APTSAHPTTSseatstate-field">
+              <label class="APTSAHPTTSseatstate-label" for="directionSelect">方向</label>
+              <select id="directionSelect" class="APTSAHPTTSseatstate-select" disabled>
+                <option value="">請先選擇路線</option>
+              </select>
+            </div>
+
+            <div class="APTSAHPTTSseatstate-field">
+              <label class="APTSAHPTTSseatstate-label" for="dateInput">日期</label>
+              <input id="dateInput" class="APTSAHPTTSseatstate-input" type="date">
+            </div>
+          </section>
+
+          <div class="APTSAHPTTSseatstate-filter-actions" aria-label="查詢操作">
+            <button id="btnSearch" class="APTSAHPTTSseatstate-btn" type="button" disabled>查詢</button>
+            <button id="btnReload" class="APTSAHPTTSseatstate-btn APTSAHPTTSseatstate-btn--sub" type="button">重新載入</button>
+          </div>
+
+          <section id="seatEditor" class="APTSAHPTTSseatstate-editor is-hidden" aria-label="班次座位清單">
+            <div class="APTSAHPTTSseatstate-editor-head">
+              <h3 id="editorTitle" class="APTSAHPTTSseatstate-route-title"></h3>
+              <div id="editorSummary" class="APTSAHPTTSseatstate-summary"></div>
+            </div>
+
+            <div id="seatTableArea" class="APTSAHPTTSseatstate-table-area"></div>
+
+            <div class="APTSAHPTTSseatstate-actions">
+              <button id="btnSave" class="APTSAHPTTSseatstate-btn" type="button" disabled>儲存</button>
+              <button id="btnCancel" class="APTSAHPTTSseatstate-btn APTSAHPTTSseatstate-btn--sub" type="button" disabled>取消</button>
+            </div>
+          </section>
+
+          <div id="APTSAHPTTSseatstateMessage" class="APTSAHPTTSseatstate-message" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -21,6 +21,25 @@
     return Array.from(root.querySelectorAll(sel));
   }
 
+  let suppressOutsideClickUntil = 0;
+
+  function preventEvent(e) {
+    e.preventDefault();
+    e.stopPropagation();
+
+    if (typeof e.stopImmediatePropagation === "function") {
+      e.stopImmediatePropagation();
+    }
+  }
+
+  function suppressFollowupClick() {
+    suppressOutsideClickUntil = Date.now() + 500;
+  }
+
+  function shouldSuppressFollowupClick() {
+    return Date.now() < suppressOutsideClickUntil;
+  }
+
   function getRootPath() {
     return document.body?.dataset?.root || "";
   }
@@ -74,7 +93,7 @@
      -------------------------------------------------------------------------- */
 
   function openMenu() {
-    const { sideMenu, overlay } = getEls();
+    const { sideMenu, overlay, menuBtn } = getEls();
 
     if (sideMenu) {
       sideMenu.inert = false;
@@ -82,8 +101,13 @@
     }
 
     if (overlay) {
+      overlay.inert = false;
       overlay.classList.add("is-open");
       overlay.setAttribute("aria-hidden", "false");
+    }
+
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-expanded", "true");
     }
 
     document.body.classList.add("no-scroll");
@@ -108,9 +132,63 @@
     if (overlay) {
       overlay.classList.remove("is-open");
       overlay.setAttribute("aria-hidden", "true");
+      overlay.inert = true;
+    }
+
+    if (menuBtn) {
+      menuBtn.setAttribute("aria-expanded", "false");
     }
 
     document.body.classList.remove("no-scroll");
+  }
+
+  function isMenuOpen() {
+    const { sideMenu } = getEls();
+    return Boolean(sideMenu?.classList.contains("is-open"));
+  }
+
+  function isInsideMenuControl(target) {
+    const { sideMenu, menuBtn } = getEls();
+
+    if (!target) return false;
+    if (sideMenu && sideMenu.contains(target)) return true;
+    if (menuBtn && menuBtn.contains(target)) return true;
+
+    return false;
+  }
+
+  function stopOutsideMenuEvent(e) {
+    if (!isMenuOpen()) {
+      if (shouldSuppressFollowupClick()) {
+        preventEvent(e);
+      }
+
+      return;
+    }
+
+    if (isInsideMenuControl(e.target)) return;
+
+    preventEvent(e);
+    suppressFollowupClick();
+
+    closeMenu();
+  }
+
+  function stopOutsideMenuPointerEvent(e) {
+    if (!isMenuOpen()) {
+      if (shouldSuppressFollowupClick()) {
+        preventEvent(e);
+      }
+
+      return;
+    }
+
+    if (isInsideMenuControl(e.target)) return;
+
+    preventEvent(e);
+    suppressFollowupClick();
+
+    closeMenu();
   }
 
   /* --------------------------------------------------------------------------
@@ -450,10 +528,27 @@
     }
 
     if (overlay) {
-      overlay.addEventListener("click", () => {
+      overlay.inert = true;
+
+      overlay.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        if (typeof e.stopImmediatePropagation === "function") {
+          e.stopImmediatePropagation();
+        }
+
         closeMenu();
-      });
+      }, true);
     }
+
+    document.addEventListener("pointerdown", stopOutsideMenuPointerEvent, true);
+    document.addEventListener("mousedown", stopOutsideMenuPointerEvent, true);
+    document.addEventListener("touchstart", stopOutsideMenuPointerEvent, {
+      capture: true,
+      passive: false
+    });
+    document.addEventListener("click", stopOutsideMenuEvent, true);
 
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {

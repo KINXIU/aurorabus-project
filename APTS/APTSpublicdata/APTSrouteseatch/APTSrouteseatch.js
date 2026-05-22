@@ -19,7 +19,7 @@ document.addEventListener("DOMContentLoaded", () => {
     btnSave: $("btnSave"),
     btnReload: $("btnReload"),
     btnCancel: $("btnCancel"),
-    message: $("APTSRSMessage"),
+    message: $("APTSrouteseatchMessage"),
   };
 
   const ROUTE_TYPE_LABELS = {
@@ -41,7 +41,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const apiJson = async (payload) => {
     try {
-      const res = await fetch("APTSRS.php", {
+      const res = await fetch("APTSrouteseatch.php", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
@@ -161,7 +161,7 @@ document.addEventListener("DOMContentLoaded", () => {
     els.routeSummary.textContent = `顯示 ${routes.length} / ${total} 條路線`;
 
     if (!routes.length) {
-      els.routeList.innerHTML = `<div class="APTSRS-empty-editor">查無符合條件的路線</div>`;
+      els.routeList.innerHTML = `<div class="APTSrouteseatch-empty-editor">查無符合條件的路線</div>`;
       return;
     }
 
@@ -169,13 +169,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const routeID = String(route.routeID || "").trim();
       const isActive = routeID === state.selectedRouteID;
       return `
-        <button class="APTSRS-route-card js-route-card${isActive ? " is-active" : ""}" type="button" data-route-id="${escapeHtml(routeID)}">
-          <span class="APTSRS-route-main">
-            <span class="APTSRS-route-id">${escapeHtml(routeID)}</span>
-            <span class="APTSRS-route-state">${escapeHtml(routeStateLabel(route.routestate))}</span>
+        <button class="APTSrouteseatch-route-card js-route-card${isActive ? " is-active" : ""}" type="button" data-route-id="${escapeHtml(routeID)}">
+          <span class="APTSrouteseatch-route-main">
+            <span class="APTSrouteseatch-route-id">${escapeHtml(routeID)}</span>
+            <span class="APTSrouteseatch-route-state">${escapeHtml(routeStateLabel(route.routestate))}</span>
           </span>
-          <span class="APTSRS-route-name">${escapeHtml(route.routename || "")}</span>
-          <span class="APTSRS-route-meta">${escapeHtml(routeTypeLabel(route))}｜${escapeHtml(route.routestart || "")}-${escapeHtml(route.routefinish || "")}</span>
+          <span class="APTSrouteseatch-route-name">${escapeHtml(route.routename || "")}</span>
+          <span class="APTSrouteseatch-route-meta">${escapeHtml(routeTypeLabel(route))}｜${escapeHtml(route.routestart || "")}-${escapeHtml(route.routefinish || "")}</span>
         </button>
       `;
     }).join("");
@@ -218,11 +218,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const statusText = routeStateLabel(state.draft?.routeState);
 
     els.dataArea.innerHTML = `
-      <div class="APTSRS-status-card">
-        <p class="APTSRS-status-text">目前狀態：${escapeHtml(statusText)}</p>
-        <label class="APTSRS-switch">
+      <div class="APTSrouteseatch-status-card">
+        <p class="APTSrouteseatch-status-text">目前狀態：${escapeHtml(statusText)}</p>
+        <label class="APTSrouteseatch-switch">
           <input id="routeStateSwitch" class="js-route-state" type="checkbox"${checked ? " checked" : ""}>
-          <span class="APTSRS-switch-track" aria-hidden="true"></span>
+          <span class="APTSrouteseatch-switch-track" aria-hidden="true"></span>
           <span>${checked ? "營運中" : "停駛"}</span>
         </label>
       </div>
@@ -233,18 +233,18 @@ document.addEventListener("DOMContentLoaded", () => {
     const stops = state.draft?.stops || [];
 
     if (!stops.length) {
-      els.dataArea.innerHTML = `<div class="APTSRS-empty-editor">此方向查無站點資料</div>`;
+      els.dataArea.innerHTML = `<div class="APTSrouteseatch-empty-editor">此方向查無站點資料</div>`;
       return;
     }
 
     const body = stops.map((stop) => `
       <tr>
         <td>${escapeHtml(stop.stopNo)}</td>
-        <td class="APTSRS-stop-name-cell">
-          <input class="APTSRS-input APTSRS-stop-input js-stop-name" type="text" data-id="${stop.id}" value="${escapeHtml(stop.staname || "")}" maxlength="100">
+        <td class="APTSrouteseatch-stop-name-cell">
+          <input class="APTSrouteseatch-input APTSrouteseatch-stop-input js-stop-name" type="text" data-id="${stop.id}" value="${escapeHtml(stop.staname || "")}" maxlength="100">
         </td>
         <td>
-          <span class="APTSRS-badge${stop.isBidirectional ? " APTSRS-badge--both" : ""}">
+          <span class="APTSrouteseatch-badge${stop.isBidirectional ? " APTSrouteseatch-badge--both" : ""}">
             ${stop.isBidirectional ? "雙向" : "單向"}
           </span>
         </td>
@@ -252,8 +252,8 @@ document.addEventListener("DOMContentLoaded", () => {
     `).join("");
 
     els.dataArea.innerHTML = `
-      <div class="APTSRS-table-wrap">
-        <table class="APTSRS-table">
+      <div class="APTSrouteseatch-table-wrap">
+        <table class="APTSrouteseatch-table">
           <thead>
             <tr>
               <th>站序</th>

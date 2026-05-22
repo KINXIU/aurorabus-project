@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "modules": [
+    {
+      "key": "APTSpublicdata",
+      "name": "公開資料管理",
+      "href": "APTSpublicdata/APTSpublicdata.html",
+      "allowedPowers": ["A", "B", "C"],
+      "description": "管理路線、時刻、票價、場站、公告與遺失物等公開資料"
+    },
+    {
+      "key": "APTSpublicdocument",
+      "name": "公開文件管理",
+      "href": "APTSpublicdocument/APTSpublicdocument.html",
+      "allowedPowers": ["A", "B", "C"],
+      "description": "管理公司介紹、營業範圍、票價表與乘車須知等公開文件"
+    },
+    {
+      "key": "APTSAHPTTS",
+      "name": "訂票系統後台管理",
+      "href": "APTSAHPTTS/APTSAHPTTS.html",
+      "allowedPowers": ["A", "B"],
+      "description": "管理國道訂票、訂單、座位與票務後台資料"
+    },
+    {
+      "key": "APTSauthpower",
+      "name": "帳戶權限管理",
+      "href": "APTSauthpower/APTSauthpower.html",
+      "allowedPowers": ["A"],
+      "description": "管理員工與會員帳號權限"
+    },
+    {
+      "key": "APTSemployee",
+      "name": "員工中心",
+      "href": "APTSemployee/APTSemployee.html",
+      "allowedPowers": ["A", "B"],
+      "description": "管理後台員工中心與內部帳號資料"
+    }
+  ]
+}
