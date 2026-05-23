@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 header("Content-Type: application/json; charset=utf-8");
+require_once __DIR__ . '/../../APTSauthguard.php';
 
 function apts_json_response(array $payload): void
 {
@@ -105,5 +106,9 @@ function apts_usp_response(string $procedureName, array $payload): void
     apts_json_response($decoded);
 }
 
-apts_usp_response("usp_APTStimeseatch", apts_request_payload());
+$payload = apts_request_payload();
+apts_require_backend_guard_for_action((string)($payload["action"] ?? ""), [
+    "save_detail",
+], ["A", "B", "C"]);
+apts_usp_response("usp_APTStimeseatch", $payload);
 ?>

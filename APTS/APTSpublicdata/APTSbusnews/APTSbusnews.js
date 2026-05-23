@@ -432,7 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
         </div>
 
         <div class="APTSbusnews-file-actions">
-          <button class="APTSbusnews-btn js-update-file" type="button">修改附件</button>
+          <button class="APTSbusnews-btn js-update-file" type="button">更新附件</button>
           <button class="APTSbusnews-btn APTSbusnews-btn--danger js-delete-file" type="button">刪除附件</button>
         </div>
       `;

@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 date_default_timezone_set('Asia/Taipei');
+require_once __DIR__ . '/APTSauthguard.php';
 
 const APTS_EMPLOYEE_POWER_TEXT = [
     'A' => '可編輯後臺全部資料',
@@ -139,6 +140,11 @@ $employeeID = aptsReadEmployeeID($data);
 
 if ($employeeID === '') {
     aptsRespond(false, '缺少員工 ID', null, 400);
+}
+
+$guard = apts_require_backend_guard(['A', 'B', 'C']);
+if (($guard['employeeID'] ?? '') !== $employeeID) {
+    aptsRespond(false, '只能查詢目前登入員工的後台權限', null, 403);
 }
 
 $conn = aptsConnect();

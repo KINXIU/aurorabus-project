@@ -8,6 +8,10 @@
 header("Content-Type: application/json; charset=utf-8");
 date_default_timezone_set("Asia/Taipei");
 
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+
 /* ========================================================================== 
 [B 共用功能]
 ========================================================================== */
@@ -91,6 +95,22 @@ if ($password === "" && isset($_GET["password"])) $password = (string)$_GET["pas
 
 /* [C5 預設 action] */
 if ($action === "") $action = "login";
+
+if ($action === "logout") {
+    $_SESSION = [];
+    if (ini_get("session.use_cookies")) {
+        $params = session_get_cookie_params();
+        setcookie(session_name(), "", time() - 42000, $params["path"], $params["domain"], (bool)$params["secure"], (bool)$params["httponly"]);
+    }
+    session_destroy();
+    sqlsrv_close($conn);
+
+    echo json_encode([
+        "success" => true,
+        "message" => "已登出"
+    ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
+    exit;
+}
 
 /* [C6 組合登入帳號] */
 $loginID = "";
@@ -357,10 +377,24 @@ sqlsrv_close($conn);
 
 /* [F1 成功結果] */
 if (is_array($result) && ($result["ok"] ?? false) === true) {
+    $loginData = is_array($result["data"] ?? null) ? $result["data"] : [];
+    $loginType = (string)($loginData["type"] ?? "");
+
+    $_SESSION["aurora_auth_type"] = $loginType;
+    $_SESSION["aurora_user_id"] = (string)($loginData["ID"] ?? "");
+    $_SESSION["aurora_user_name"] = (string)($loginData["name"] ?? "");
+    $_SESSION["aurora_user_purview"] = (string)($loginData["purview"] ?? "");
+
+    if ($loginType === "employee") {
+        $_SESSION["aurora_employee_id"] = (string)($loginData["ID"] ?? "");
+    } else {
+        unset($_SESSION["aurora_employee_id"]);
+    }
+
     echo json_encode([
         "success" => true,
         "message" => "登入成功",
-        "data" => $result["data"]
+        "data" => $loginData
     ], JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT);
     exit;
 }

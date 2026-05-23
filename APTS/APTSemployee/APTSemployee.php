@@ -1,5 +1,6 @@
 <?php
 header("Content-Type: application/json; charset=utf-8");
+require_once __DIR__ . "/../APTSauthguard.php";
 
 /* ==========================================================================
 [A 模組資訊]
@@ -153,6 +154,27 @@ function isValidBirthday($s) {
 
 function ensureEmployeeID($employeeID) {
   if ($employeeID === "") out(false, "employeeID 不可為空");
+  if (!preg_match('/^S\d{6}$/', $employeeID)) {
+    out(false, "employeeID 格式錯誤，須為 S 加 6 位數字");
+  }
+}
+
+$guardedActions = [
+  "get",
+  "update_profile",
+  "update_gmail",
+  "change_password",
+  "disable_account",
+  "delete_account",
+  "upload_avatar"
+];
+
+if (in_array($action, $guardedActions, true)) {
+  ensureEmployeeID($employeeID);
+  $guard = apts_require_backend_guard(["A", "B"]);
+  if (($guard["employeeID"] ?? "") !== $employeeID) {
+    out(false, "只能操作目前登入員工的資料");
+  }
 }
 
 /* ========================================================================== 

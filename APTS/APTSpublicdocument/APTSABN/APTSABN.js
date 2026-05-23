@@ -8,7 +8,7 @@
 document.addEventListener("DOMContentLoaded", () => {
   const CONFIG = {
     apiUrl: "APTSABN.php",
-    types: ["運輸規範", "性騷擾防制"],
+    types: ["運輸契約", "性騷擾防制"],
   };
 
   const $ = (id) => document.getElementById(id);
@@ -288,7 +288,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const maxSort = getSortMaxForCurrentEditor();
 
     if (!type) return { valid: false, message: "請選擇項目種類" };
-    if (!CONFIG.types.includes(type)) return { valid: false, message: "項目種類只能選擇運輸規範或性騷擾防制" };
+    if (!CONFIG.types.includes(type)) return { valid: false, message: "項目種類只能選擇運輸契約或性騷擾防制" };
     if (!date) return { valid: false, message: "請輸入發布日期" };
     if (!name) return { valid: false, message: "請輸入文件名稱" };
     if (!Number.isInteger(sortOrder) || sortOrder < 1 || sortOrder > maxSort) {

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 header("Content-Type: application/json; charset=utf-8");
+require_once __DIR__ . "/../../APTSauthguard.php";
 
 const EMPLOYEE_POWER = [
     "A" => "可編輯後臺全部資料",
@@ -211,5 +212,6 @@ if ($action === "getEmployees") {
     get_employees($conn);
 }
 
+apts_require_backend_guard(["A"]);
 update_employee_power($conn, $payload);
 ?>

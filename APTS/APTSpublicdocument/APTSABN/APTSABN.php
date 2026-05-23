@@ -14,6 +14,7 @@ declare(strict_types=1);
  */
 
 header('Content-Type: application/json; charset=UTF-8');
+require_once __DIR__ . '/../../APTSauthguard.php';
 
 const SERVER_NAME = 'localhost\\SQLEXPRESS01';
 const DATABASE_NAME = 'AuroraBus';
@@ -22,7 +23,7 @@ const ABN_FOLDER = 'ABN';
 const NOTICE_FOLDER = '客運須知附件';
 const WRITE_SCOPE_KEY = 'AuroraBusWriteScope';
 const WRITE_SCOPE_VALUE = 'USP';
-const ALLOWED_TYPES = ['運輸規範', '性騷擾防制'];
+const ALLOWED_TYPES = ['運輸契約', '性騷擾防制'];
 
 function reply(bool $success, string $message = '', array $extra = [], int $status = 200): never
 {
@@ -364,7 +365,7 @@ function read_notice_form(): array
 {
     $type = read_required_text('type', '項目種類');
     if (!in_array($type, ALLOWED_TYPES, true)) {
-        fail('項目種類只能選擇運輸規範或性騷擾防制');
+        fail('項目種類只能選擇運輸契約或性騷擾防制');
     }
 
     $date = read_required_text('date', '發布日期');
@@ -669,6 +670,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $action !== 'save') {
 $mode = trim((string)($_POST['mode'] ?? ''));
 $root = project_root();
 $conn = connect_db();
+apts_require_backend_guard(['A', 'B', 'C']);
 
 try {
     match ($mode) {

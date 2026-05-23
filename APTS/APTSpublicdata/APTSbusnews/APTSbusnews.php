@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 header("Content-Type: application/json; charset=utf-8");
+require_once __DIR__ . '/../../APTSauthguard.php';
 
 $serverName = "localhost\\SQLEXPRESS01";
 $connectionInfo = [
@@ -101,7 +102,7 @@ function clean_filename(string $name): string
     return $base;
 }
 
-function upload_news_file(array $file): string
+function upload_news_file(array $file): array
 {
     if (!isset($file["error"]) || $file["error"] !== UPLOAD_ERR_OK) {
         apts_json_response([
@@ -113,14 +114,17 @@ function upload_news_file(array $file): string
 
     $originalName = clean_filename((string)($file["name"] ?? ""));
     $projectRoot = dirname(__DIR__, 3);
-    $uploadDir = $projectRoot . DIRECTORY_SEPARATOR . "公告物件";
+    $uploadDir = $projectRoot
+        . DIRECTORY_SEPARATOR . "busnews"
+        . DIRECTORY_SEPARATOR . "busnewssingle"
+        . DIRECTORY_SEPARATOR . "公告附件";
 
     if (!is_dir($uploadDir)) {
         if (!mkdir($uploadDir, 0777, true) && !is_dir($uploadDir)) {
             apts_json_response([
                 "ok" => false,
                 "code" => "UPLOAD_DIR_FAIL",
-                "message" => "公告物件資料夾建立失敗"
+                "message" => "公告附件資料夾建立失敗"
             ]);
         }
     }
@@ -135,7 +139,10 @@ function upload_news_file(array $file): string
         ]);
     }
 
-    return "公告物件/" . $originalName;
+    return [
+        "dataPath" => "公告附件/" . $originalName,
+        "fileName" => $originalName
+    ];
 }
 
 $contentType = (string)($_SERVER["CONTENT_TYPE"] ?? "");
@@ -151,6 +158,15 @@ if ($action === "") {
     ]);
 }
 
+apts_require_backend_guard_for_action($action, [
+    "create_news",
+    "update_main",
+    "delete_news",
+    "add_file",
+    "update_file",
+    "delete_file",
+], ["A", "B", "C"]);
+
 if ($action === "add_file") {
     if (!isset($_FILES["file"])) {
         apts_json_response([
@@ -160,13 +176,17 @@ if ($action === "add_file") {
         ]);
     }
 
-    $payload["dataPath"] = upload_news_file($_FILES["file"]);
+    $uploaded = upload_news_file($_FILES["file"]);
+    $payload["dataPath"] = $uploaded["dataPath"];
+    $payload["dataname"] = $uploaded["fileName"];
     apts_usp_response("usp_APTSbusnews", $payload);
 }
 
 if ($action === "update_file") {
     if (isset($_FILES["file"]) && ($_FILES["file"]["error"] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_NO_FILE) {
-        $payload["dataPath"] = upload_news_file($_FILES["file"]);
+        $uploaded = upload_news_file($_FILES["file"]);
+        $payload["dataPath"] = $uploaded["dataPath"];
+        $payload["dataname"] = $uploaded["fileName"];
     }
 
     apts_usp_response("usp_APTSbusnews", $payload);

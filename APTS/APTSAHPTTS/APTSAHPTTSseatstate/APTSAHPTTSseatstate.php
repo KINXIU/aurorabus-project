@@ -3,6 +3,7 @@ declare(strict_types=1);
 
 header('Content-Type: application/json; charset=utf-8');
 date_default_timezone_set('Asia/Taipei');
+require_once __DIR__ . '/../../APTSauthguard.php';
 
 /* --------------------------------------------------------------------------
    [A] Response And Request Helpers
@@ -266,6 +267,12 @@ $conn = sqlsrv_connect($serverName, $connectionOptions);
 if ($conn === false) {
     db_fail('資料庫連線失敗');
 }
+
+apts_require_backend_guard_for_action($action, [
+    'getSeatSchedules',
+    'updateSeatLimit',
+    'batchUpdateSeatLimit',
+], ['A', 'B']);
 
 /* --------------------------------------------------------------------------
    [E] Actions

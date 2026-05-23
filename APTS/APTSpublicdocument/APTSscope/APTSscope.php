@@ -10,6 +10,7 @@ declare(strict_types=1);
  */
 
 header('Content-Type: text/plain; charset=UTF-8');
+require_once __DIR__ . '/../../APTSauthguard.php';
 
 function reply(bool $ok, string $message): never
 {
@@ -123,6 +124,8 @@ function replace_pair(string $termsDir, string $pdfPath, string $wordPath): void
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     reply(false, '僅接受儲存提交');
 }
+
+apts_require_backend_guard(['A', 'B', 'C']);
 
 $root = realpath(__DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR . '..');
 if ($root === false) {

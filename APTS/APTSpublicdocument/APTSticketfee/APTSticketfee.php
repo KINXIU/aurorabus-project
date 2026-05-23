@@ -11,6 +11,7 @@ declare(strict_types=1);
  */
 
 header('Content-Type: text/plain; charset=UTF-8');
+require_once __DIR__ . '/../../APTSauthguard.php';
 
 function reply(bool $ok, string $message): never
 {
@@ -304,6 +305,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $action === 'previewWordText') {
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' || $action !== '') {
     reply(false, '僅接受儲存提交');
 }
+
+apts_require_backend_guard(['A', 'B', 'C']);
 
 $deleteMarked = (string)($_POST['deleteMarked'] ?? '0') === '1';
 $pdfUploaded = uploaded_file_present('pdfFile');

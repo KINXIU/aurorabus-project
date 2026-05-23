@@ -287,6 +287,28 @@
     return st;
   }
 
+  function notifyServerLogout() {
+    const endpoint = url("login/login.php");
+    const payload = JSON.stringify({ action: "logout" });
+
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(endpoint, new Blob([payload], { type: "application/json" }));
+        return;
+      }
+    } catch {}
+
+    try {
+      fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json; charset=utf-8" },
+        body: payload,
+        keepalive: true,
+        cache: "no-store",
+      }).catch(() => {});
+    } catch {}
+  }
+
   async function loginAsWithLoading(data) {
     if (window.AuroraBusLogoAnimation?.runAction) {
       return await window.AuroraBusLogoAnimation.runAction(async () => {
@@ -300,6 +322,7 @@
   function logout(opts) {
     const keep = opts && opts.keepLocation === true;
 
+    notifyServerLogout();
     resetState();
 
     alert("帳戶已成功登出");

@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 header("Content-Type: application/json; charset=utf-8");
+require_once __DIR__ . "/../../APTSauthguard.php";
 
 const MEMBER_POWER = [
     "A" => "可正常使用功能",
@@ -210,5 +211,6 @@ if ($action === "getMembers") {
     get_members($conn);
 }
 
+apts_require_backend_guard(["A"]);
 update_member_power($conn, $payload);
 ?>
