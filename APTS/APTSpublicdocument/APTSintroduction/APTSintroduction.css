@@ -209,6 +209,14 @@
     0 0 0 4px rgba(0, 140, 255, .22);
 }
 
+.APTSintroduction-textarea{
+  min-height: 220px;
+  resize: vertical;
+  text-align: left;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+
 .APTSintroduction-input--locked,
 .APTSintroduction-input[readonly]{
   color: rgba(0,0,0,.58);

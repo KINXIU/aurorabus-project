@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AuroraBus 後台｜公司簡介調整</title>
+  <title>阿偌亞客運企業資訊系統</title>
 
   <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
   <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
@@ -79,6 +79,19 @@
                 <span id="pdfExistState">PDF 檢查中</span>
                 <span id="wordExistState">Word 檢查中</span>
                 <span id="txtExistState">TXT 檢查中</span>
+              </div>
+            </section>
+
+
+            <section class="APTSintroduction-card" aria-labelledby="introTextTitle">
+              <div class="APTSintroduction-card-head">
+                <h3 id="introTextTitle">自動產生 TXT 摘要</h3>
+                <span id="txtPreviewState" class="APTSintroduction-status">讀取中</span>
+              </div>
+
+              <div class="APTSintroduction-field">
+                <label for="txtPreview">公司簡介摘要預覽（前 80 字）</label>
+                <textarea id="txtPreview" class="APTSintroduction-input APTSintroduction-textarea APTSintroduction-input--locked" rows="8" readonly placeholder="尚未讀取到公司簡介摘要"></textarea>
               </div>
             </section>
 

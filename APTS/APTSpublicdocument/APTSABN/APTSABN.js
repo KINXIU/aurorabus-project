@@ -42,11 +42,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const state = {
     items: [],
     selectedItem: null,
-    mode: "none", // none | add | update | delete | deleteAll
+    mode: "none",
     isDirty: false,
     isSaving: false,
     selectedPdfFile: null,
     selectedWordFile: null,
+    nameTouchedByUser: false,
+    isProgrammaticNameChange: false,
   };
 
   const escapeHtml = (value) => String(value ?? "")
@@ -59,6 +61,31 @@ document.addEventListener("DOMContentLoaded", () => {
   const trimValue = (value) => String(value ?? "").trim();
   const hasPdfExtension = (file) => /\.pdf$/i.test(String(file?.name || ""));
   const hasDocxExtension = (file) => /\.docx$/i.test(String(file?.name || ""));
+
+  const normalizePdfName = (name) => {
+    let value = trimValue(name)
+      .replace(/[\0\/\\:*?"<>|]/g, "")
+      .replace(/\s+/gu, " ")
+      .trim();
+
+    let oldValue = "";
+    while (oldValue !== value) {
+      oldValue = value;
+      value = value.replace(/\.pdf$/iu, "").replace(/\.docx$/iu, "").trim();
+    }
+
+    return value ? `${value}.pdf` : "";
+  };
+
+  const setNoticeNameValue = (value, touched = false) => {
+    if (!els.name) return;
+
+    state.isProgrammaticNameChange = true;
+    els.name.value = value;
+    state.isProgrammaticNameChange = false;
+    state.nameTouchedByUser = touched;
+  };
+
   const isUploadPairSelected = () => Boolean(state.selectedPdfFile && state.selectedWordFile);
   const isPartialUpload = () => Boolean(state.selectedPdfFile) !== Boolean(state.selectedWordFile);
 
@@ -72,6 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const setMessage = (message = "", type = "") => {
     if (!els.message) return;
+
     els.message.textContent = message;
     els.message.classList.toggle("is-error", type === "error");
     els.message.classList.toggle("is-success", type === "success");
@@ -98,7 +126,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const getSortMaxForCurrentEditor = () => {
     const type = trimValue(els.type?.value);
-    if (!CONFIG.types.includes(type) || !["add", "update"].includes(state.mode)) return 1;
+
+    if (!CONFIG.types.includes(type) || !["add", "update"].includes(state.mode)) {
+      return 1;
+    }
 
     const excludeId = state.mode === "update" ? state.selectedItem?.id ?? null : null;
     return getItemsByType(type, excludeId).length + 1;
@@ -153,8 +184,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const resetUploadSelection = () => {
     state.selectedPdfFile = null;
     state.selectedWordFile = null;
+
     if (els.pdfInput) els.pdfInput.value = "";
     if (els.wordInput) els.wordInput.value = "";
+
     setFileName(els.pdfSelectedName, null);
     setFileName(els.wordSelectedName, null);
   };
@@ -175,7 +208,9 @@ document.addEventListener("DOMContentLoaded", () => {
       els.currentWordState.classList.toggle("is-empty", !item);
     }
 
-    if (els.btnOpenPdf) els.btnOpenPdf.disabled = !item?.pdfUrl;
+    if (els.btnOpenPdf) {
+      els.btnOpenPdf.disabled = !item?.pdfUrl;
+    }
   };
 
   const clearEditor = () => {
@@ -183,12 +218,13 @@ document.addEventListener("DOMContentLoaded", () => {
     state.mode = "none";
     state.isDirty = false;
     state.isSaving = false;
+    state.nameTouchedByUser = false;
     resetUploadSelection();
 
     if (els.editTitle) els.editTitle.textContent = "文件編輯";
     if (els.type) els.type.value = "";
     if (els.date) els.date.value = "";
-    if (els.name) els.name.value = "";
+    setNoticeNameValue("", false);
     if (els.sortOrder) els.sortOrder.value = "";
 
     setInputsDisabled(true);
@@ -201,12 +237,13 @@ document.addEventListener("DOMContentLoaded", () => {
     state.selectedItem = item;
     state.mode = "update";
     state.isDirty = false;
+    state.nameTouchedByUser = false;
     resetUploadSelection();
 
     if (els.editTitle) els.editTitle.textContent = `文件編輯：${item.type || ""}`;
     if (els.type) els.type.value = item.type || "";
     if (els.date) els.date.value = item.date || item["日期"] || "";
-    if (els.name) els.name.value = item.dataname || "";
+    setNoticeNameValue(item.dataname || "", false);
     if (els.sortOrder) els.sortOrder.value = item.sortOrder ?? "1";
 
     setInputsDisabled(false);
@@ -220,18 +257,19 @@ document.addEventListener("DOMContentLoaded", () => {
     state.selectedItem = null;
     state.mode = "add";
     state.isDirty = true;
+    state.nameTouchedByUser = false;
     resetUploadSelection();
 
     if (els.editTitle) els.editTitle.textContent = "新增客運須知附件";
     if (els.type) els.type.value = CONFIG.types[0];
     if (els.date) els.date.value = getToday();
-    if (els.name) els.name.value = "";
+    setNoticeNameValue("", false);
     if (els.sortOrder) els.sortOrder.value = String(getItemsByType(CONFIG.types[0]).length + 1);
 
     setInputsDisabled(false);
     applySortRule();
     setCurrentFileState(null);
-    setMessage("新增資料時，項目種類、發布日期、文件名稱、排序、PDF、Word 缺一不可", "error");
+    setMessage("新增資料時，項目種類、發佈日期、文件名稱、排序、PDF、Word 缺一不可", "error");
     updateButtonState();
   };
 
@@ -244,7 +282,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (els.editTitle) els.editTitle.textContent = `標記刪除：${item.type || ""}`;
     if (els.type) els.type.value = item.type || "";
     if (els.date) els.date.value = item.date || item["日期"] || "";
-    if (els.name) els.name.value = item.dataname || "";
+    setNoticeNameValue(item.dataname || "", false);
     if (els.sortOrder) els.sortOrder.value = item.sortOrder ?? "";
 
     setInputsDisabled(true);
@@ -267,7 +305,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (els.editTitle) els.editTitle.textContent = "標記全部刪除";
     if (els.type) els.type.value = "";
     if (els.date) els.date.value = "";
-    if (els.name) els.name.value = "";
+    setNoticeNameValue("", false);
     if (els.sortOrder) els.sortOrder.value = "";
 
     setInputsDisabled(true);
@@ -277,9 +315,23 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const validateState = () => {
-    if (state.mode === "none") return { valid: false, message: "請先新增、編輯或標記刪除資料" };
-    if (state.mode === "deleteAll") return { valid: state.items.length > 0, message: state.items.length > 0 ? "" : "目前沒有資料可刪除" };
-    if (state.mode === "delete") return { valid: Boolean(state.selectedItem?.id), message: state.selectedItem?.id ? "" : "找不到要刪除的資料" };
+    if (state.mode === "none") {
+      return { valid: false, message: "請先新增、編輯或標記刪除資料" };
+    }
+
+    if (state.mode === "deleteAll") {
+      return {
+        valid: state.items.length > 0,
+        message: state.items.length > 0 ? "" : "目前沒有資料可刪除",
+      };
+    }
+
+    if (state.mode === "delete") {
+      return {
+        valid: Boolean(state.selectedItem?.id),
+        message: state.selectedItem?.id ? "" : "找不到要刪除的資料",
+      };
+    }
 
     const type = trimValue(els.type?.value);
     const date = trimValue(els.date?.value);
@@ -289,19 +341,34 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if (!type) return { valid: false, message: "請選擇項目種類" };
     if (!CONFIG.types.includes(type)) return { valid: false, message: "項目種類只能選擇運輸契約或性騷擾防制" };
-    if (!date) return { valid: false, message: "請輸入發布日期" };
+    if (!date) return { valid: false, message: "請輸入發佈日期" };
     if (!name) return { valid: false, message: "請輸入文件名稱" };
+
     if (!Number.isInteger(sortOrder) || sortOrder < 1 || sortOrder > maxSort) {
       return { valid: false, message: `排序需為 1 到 ${maxSort} 的正整數` };
     }
 
-    if (state.selectedPdfFile && !hasPdfExtension(state.selectedPdfFile)) return { valid: false, message: "PDF 檔案僅接受 .pdf" };
-    if (state.selectedWordFile && !hasDocxExtension(state.selectedWordFile)) return { valid: false, message: "Word 檔案僅接受 .docx" };
-    if (state.mode === "add" && !isUploadPairSelected()) return { valid: false, message: "新增時 PDF 與 Word 缺一不可" };
-    if (isPartialUpload()) return { valid: false, message: "PDF 與 Word 必須成對上傳" };
+    if (state.selectedPdfFile && !hasPdfExtension(state.selectedPdfFile)) {
+      return { valid: false, message: "PDF 檔案僅接受 .pdf" };
+    }
+
+    if (state.selectedWordFile && !hasDocxExtension(state.selectedWordFile)) {
+      return { valid: false, message: "Word 檔案僅接受 .docx" };
+    }
+
+    if (state.mode === "add" && !isUploadPairSelected()) {
+      return { valid: false, message: "新增時 PDF 與 Word 缺一不可" };
+    }
+
+    if (isPartialUpload()) {
+      return { valid: false, message: "PDF 與 Word 必須成對上傳" };
+    }
 
     if (state.mode === "update") {
-      if (!state.selectedItem?.id) return { valid: false, message: "找不到要修改的資料" };
+      if (!state.selectedItem?.id) {
+        return { valid: false, message: "找不到要修改的資料" };
+      }
+
       if ((!state.selectedItem.pdfExists || !state.selectedItem.wordExists) && !isUploadPairSelected()) {
         return { valid: false, message: "目前 PDF 或 Word 缺檔，必須重新上傳完整 PDF 與 Word" };
       }
@@ -366,6 +433,7 @@ document.addEventListener("DOMContentLoaded", () => {
     els.tbody.innerHTML = state.items.map((item) => {
       const pdfClass = item.pdfExists ? "is-ok" : "is-missing";
       const wordClass = item.wordExists ? "is-ok" : "is-missing";
+
       return `
         <tr>
           <td>${escapeHtml(item.date || item["日期"] || "")}</td>
@@ -402,10 +470,15 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const loadData = async () => {
-    const response = await fetch(`${CONFIG.apiUrl}?action=list&t=${Date.now()}`, { cache: "no-store" });
+    const response = await fetch(`${CONFIG.apiUrl}?action=list&t=${Date.now()}`, {
+      cache: "no-store",
+    });
+
     const json = await response.json();
 
-    if (!response.ok || !json.success) throw new Error(json.message || "客運須知資料載入失敗");
+    if (!response.ok || !json.success) {
+      throw new Error(json.message || "客運須知資料載入失敗");
+    }
 
     state.items = Array.isArray(json.items) ? json.items : [];
     renderTable();
@@ -415,7 +488,9 @@ document.addEventListener("DOMContentLoaded", () => {
     const formData = new FormData();
     formData.append("mode", state.mode);
 
-    if (state.selectedItem?.id) formData.append("id", String(state.selectedItem.id));
+    if (state.selectedItem?.id) {
+      formData.append("id", String(state.selectedItem.id));
+    }
 
     if (["add", "update"].includes(state.mode)) {
       formData.append("type", trimValue(els.type?.value));
@@ -424,22 +499,33 @@ document.addEventListener("DOMContentLoaded", () => {
       formData.append("sortOrder", trimValue(els.sortOrder?.value));
     }
 
-    if (state.selectedPdfFile) formData.append("pdfFile", state.selectedPdfFile, state.selectedPdfFile.name);
-    if (state.selectedWordFile) formData.append("wordFile", state.selectedWordFile, state.selectedWordFile.name);
+    if (state.selectedPdfFile) {
+      formData.append("pdfFile", state.selectedPdfFile, state.selectedPdfFile.name);
+    }
+
+    if (state.selectedWordFile) {
+      formData.append("wordFile", state.selectedWordFile, state.selectedWordFile.name);
+    }
 
     return formData;
   };
 
   const saveNotice = async () => {
     const validation = validateState();
+
     if (!validation.valid) {
       setMessage(validation.message, "error");
       updateButtonState();
       return;
     }
 
-    if (state.mode === "deleteAll" && !window.confirm("確定要刪除全部客運須知附件嗎？儲存後將刪除全部資料")) return;
-    if (state.mode === "delete" && !window.confirm("確定要刪除此筆客運須知附件嗎？儲存後會刪除資料")) return;
+    if (state.mode === "deleteAll" && !window.confirm("確定要刪除全部客運須知附件嗎？儲存後將刪除全部資料")) {
+      return;
+    }
+
+    if (state.mode === "delete" && !window.confirm("確定要刪除此筆客運須知附件嗎？儲存後會刪除資料")) {
+      return;
+    }
 
     state.isSaving = true;
     setMessage("儲存中...");
@@ -450,14 +536,19 @@ document.addEventListener("DOMContentLoaded", () => {
         method: "POST",
         body: buildSaveFormData(),
       });
+
       const json = await response.json();
 
-      if (!response.ok || !json.success) throw new Error(json.message || "儲存失敗");
+      if (!response.ok || !json.success) {
+        throw new Error(json.message || "儲存失敗");
+      }
 
       setMessage(json.message || "客運須知附件已成功儲存", "success");
       alert(json.message || "客運須知附件已成功儲存");
+
       state.isDirty = false;
       state.isSaving = false;
+
       clearEditor();
       await loadData();
     } catch (error) {
@@ -468,7 +559,10 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const cancelChanges = () => {
-    if (state.isDirty && !window.confirm("目前資料已有變動，確定要取消並清除未儲存的變更？")) return;
+    if (state.isDirty && !window.confirm("目前資料已有變動，確定要取消並清除未儲存的變更？")) {
+      return;
+    }
+
     clearEditor();
     setMessage("已取消變更", "success");
   };
@@ -476,8 +570,12 @@ document.addEventListener("DOMContentLoaded", () => {
   els.btnNew?.addEventListener("click", startAdd);
   els.btnDeleteAll?.addEventListener("click", markDeleteAll);
   els.btnCancel?.addEventListener("click", cancelChanges);
+
   els.btnReload?.addEventListener("click", () => {
-    if (state.isDirty && !window.confirm("目前資料已有變動，確定要重新載入並放棄未儲存的變更？")) return;
+    if (state.isDirty && !window.confirm("目前資料已有變動，確定要重新載入並放棄未儲存的變更？")) {
+      return;
+    }
+
     location.reload();
   });
 
@@ -488,22 +586,56 @@ document.addEventListener("DOMContentLoaded", () => {
 
   els.type?.addEventListener("change", () => {
     const type = trimValue(els.type?.value);
+
     if (["add", "update"].includes(state.mode) && CONFIG.types.includes(type)) {
       const max = getSortMaxForCurrentEditor();
       const current = Number.parseInt(trimValue(els.sortOrder?.value), 10);
-      if (!Number.isInteger(current) || current > max) els.sortOrder.value = String(max);
+
+      if (!Number.isInteger(current) || current > max) {
+        els.sortOrder.value = String(max);
+      }
     }
+
     markDirty();
   });
 
-  [els.date, els.name, els.sortOrder].forEach((el) => {
+  [els.date, els.sortOrder].forEach((el) => {
     el?.addEventListener("input", markDirty);
     el?.addEventListener("change", markDirty);
+  });
+
+  els.name?.addEventListener("input", () => {
+    if (!state.isProgrammaticNameChange) {
+      state.nameTouchedByUser = true;
+    }
+
+    markDirty();
+  });
+
+  els.name?.addEventListener("change", () => {
+    if (!state.isProgrammaticNameChange) {
+      const normalized = normalizePdfName(els.name.value);
+
+      if (normalized) {
+        setNoticeNameValue(normalized, true);
+      }
+    }
+
+    markDirty();
   });
 
   els.pdfInput?.addEventListener("change", () => {
     state.selectedPdfFile = els.pdfInput?.files?.[0] || null;
     setFileName(els.pdfSelectedName, state.selectedPdfFile);
+
+    if (state.selectedPdfFile && !state.nameTouchedByUser) {
+      const normalized = normalizePdfName(state.selectedPdfFile.name);
+
+      if (normalized) {
+        setNoticeNameValue(normalized, false);
+      }
+    }
+
     markDirty();
   });
 
@@ -515,14 +647,22 @@ document.addEventListener("DOMContentLoaded", () => {
 
   els.btnClearPdf?.addEventListener("click", () => {
     state.selectedPdfFile = null;
-    if (els.pdfInput) els.pdfInput.value = "";
+
+    if (els.pdfInput) {
+      els.pdfInput.value = "";
+    }
+
     setFileName(els.pdfSelectedName, null);
     markDirty();
   });
 
   els.btnClearWord?.addEventListener("click", () => {
     state.selectedWordFile = null;
-    if (els.wordInput) els.wordInput.value = "";
+
+    if (els.wordInput) {
+      els.wordInput.value = "";
+    }
+
     setFileName(els.wordSelectedName, null);
     markDirty();
   });
@@ -534,14 +674,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
   window.addEventListener("beforeunload", (event) => {
     if (!state.isDirty || state.isSaving) return;
+
     event.preventDefault();
     event.returnValue = "";
   });
 
   clearEditor();
+
   loadData().catch((error) => {
     console.error("客運須知調整資料載入失敗：", error);
-    if (els.tbody) els.tbody.innerHTML = `<tr><td colspan="7">${escapeHtml(error.message || "載入失敗")}</td></tr>`;
+
+    if (els.tbody) {
+      els.tbody.innerHTML = `<tr><td colspan="7">${escapeHtml(error.message || "載入失敗")}</td></tr>`;
+    }
+
     setMessage(error.message || "客運須知資料載入失敗", "error");
   });
 });

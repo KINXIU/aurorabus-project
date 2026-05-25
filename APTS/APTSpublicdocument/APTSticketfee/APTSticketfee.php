@@ -202,60 +202,35 @@ function write_txt_from_word(string $wordPath, string $txtPath): void
 
 function replace_file_set(string $termsDir, string $pdfPath, string $wordPath, string $txtPath): void
 {
-    $pdfTemp = unique_path($termsDir, '.ticketfee.pdf.upload');
-    $wordTemp = unique_path($termsDir, '.ticketfee.docx.upload');
-    $txtTemp = unique_path($termsDir, '.ticketfee.txt.generate');
-    $temps = [$pdfTemp, $wordTemp, $txtTemp];
-    $targets = [$pdfPath, $wordPath, $txtPath];
-    $backups = [];
-
-    if (!move_uploaded_file((string)$_FILES['pdfFile']['tmp_name'], $pdfTemp)) {
-        restore_files([], [], $temps);
-        reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
+    /*
+     * 權限安全版：
+     * - 不再 rename 舊檔成 .bak
+     * - 先把上傳檔搬進正式目標，再由 Word 產生 TXT
+     * - 若正式檔寫入失敗，直接回明確錯誤，避免一直顯示籠統權限問題
+     */
+    if (!is_dir($termsDir) && !@mkdir($termsDir, 0775, true)) {
+        reply(false, '收費標準資料夾建立失敗，請確認權限');
     }
 
-    if (!move_uploaded_file((string)$_FILES['wordFile']['tmp_name'], $wordTemp)) {
-        restore_files([], [], $temps);
-        reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
+    @chmod($termsDir, 0775);
+
+    if (!move_uploaded_file((string)$_FILES['pdfFile']['tmp_name'], $pdfPath)) {
+        reply(false, 'PDF 正式檔寫入失敗，請關閉既有 PDF、確認檔案不是唯讀，並檢查 ticketfee 資料夾權限：ticketfee.pdf');
     }
+
+    @chmod($pdfPath, 0664);
+
+    if (!move_uploaded_file((string)$_FILES['wordFile']['tmp_name'], $wordPath)) {
+        reply(false, 'Word 正式檔寫入失敗，請關閉既有 Word、確認檔案不是唯讀，並檢查 ticketfee 資料夾權限：ticketfee.docx');
+    }
+
+    @chmod($wordPath, 0664);
 
     try {
-        write_txt_from_word($wordTemp, $txtTemp);
+        write_txt_from_word($wordPath, $txtPath);
+        @chmod($txtPath, 0664);
     } catch (Throwable $e) {
-        restore_files([], [], $temps);
         reply(false, $e->getMessage());
-    }
-
-    foreach ($targets as $target) {
-        if (is_file($target)) {
-            $backup = unique_path($termsDir, '.' . basename($target) . '.bak');
-            if (!@rename($target, $backup)) {
-                restore_files([], [], $temps);
-                reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
-            }
-            $backups[$target] = $backup;
-        }
-    }
-
-    if (!@rename($pdfTemp, $pdfPath)) {
-        restore_files($targets, $backups, $temps);
-        reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
-    }
-
-    if (!@rename($wordTemp, $wordPath)) {
-        restore_files($targets, $backups, $temps);
-        reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
-    }
-
-    if (!@rename($txtTemp, $txtPath)) {
-        restore_files($targets, $backups, $temps);
-        reply(false, 'TXT 內容產生失敗，請確認資料夾權限是否正確');
-    }
-
-    foreach ($backups as $backup) {
-        if (is_file($backup)) {
-            @unlink($backup);
-        }
     }
 }
 

@@ -25,6 +25,8 @@ document.addEventListener("DOMContentLoaded", () => {
     pdfExistState: $("pdfExistState"),
     wordExistState: $("wordExistState"),
     txtExistState: $("txtExistState"),
+    txtPreview: $("txtPreview"),
+    txtPreviewState: $("txtPreviewState"),
     pdfInput: $("pdfInput"),
     wordInput: $("wordInput"),
     pdfSelectedName: $("pdfSelectedName"),
@@ -83,6 +85,40 @@ document.addEventListener("DOMContentLoaded", () => {
     target.classList.remove("has-file");
   };
 
+  const setTxtPreview = (text = "", status = "尚未讀取", type = "") => {
+    if (els.txtPreview) {
+      els.txtPreview.value = text;
+    }
+
+    if (els.txtPreviewState) {
+      els.txtPreviewState.textContent = status;
+      els.txtPreviewState.classList.toggle("is-dirty", type === "dirty");
+      els.txtPreviewState.classList.toggle("is-delete", type === "error");
+    }
+  };
+
+  const fetchJson = async (url, options = {}) => {
+    const response = await fetch(url, {
+      cache: "no-store",
+      ...options,
+    });
+
+    const rawText = await response.text();
+    let data = null;
+
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      throw new Error(rawText.trim() || "公司簡介摘要讀取失敗");
+    }
+
+    if (!response.ok || !data.ok) {
+      throw new Error(data.message || "公司簡介摘要讀取失敗");
+    }
+
+    return data;
+  };
+
   const markDirty = () => {
     state.isDirty = true;
   };
@@ -98,7 +134,7 @@ document.addEventListener("DOMContentLoaded", () => {
       return { ok: false, message: raw.slice(4) || "儲存失敗，請確認檔案是否存在或權限是否正確" };
     }
 
-    return { ok: false, message: "儲存失敗，請確認檔案是否存在或權限是否正確" };
+    return { ok: false, message: raw || "儲存失敗，請確認檔案是否存在或權限是否正確" };
   };
 
   /* ------------------------------------------------------------------------
@@ -130,8 +166,8 @@ document.addEventListener("DOMContentLoaded", () => {
       return { valid: false, message: "公司簡介 Word 原始檔不得為空" };
     }
 
-    if (!state.initialTxtExists && !state.selectedPdfFile) {
-      return { valid: false, message: "公司簡介 TXT 摘要檔需由 PDF 重新產生" };
+    if (!state.initialTxtExists && !state.selectedWordFile) {
+      return { valid: false, message: "公司簡介 TXT 摘要檔需由 Word 重新產生" };
     }
 
     if (!state.selectedPdfFile && !state.selectedWordFile && !state.deleteMarked) {
@@ -216,6 +252,48 @@ document.addEventListener("DOMContentLoaded", () => {
     target.classList.toggle("is-missing", !exists);
   };
 
+  const loadOfficialSummaryText = async () => {
+    if (!state.initialTxtExists) {
+      setTxtPreview("", "TXT 不存在", "error");
+      return;
+    }
+
+    try {
+      const data = await fetchJson(`${MODULE_FILE.saveUrl}?action=getSummaryText&t=${Date.now()}`);
+      setTxtPreview(data.text || "", data.text ? "已讀取正式公司簡介摘要" : "TXT 無文字", data.text ? "" : "error");
+    } catch (error) {
+      setTxtPreview("", error.message || "公司簡介摘要讀取失敗", "error");
+    }
+  };
+
+  const previewSelectedWordText = async () => {
+    if (!state.selectedWordFile) {
+      await loadOfficialSummaryText();
+      return;
+    }
+
+    if (!hasDocxExtension(state.selectedWordFile)) {
+      setTxtPreview("", "請選擇 .docx 檔", "error");
+      return;
+    }
+
+    setTxtPreview("", "讀取新 Word 中", "dirty");
+
+    const formData = new FormData();
+    formData.append("wordFile", state.selectedWordFile, state.selectedWordFile.name);
+
+    try {
+      const data = await fetchJson(`${MODULE_FILE.saveUrl}?action=previewSummaryText`, {
+        method: "POST",
+        body: formData,
+      });
+
+      setTxtPreview(data.text || "", data.text ? "新公司簡介摘要預覽" : "Word 無可擷取文字", data.text ? "dirty" : "error");
+    } catch (error) {
+      setTxtPreview("", error.message || "公司簡介摘要讀取失敗", "error");
+    }
+  };
+
   const loadInitialState = async () => {
     const [pdfExists, wordExists, txtExists] = await Promise.all([
       checkFileExists(MODULE_FILE.pdfUrl),
@@ -241,6 +319,7 @@ document.addEventListener("DOMContentLoaded", () => {
       setMessage("");
     }
 
+    await loadOfficialSummaryText();
     updateButtonState();
   };
 
@@ -255,11 +334,12 @@ document.addEventListener("DOMContentLoaded", () => {
     updateButtonState();
   };
 
-  const handleWordChange = () => {
+  const handleWordChange = async () => {
     state.selectedWordFile = els.wordInput?.files?.[0] || null;
     setFileName(els.wordSelectedName, state.selectedWordFile);
     markDirty();
     updateButtonState();
+    await previewSelectedWordText();
   };
 
   const clearPdf = () => {
@@ -270,12 +350,13 @@ document.addEventListener("DOMContentLoaded", () => {
     updateButtonState();
   };
 
-  const clearWord = () => {
+  const clearWord = async () => {
     if (els.wordInput) els.wordInput.value = "";
     state.selectedWordFile = null;
     setFileName(els.wordSelectedName, null);
     markDirty();
     updateButtonState();
+    await loadOfficialSummaryText();
   };
 
   const markDelete = () => {
@@ -285,7 +366,7 @@ document.addEventListener("DOMContentLoaded", () => {
     updateButtonState();
   };
 
-  const cancelChanges = () => {
+  const cancelChanges = async () => {
     if (state.isDirty) {
       const confirmed = window.confirm("目前資料已有變動，確定要取消並清除未儲存的變更嗎？");
 
@@ -307,6 +388,7 @@ document.addEventListener("DOMContentLoaded", () => {
     setFileName(els.pdfSelectedName, null);
     setFileName(els.wordSelectedName, null);
     setMessage("已取消變更", "success");
+    await loadOfficialSummaryText();
     alert("已取消變更");
     updateButtonState();
   };

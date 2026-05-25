@@ -126,12 +126,13 @@ document.addEventListener("DOMContentLoaded", () => {
     state.rows = [];
     state.stops = [];
     state.originalSnapshot = "";
+
     els.editor.classList.add("is-hidden");
     els.routeTitle.textContent = "";
     els.modeHint.textContent = "";
     els.dataArea.innerHTML = "";
+
     setDirectionUI();
-    setButtons(validation);
   };
 
   const ensureCanLeaveCurrent = (message) => {

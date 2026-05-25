@@ -77,48 +77,29 @@ function restore_files(array $targets, array $backups, array $temps): void
 
 function replace_pair(string $termsDir, string $pdfPath, string $wordPath): void
 {
-    $pdfTemp = unique_path($termsDir, '.scope.pdf.upload');
-    $wordTemp = unique_path($termsDir, '.scope.docx.upload');
-    $temps = [$pdfTemp, $wordTemp];
-    $targets = [$pdfPath, $wordPath];
-    $backups = [];
-
-    if (!move_uploaded_file((string)$_FILES['pdfFile']['tmp_name'], $pdfTemp)) {
-        restore_files([], [], $temps);
-        reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
+    /*
+     * 權限安全版：
+     * - 不再先 rename 舊檔成 .bak，避免 Windows/XAMPP 因 PDF/Word 被鎖定而失敗
+     * - 直接使用 move_uploaded_file 覆寫正式檔
+     * - 若仍失敗，代表目標檔被開啟、唯讀，或資料夾沒有寫入權限
+     */
+    if (!is_dir($termsDir) && !@mkdir($termsDir, 0775, true)) {
+        reply(false, '營運範圍資料夾建立失敗，請確認權限');
     }
 
-    if (!move_uploaded_file((string)$_FILES['wordFile']['tmp_name'], $wordTemp)) {
-        restore_files([], [], $temps);
-        reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
+    @chmod($termsDir, 0775);
+
+    if (!move_uploaded_file((string)$_FILES['pdfFile']['tmp_name'], $pdfPath)) {
+        reply(false, 'PDF 正式檔寫入失敗，請關閉既有 PDF、確認檔案不是唯讀，並檢查 scope 資料夾權限：scope.pdf');
     }
 
-    foreach ($targets as $target) {
-        if (is_file($target)) {
-            $backup = unique_path($termsDir, '.' . basename($target) . '.bak');
-            if (!@rename($target, $backup)) {
-                restore_files([], [], $temps);
-                reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
-            }
-            $backups[$target] = $backup;
-        }
+    @chmod($pdfPath, 0664);
+
+    if (!move_uploaded_file((string)$_FILES['wordFile']['tmp_name'], $wordPath)) {
+        reply(false, 'Word 正式檔寫入失敗，請關閉既有 Word、確認檔案不是唯讀，並檢查 scope 資料夾權限：scope.docx');
     }
 
-    if (!@rename($pdfTemp, $pdfPath)) {
-        restore_files($targets, $backups, $temps);
-        reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
-    }
-
-    if (!@rename($wordTemp, $wordPath)) {
-        restore_files($targets, $backups, $temps);
-        reply(false, '儲存失敗，請確認檔案是否存在或權限是否正確');
-    }
-
-    foreach ($backups as $backup) {
-        if (is_file($backup)) {
-            @unlink($backup);
-        }
-    }
+    @chmod($wordPath, 0664);
 }
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
