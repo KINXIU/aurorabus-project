@@ -62,7 +62,7 @@ while ($row = sqlsrv_fetch_array($stmt, SQLSRV_FETCH_ASSOC)) {
     $folder = "";
     if ($area === "NTP" && $style === "city") $folder = "route/ntpcity/";
     else if ($area === "TY" && $style === "city") $folder = "route/tycity/";
-    else if ($area === "FB" && $style === "freeway") $folder = "route/fbfreeway/";
+    else if ($area === "FB" && $style === "freeway") $folder = "route/FBfreeway/";
     else $folder = "route/";
 
     $row["routeimg"] = $folder . "route" . $rid .".png";
