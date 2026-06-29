@@ -38,7 +38,7 @@ document.addEventListener("DOMContentLoaded", async () => { // DOM 載入完成�
     const key = `${a}_${s}`; // 組合鍵值 //
     if (key === "NTP_city") return "新北市區公車"; // 新北市區公車 //
     if (key === "TY_city") return "桃園市區公車"; // 桃園市區公車 //
-    if (key === "FB_highway") return "國道客運"; // 國道客運 //
+    if (key === "FB_freeway") return "國道客運"; // 國道客運 //
     return "路線"; // 缺參數時保底字（回到路線查詢） //
   }; // mapSearchLabel 結束 //
 
