@@ -298,13 +298,10 @@
   };
 
   const openPreview = async () => {
-    const fullTry = await tryLoadImage(FULL_URL());
-    const avatarTry = fullTry.ok ? null : await tryLoadImage(AVATAR_URL());
+    const avatarTry = await tryLoadImage(AVATAR_URL());
 
     if (previewImg) {
-      if (fullTry.ok) {
-        previewImg.src = fullTry.url;
-      } else if (avatarTry && avatarTry.ok) {
+      if (avatarTry && avatarTry.ok) {
         previewImg.src = avatarTry.url;
       } else {
         previewImg.src = NULL_URL();
