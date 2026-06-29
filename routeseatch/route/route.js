@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", async () => { // DOM 載入完成�
   const legacyRoute = (params.get("route") || "").trim(); // 相容舊參數 route（若存在） //
   const routeID = (params.get("routeID") || legacyRoute || "").trim(); // 正式參數 routeID（優先） //
   const area = (params.get("area") || "").trim(); // area：NTP / TY / FB（可能為空） //
-  const style = (params.get("style") || "").trim(); // style：city / highway（可能為空） //
+  const style = (params.get("style") || "").trim(); // style：city / freeway（可能為空） //
 
   if (!params.get("routeID") && legacyRoute) { // 若網址只有舊 route=，沒有 routeID= //
     params.set("routeID", legacyRoute); // 補上 routeID=（正式參數） //
