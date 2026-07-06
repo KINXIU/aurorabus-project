@@ -439,7 +439,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       setMessage(result.message || "公司簡介已成功儲存", "success");
-      alert("公司簡介已成功儲存");
+      alert("文件已更新完成");
       location.reload();
     } catch (error) {
       state.isSaving = false;

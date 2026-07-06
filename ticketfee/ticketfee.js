@@ -24,7 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (downloadLink && downloadBlock) {
       downloadLink.href = pdfPath;
       downloadLink.setAttribute("download", pdfName);
-      downloadLink.textContent = "下載收費標準 PDF";
+      downloadLink.textContent = "下載檔案";
       downloadBlock.style.display = "flex";
     }
   } catch (err) {

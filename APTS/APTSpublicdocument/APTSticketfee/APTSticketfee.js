@@ -346,7 +346,7 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       setMessage(result.message || "收費標準已成功儲存", "success");
-      alert("收費標準已成功儲存");
+      alert("文件已更新完成");
       location.reload();
     } catch (error) {
       state.isSaving = false;
