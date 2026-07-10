@@ -74,15 +74,13 @@ document.addEventListener("DOMContentLoaded", () => {
   const clone = (value) => JSON.parse(JSON.stringify(value ?? null));
 
   const normalizeStageValue = (row) => {
-    const start = Number(row.stastartstages);
     const finish = Number(row.stafinishstages);
     const buffer = String(row.stabuffer ?? "").trim();
 
-    if (buffer && start === 1 && finish === 2) return "12";
-    if (Number.isFinite(finish) && finish > 0) return String(finish);
+    if (["12", "23", "34"].includes(buffer)) return buffer;
+    if (Number.isInteger(finish) && finish >= 1 && finish <= 4) return String(finish);
     return "";
   };
-
   const setButtons = (validationMessage = null) => {
     const active = state.currentMode !== "idle";
     const changed = hasPendingChanges();
@@ -220,13 +218,62 @@ document.addEventListener("DOMContentLoaded", () => {
     return currentSnapshot() !== state.originalSnapshot;
   }
 
-  const stageRank = {
-    1: 1,
-    12: 2,
-    2: 3,
+  const NTP_STAGE_VALUES = ["1", "12", "2", "23", "3", "34", "4"];
+  const NTP_FINAL_STAGE_VALUES = new Set(["1", "2", "3", "4"]);
+  const NTP_BUFFER_UPPER_STAGE = {
+    12: "2",
+    23: "3",
+    34: "4",
+  };
+  const stageRank = Object.fromEntries(
+    NTP_STAGE_VALUES.map((value, index) => [value, index + 1])
+  );
+
+  const syncNTPStageChange = (changedSelect) => {
+    const selects = Array.from(els.dataArea.querySelectorAll(".js-ntp-stage"));
+    const changedIndex = selects.indexOf(changedSelect);
+    if (changedIndex < 0 || !selects.length) return;
+
+    if (changedIndex === 0) {
+      changedSelect.value = "1";
+      return;
+    }
+
+    if (changedIndex === selects.length - 1 && NTP_BUFFER_UPPER_STAGE[changedSelect.value]) {
+      changedSelect.value = NTP_BUFFER_UPPER_STAGE[changedSelect.value];
+    }
+
+    const changedValue = changedSelect.value;
+    const changedRank = stageRank[changedValue];
+    if (!changedRank) return;
+
+    for (let i = changedIndex - 1; i >= 0; i -= 1) {
+      if (stageRank[selects[i].value] <= changedRank) break;
+      selects[i].value = changedValue;
+    }
+
+    for (let i = changedIndex + 1; i < selects.length; i += 1) {
+      if (stageRank[selects[i].value] >= changedRank) break;
+      selects[i].value = changedValue;
+    }
+
+    selects[0].value = "1";
+
+    const lastSelect = selects[selects.length - 1];
+    if (NTP_BUFFER_UPPER_STAGE[lastSelect.value]) {
+      lastSelect.value = NTP_BUFFER_UPPER_STAGE[lastSelect.value];
+    }
   };
 
   const validateNTP = (rows) => {
+    if (!rows.length) return "段次資料不可為空";
+    if (rows[0].stageValue !== "1") return "第一筆段次必須為 1";
+
+    const lastValue = rows[rows.length - 1].stageValue;
+    if (!NTP_FINAL_STAGE_VALUES.has(lastValue)) {
+      return "最後一筆必須為最大整數段次 1、2、3 或 4";
+    }
+
     let previousRank = 0;
 
     for (let i = 0; i < rows.length; i += 1) {
@@ -234,22 +281,17 @@ document.addEventListener("DOMContentLoaded", () => {
       const rank = stageRank[row.stageValue];
 
       if (!row.id || !rank) {
-        return "段次只能選擇 1、2 或 12";
-      }
-
-      if (i === 0 && row.stageValue === "2") {
-        return "第一筆段次不可直接為 2，請由 1 或 12 開始";
+        return "段次只能選擇 1、12、2、23、3、34 或 4";
       }
 
       if (rank < previousRank) {
-        return "段次順序不可中途倒退，請依 1 → 12 → 2 排列";
+        return "段次順序不可中途倒退，請依 1 → 12 → 2 → 23 → 3 → 34 → 4 排列";
       }
 
       previousRank = rank;
     }
     return "";
   };
-
   const validateTY = (rows) => {
     let previous = null;
 
@@ -312,27 +354,32 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   const renderNTP = () => {
-    els.modeHint.textContent = "新北市區段次模式：1 為第一段、12 為 1~2 段緩衝區、2 為第二段，順序不可中途倒退";
+    els.modeHint.textContent = "新北市區段次模式：支援 1～4 段及 12、23、34 緩衝區；修改後會自動同步受影響區間";
 
     if (!state.rows.length) {
       els.dataArea.innerHTML = `<div class="APTSticketseatch-empty">此路線方向查無段次資料</div>`;
       return;
     }
 
-    const body = state.rows.map((row, index) => `
-      <tr>
-        <td>${index + 1}</td>
-        <td>${row.finishNo}</td>
-        <td class="APTSticketseatch-stop-name">${escapeHtml(row.stationName || stopName(row.finishNo))}</td>
-        <td>
-          <select class="APTSticketseatch-select js-ntp-stage" data-id="${row.id}">
-            <option value="1"${row.stageValue === "1" ? " selected" : ""}>1</option>
-            <option value="12"${row.stageValue === "12" ? " selected" : ""}>12</option>
-            <option value="2"${row.stageValue === "2" ? " selected" : ""}>2</option>
-          </select>
-        </td>
-      </tr>
-    `).join("");
+    const body = state.rows.map((row, index) => {
+      const options = NTP_STAGE_VALUES.map((value) => {
+        const disabled = index === state.rows.length - 1 && !!NTP_BUFFER_UPPER_STAGE[value];
+        return `<option value="${value}"${row.stageValue === value ? " selected" : ""}${disabled ? " disabled" : ""}>${value}</option>`;
+      }).join("");
+
+      return `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${row.finishNo}</td>
+          <td class="APTSticketseatch-stop-name">${escapeHtml(row.stationName || stopName(row.finishNo))}</td>
+          <td>
+            <select class="APTSticketseatch-select js-ntp-stage" data-id="${row.id}"${index === 0 ? " disabled" : ""}>
+              ${options}
+            </select>
+          </td>
+        </tr>
+      `;
+    }).join("");
 
     els.dataArea.innerHTML = `
       <div class="APTSticketseatch-table-wrap">
@@ -350,7 +397,6 @@ document.addEventListener("DOMContentLoaded", () => {
       </div>
     `;
   };
-
   const renderTY = () => {
     els.modeHint.textContent = "桃園市區累加里程模式：每站里程必須大於前一站，且小於下一站";
 
@@ -711,7 +757,11 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   els.dataArea?.addEventListener("input", refreshButtonsAndValidation);
-  els.dataArea?.addEventListener("change", refreshButtonsAndValidation);
+  els.dataArea?.addEventListener("change", (e) => {
+    const stageSelect = e.target.closest(".js-ntp-stage");
+    if (stageSelect) syncNTPStageChange(stageSelect);
+    refreshButtonsAndValidation();
+  });
   els.dataArea?.addEventListener("click", (e) => {
     const addBtn = e.target.closest("#btnAddFBRow");
     const deleteBtn = e.target.closest(".js-delete-fb");
