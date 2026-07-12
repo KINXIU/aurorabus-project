@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTSroutesearch.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTSroutesearch.js" defer></script>
+</head>
+
+<body class="APTSroutesearch-page" data-root="../../../" data-parent-href="../APTSpublicdata.html"> <!-- APTSroutesearch 為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTSroutesearch-section">
+        <div class="APTSroutesearch-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTSroutesearch-title-logo" alt="APTSroutesearch-title-logo">
+
+          <div class="APTSroutesearch-title-text-wrap">
+            <h1 class="APTSroutesearch-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTSroutesearch-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTSroutesearch-panel">
+          <h2 class="APTSroutesearch-panel-title">路線狀態及站點調整</h2>
+
+          <section class="APTSroutesearch-workspace" aria-label="路線狀態及站點調整工作區">
+            <aside class="APTSroutesearch-route-panel" aria-label="路線清單">
+              <div class="APTSroutesearch-filter-grid">
+                <div class="APTSroutesearch-field">
+                  <label class="APTSroutesearch-label" for="routeTypeFilter">路線種類</label>
+                  <select id="routeTypeFilter" class="APTSroutesearch-select">
+                    <option value="">全部路線</option>
+                    <option value="NTP_city">新北市區</option>
+                    <option value="TY_city">桃園市區</option>
+                    <option value="FB_freeway">國道客運</option>
+                  </select>
+                </div>
+
+                <div class="APTSroutesearch-field">
+                  <label class="APTSroutesearch-label" for="routeKeyword">路線搜尋</label>
+                  <input id="routeKeyword" class="APTSroutesearch-input" type="search" placeholder="輸入編號或名稱">
+                </div>
+              </div>
+
+              <div id="routeSummary" class="APTSroutesearch-route-summary">路線載入中...</div>
+              <div id="routeList" class="APTSroutesearch-route-list" aria-label="可調整路線清單"></div>
+            </aside>
+
+            <section class="APTSroutesearch-editor" aria-label="路線編輯區">
+              <div id="emptyEditor" class="APTSroutesearch-empty-editor">
+                請從左側路線清單選擇要調整的路線
+              </div>
+
+              <div id="editorContent" class="APTSroutesearch-editor-content is-hidden">
+                <div class="APTSroutesearch-editor-head">
+                  <h3 id="routeTitle" class="APTSroutesearch-route-title"></h3>
+
+                  <div class="APTSroutesearch-direction" role="radiogroup" aria-label="起訖方向">
+                    <label class="APTSroutesearch-radio">
+                      <input id="dirGo" type="radio" name="rsDirection" value="go" checked>
+                      <span>順行</span>
+                    </label>
+
+                    <label class="APTSroutesearch-radio">
+                      <input id="dirBack" type="radio" name="rsDirection" value="back">
+                      <span>逆行</span>
+                    </label>
+                  </div>
+
+                  <div class="APTSroutesearch-mode-tabs" role="tablist" aria-label="調整模式">
+                    <button id="modeState" class="APTSroutesearch-mode-btn is-active" type="button" data-mode="state">路線狀態</button>
+                    <button id="modeStops" class="APTSroutesearch-mode-btn" type="button" data-mode="stops">路線站點</button>
+                  </div>
+                </div>
+
+                <div id="dataArea" class="APTSroutesearch-data-area"></div>
+
+                <div class="APTSroutesearch-actions">
+                  <button id="btnSave" class="APTSroutesearch-btn" type="button" disabled>儲存</button>
+                  <button id="btnReload" class="APTSroutesearch-btn APTSroutesearch-btn--sub" type="button" disabled>重新載入</button>
+                  <button id="btnCancel" class="APTSroutesearch-btn APTSroutesearch-btn--sub" type="button" disabled>取消</button>
+                </div>
+              </div>
+            </section>
+          </section>
+
+          <div id="APTSroutesearchMessage" class="APTSroutesearch-message" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

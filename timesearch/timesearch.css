@@ -1,0 +1,163 @@
+/* ==========================================================================
+   timesearch.css
+   模組：timesearch（timesearch.html）
+   作用範圍：.timesearchpage
+   排序原則：由上到下（骨架 → 標題 → 主要元件 → 資料顯示格式 → RWD）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   主要樣式（含版面骨架 / 標題 / 元件樣式）
+   -------------------------------------------------------------------------- */
+.timesearchpage .time-main{
+  padding: 18px 24px 40px;
+}
+
+.timesearchpage .time-wrap{
+  width: min(1100px, 92vw);
+  margin: 0 auto;
+  padding: 0 0 56px;
+}
+
+.timesearchpage .time-title{
+  margin: 8px 0 18px;
+  padding-left: 10px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.timesearchpage .time-card{
+  border-radius: 18px;
+  padding: 22px 22px 26px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+}
+
+.timesearchpage .time-filters{
+  margin: 12px auto 26px;
+  width: min(1100px, 92%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 80px;
+  align-items: end;
+}
+
+.timesearchpage .filter-label{
+  font-size: 36px;
+  font-weight: 600;
+  color: blue;
+  margin: 0 0 10px;
+  padding-left: 6px;
+  text-align: center;
+}
+
+.timesearchpage .filter-select{
+  width: 100%;
+  max-width: 420px;
+  height: 52px;
+  border-radius: 999px;
+  border: 2px solid rgba(255,255,255,.75);
+  background: rgba(255,255,255,.78);
+  font-size: 25px;
+  font-weight: 900;
+  padding: 0 16px;
+  outline: none;
+  cursor: pointer;
+
+}
+
+.timesearchpage .filter-select:disabled{
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+.timesearchpage .time-result{
+  margin: 8px auto 10px;
+  width: min(1100px, 92%);
+}
+
+.timesearchpage .result-title{
+  text-align: center;
+  font-size: 36px;
+  font-weight: 600;
+  color: blue;
+  letter-spacing: 2px;
+  margin: 18px 0 12px;
+}
+
+.timesearchpage .result-box{
+  min-height: 160px;
+  border-radius: 18px;
+  background-color: antiquewhite;
+  box-shadow: 0 16px 30px rgba(0,0,0,.12);
+  padding: 18px;
+}
+
+.timesearchpage .time-table{
+  display: grid;
+  gap: 14px;
+}
+
+.timesearchpage .time-head{
+  text-align: center;
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  color: blue;
+}
+
+.timesearchpage .time-meta{
+  display: grid;
+  gap: 8px;
+}
+
+.timesearchpage .meta-item{
+  text-align: center;
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: blue;               
+}
+
+.timesearchpage .meta-datatime{
+  display: inline-block;
+  font-weight: 400;
+  color: black;                 
+}
+
+.timesearchpage .meta-datatime::before{
+  content: "\00a0\00a0";
+}
+
+.timesearchpage .time-list{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1ch;              
+  padding: 10px 6px 6px;
+}
+
+.timesearchpage .time-item{
+  display: inline-block;
+  text-align: center;
+  font-size: 30px;
+  font-weight: 400;
+  padding: 4px 0;
+  color:black;
+}
+
+/* --------------------------------------------------------------------------
+   RWD
+   -------------------------------------------------------------------------- */
+@media (max-width: 820px){
+  .timesearchpage .time-filters{
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .timesearchpage .filter-select{
+    max-width: 520px;
+  }
+}

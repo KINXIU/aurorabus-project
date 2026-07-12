@@ -52,7 +52,7 @@
 .aurorabuspage .btn:active{ transform: scale(0.95); }
 
 
-.aurorabuspage .busrouteseatch{
+.aurorabuspage .busroutesearch{
   display: flex;
   justify-content: center;
   gap: 50px;
@@ -348,7 +348,7 @@
    -------------------------------------------------------------------------- */
 @media (max-width: 720px){
   .aurorabuspage main{ padding: 14px 14px 34px; }
-  .aurorabuspage .busrouteseatch{ gap: 18px; }
+  .aurorabuspage .busroutesearch{ gap: 18px; }
   .aurorabuspage .route-btn{ width: 140px; height: 140px; font-size: 25px; }
   .aurorabuspage .links-container{ grid-template-columns: 1fr; }
   .aurorabuspage .home-introduction-text{

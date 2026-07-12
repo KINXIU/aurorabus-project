@@ -1,0 +1,563 @@
+.APTSroutesearch-section{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 24px 34px;
+}
+
+.APTSroutesearch-title-wrap{
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+  margin-bottom: 22px;
+  text-align: center;
+}
+
+.APTSroutesearch-title-logo{
+  max-width: 150px;
+  max-height: 90px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.APTSroutesearch-title-text-wrap{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.APTSroutesearch-title{
+  margin: 0;
+  color: blue;
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.APTSroutesearch-title-en{
+  width: 100%;
+  margin: 6px 0 0;
+  color: white;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  text-align: center;
+  text-shadow:
+    0 0 6px rgba(0, 217, 255, .95),
+    0 0 12px rgba(0, 140, 255, .75),
+    0 2px 4px rgba(0, 0, 0, .35);
+}
+
+.APTSroutesearch-panel{
+  width: min(1280px, 96%);
+  margin: 0 auto;
+  padding: 22px 22px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 18px;
+  background: rgba(255,255,255,.18);
+  box-shadow: 0 16px 30px rgba(0,0,0,.18);
+}
+
+.APTSroutesearch-panel-title{
+  width: 100%;
+  margin: 0 0 18px;
+  color: blue;
+  font-size: 45px;
+  font-weight: 900;
+  line-height: 1.25;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.APTSroutesearch-workspace{
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(320px, 400px) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+
+.APTSroutesearch-route-panel,
+.APTSroutesearch-editor{
+  min-width: 0;
+  border-radius: 18px;
+  background: antiquewhite;
+  box-shadow: 0 12px 24px rgba(0,0,0,.15);
+}
+
+.APTSroutesearch-route-panel{
+  padding: 18px;
+  display: grid;
+  gap: 16px;
+}
+
+.APTSroutesearch-filter-grid{
+  display: grid;
+  gap: 14px;
+}
+
+.APTSroutesearch-field{
+  display: grid;
+  gap: 8px;
+}
+
+.APTSroutesearch-label{
+  color: blue;
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.APTSroutesearch-select,
+.APTSroutesearch-input{
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 14px;
+  color: black;
+  background: rgba(255,255,255,.86);
+  box-shadow: 0 8px 16px rgba(0,0,0,.13);
+  font-size: 21px;
+  font-weight: 500;
+  outline: none;
+}
+
+.APTSroutesearch-select:disabled,
+.APTSroutesearch-input:disabled{
+  opacity: .72;
+  cursor: default;
+}
+
+.APTSroutesearch-route-summary{
+  min-height: 28px;
+  color: purple;
+  font-size: 20px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.APTSroutesearch-route-list{
+  display: grid;
+  gap: 10px;
+  max-height: 620px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.APTSroutesearch-route-card{
+  width: 100%;
+  border: 2px solid rgba(0,0,255,.18);
+  border-radius: 12px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+  background: rgba(255,255,255,.72);
+  color: black;
+  box-shadow: 0 8px 15px rgba(0,0,0,.12);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.APTSroutesearch-route-card:hover,
+.APTSroutesearch-route-card.is-active{
+  border-color: blue;
+  background: linear-gradient(135deg, rgba(11,216,238,.86), rgba(29,126,255,.9));
+  color: white;
+}
+
+.APTSroutesearch-route-card.is-active{
+  box-shadow:
+    0 0 0 3px rgba(255,255,255,.72),
+    0 12px 22px rgba(0,0,0,.2);
+}
+
+.APTSroutesearch-route-main{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.APTSroutesearch-route-id{
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.APTSroutesearch-route-state{
+  flex: 0 0 auto;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: rgba(255,255,255,.72);
+  color: blue;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.APTSroutesearch-route-card.is-active .APTSroutesearch-route-state{
+  color: black;
+}
+
+.APTSroutesearch-route-name{
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.APTSroutesearch-route-meta{
+  color: purple;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.APTSroutesearch-route-card:hover .APTSroutesearch-route-meta,
+.APTSroutesearch-route-card.is-active .APTSroutesearch-route-meta{
+  color: white;
+}
+
+.APTSroutesearch-editor{
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.APTSroutesearch-empty-editor{
+  min-height: 360px;
+  display: grid;
+  place-items: center;
+  color: purple;
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.APTSroutesearch-editor-content{
+  display: grid;
+  gap: 18px;
+}
+
+.APTSroutesearch-editor-head{
+  display: grid;
+  gap: 14px;
+  padding: 18px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.44);
+}
+
+.APTSroutesearch-route-title{
+  margin: 0;
+  color: blue;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.APTSroutesearch-direction{
+  display: flex;
+  justify-content: center;
+  gap: 36px;
+  flex-wrap: wrap;
+}
+
+.APTSroutesearch-radio{
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: blue;
+  font-size: 24px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.APTSroutesearch-radio input{
+  width: 24px;
+  height: 24px;
+  accent-color: blue;
+}
+
+.APTSroutesearch-mode-tabs{
+  display: grid;
+  grid-template-columns: repeat(2, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.APTSroutesearch-mode-btn,
+.APTSroutesearch-btn{
+  min-height: 50px;
+  border: 0;
+  border-radius: 14px;
+  padding: 10px 18px;
+  color: blue;
+  background: rgba(255,255,255,.78);
+  box-shadow: 0 8px 16px rgba(0,0,0,.14);
+  font-size: 22px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.APTSroutesearch-mode-btn.is-active,
+.APTSroutesearch-mode-btn:hover,
+.APTSroutesearch-btn:not(:disabled):hover{
+  color: white;
+  background: linear-gradient(135deg, rgba(11,216,238,.95), rgba(29,126,255,.95));
+}
+
+.APTSroutesearch-data-area{
+  display: grid;
+  gap: 16px;
+}
+
+.APTSroutesearch-status-card{
+  border-radius: 14px;
+  padding: 22px;
+  display: grid;
+  gap: 16px;
+  justify-items: center;
+  background: rgba(255,255,255,.42);
+}
+
+.APTSroutesearch-status-text{
+  margin: 0;
+  color: purple;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.APTSroutesearch-switch{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  color: blue;
+  font-size: 25px;
+  font-weight: 900;
+  cursor: pointer;
+  user-select: none;
+}
+
+.APTSroutesearch-switch input{
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.APTSroutesearch-switch-track{
+  width: 86px;
+  height: 44px;
+  border-radius: 999px;
+  background: rgba(130,130,130,.8);
+  box-shadow: inset 0 3px 8px rgba(0,0,0,.25);
+  transition: background .2s ease;
+}
+
+.APTSroutesearch-switch-track::after{
+  content: "";
+  width: 36px;
+  height: 36px;
+  position: absolute;
+  left: 4px;
+  top: 4px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 4px 10px rgba(0,0,0,.25);
+  transition: transform .2s ease;
+}
+
+.APTSroutesearch-switch input:checked + .APTSroutesearch-switch-track{
+  background: rgba(35,183,88,.95);
+}
+
+.APTSroutesearch-switch input:checked + .APTSroutesearch-switch-track::after{
+  transform: translateX(42px);
+}
+
+.APTSroutesearch-table-wrap{
+  width: 100%;
+  overflow-x: auto;
+  border-radius: 14px;
+  background: rgba(255,255,255,.42);
+}
+
+.APTSroutesearch-table{
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+
+.APTSroutesearch-table th,
+.APTSroutesearch-table td{
+  padding: 12px 14px;
+  border-bottom: 1px solid rgba(0,0,0,.12);
+  color: black;
+  font-size: 21px;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.APTSroutesearch-table th{
+  color: blue;
+  font-size: 23px;
+  font-weight: 800;
+  background: rgba(255,255,255,.42);
+  white-space: nowrap;
+}
+
+.APTSroutesearch-table tr:last-child td{
+  border-bottom: 0;
+}
+
+.APTSroutesearch-table .APTSroutesearch-stop-name-cell{
+  min-width: 280px;
+  text-align: left;
+}
+
+.APTSroutesearch-stop-input{
+  min-height: 48px;
+  font-size: 21px;
+}
+
+.APTSroutesearch-badge{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  border-radius: 999px;
+  padding: 4px 10px;
+  color: white;
+  background: rgba(88,88,88,.72);
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.APTSroutesearch-badge--both{
+  background: rgba(35,128,218,.9);
+}
+
+.APTSroutesearch-actions{
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.APTSroutesearch-btn{
+  min-width: 140px;
+}
+
+.APTSroutesearch-btn--sub{
+  background: rgba(255,255,255,.58);
+}
+
+.APTSroutesearch-btn:disabled,
+.APTSroutesearch-btn--sub:disabled{
+  color: rgba(0,0,255,.36);
+  background: rgba(230,230,230,.5);
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+.APTSroutesearch-message{
+  width: min(980px, 100%);
+  min-height: 32px;
+  margin-top: 18px;
+  color: blue;
+  font-size: 22px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.APTSroutesearch-message.is-error{
+  color: red;
+}
+
+.is-hidden{
+  display: none !important;
+}
+
+@media (max-width: 980px){
+  .APTSroutesearch-workspace{
+    grid-template-columns: 1fr;
+  }
+
+  .APTSroutesearch-route-list{
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 720px){
+  .APTSroutesearch-section{
+    padding: 12px 12px 28px;
+  }
+
+  .APTSroutesearch-title-wrap{
+    flex-direction: column;
+    margin-top: 20px;
+  }
+
+  .APTSroutesearch-title{
+    white-space: normal;
+    font-size: 32px;
+  }
+
+  .APTSroutesearch-title-en{
+    font-size: 15px;
+  }
+
+  .APTSroutesearch-panel{
+    width: 100%;
+    padding: 16px 12px 24px;
+  }
+
+  .APTSroutesearch-panel-title{
+    font-size: 30px;
+    letter-spacing: 0;
+  }
+
+  .APTSroutesearch-route-panel,
+  .APTSroutesearch-editor{
+    padding: 14px;
+  }
+
+  .APTSroutesearch-label,
+  .APTSroutesearch-radio{
+    font-size: 20px;
+  }
+
+  .APTSroutesearch-select,
+  .APTSroutesearch-input,
+  .APTSroutesearch-mode-btn,
+  .APTSroutesearch-btn{
+    font-size: 18px;
+  }
+
+  .APTSroutesearch-route-title{
+    font-size: 26px;
+  }
+
+  .APTSroutesearch-mode-tabs{
+    grid-template-columns: 1fr;
+  }
+
+  .APTSroutesearch-status-text{
+    font-size: 21px;
+  }
+
+  .APTSroutesearch-table th,
+  .APTSroutesearch-table td{
+    font-size: 18px;
+  }
+}

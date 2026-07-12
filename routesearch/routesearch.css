@@ -1,0 +1,135 @@
+/* ==========================================================================
+   routesearch.css
+   模組：routesearch（routesearch.html）
+   作用範圍：.routesearchpage
+   排序原則：由上到下（骨架 → 標題 → 主要元件 → 資料顯示格式 → RWD）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   主要樣式（含版面骨架 / 標題 / 元件樣式）
+   -------------------------------------------------------------------------- */
+.routesearchpage .route-main{
+  padding: 18px 24px 40px;
+}
+
+.routesearchpage .page-title{
+  margin: 8px 0 14px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.routesearchpage .page-subtitle{
+  font-size: 50px;
+  font-weight: 900;
+  color: hotpink;
+  text-align: center;
+}
+
+.routesearchpage .route-board{
+  margin: 16px auto 0;
+  width: min(1100px, 92%);
+  background: gold;
+  border-radius: 18px;
+  padding: 24px 20px 30px;
+  box-shadow: 0 14px 28px rgba(0,0,0,.25);
+}
+
+.routesearchpage .board-half.top{
+  display: grid;
+  grid-template-columns: 70px 1fr;
+  column-gap: 14px;
+  row-gap: 22px;
+  align-items: start;
+}
+
+.routesearchpage .category{
+  font-size: 45px;
+  font-weight: 600;
+  color: blue;
+  text-align: center;
+  line-height: 1;
+  padding-top: 6px;
+}
+
+.routesearchpage .route-slot{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: flex-start;
+
+  min-height: 56px;
+  padding: 6px 6px;
+}
+
+.routesearchpage .route-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 50px;
+  padding: 10px 18px;
+
+  border-radius: 12px;
+  border: 2px solid rgba(255,255,255,.9);
+  background: rgba(255,255,255,.65);
+
+  font-size: 30px;
+  font-weight: 600;
+  color: blue;
+
+  cursor: pointer;
+  user-select: none;
+
+  transition: transform .1s ease, background-color .1s ease;
+}
+
+.routesearchpage .route-btn:hover{
+  background: rgba(255,255,255,.9);
+}
+
+.routesearchpage .route-btn:active{
+  transform: scale(.95);
+}
+
+.routesearchpage .route-notice{
+  margin: 14px auto 0;
+  width: min(1100px, 92%);
+  font-size: 25px;
+  font-weight: 400;
+  color: blue;
+  text-align: center;
+}
+
+@media (max-width: 720px){
+  .routesearchpage .route-main{
+    padding: 14px 14px 34px;
+  }
+
+  .routesearchpage .page-title{
+    font-size: 45px;
+  }
+
+  .routesearchpage .page-subtitle{
+    font-size: 30px;
+  }
+
+  .routesearchpage .board-half.top{
+    grid-template-columns: 56px 1fr;
+    row-gap: 16px;
+  }
+
+  .routesearchpage .category{
+    font-size: 30px;
+  }
+
+  .routesearchpage .route-btn{
+    font-size: 20px;
+    min-height: 46px;
+    padding: 8px 14px;
+  }
+}

@@ -1,0 +1,422 @@
+/* ==========================================================================
+   route.css
+   副模組：route（route.html）(主模組：routesearch)
+   作用範圍：.routepage
+   排序原則：由上到下（骨架 → 標題 → 主要元件 → 資料顯示格式 → RWD）
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   主要樣式（含版面骨架 / 標題 / 元件樣式）
+   -------------------------------------------------------------------------- */
+
+.routepage .route-main{
+  padding: 18px 24px 34px;
+}
+
+.routepage .page-title{
+  margin: 8px 0 14px;
+  font-size: 50px;
+  font-weight: 900;
+  color: blue;
+  letter-spacing: 2px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.routepage .page-subtitle{
+  font-size: 50px;
+  font-weight: 900;
+  color: hotpink;
+  text-align: center;
+}
+
+.routepage .route-board{
+  margin: 18px auto 28px;
+  width: min(1100px, 92%);
+  padding: 18px 18px 22px;
+  border-radius: 18px;
+  background: gold;
+  box-shadow: 0 10px 30px rgba(0,0,0,.18);
+}
+
+.routepage .route-actions{
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.routepage .action-btn{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 60px;
+  border-radius: 10px;
+  border: 2px solid rgba(255,255,255,.65);
+  background: rgba(255,255,255,.45);
+  font-size: 30px;
+  font-weight: 600;
+  color: purple;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .1s ease, background-color .1s ease;
+}
+
+.routepage .action-btn:hover{
+  background: rgba(255,255,255,.7);
+}
+
+.routepage .action-btn:active{
+  transform: scale(.95);
+}
+
+.routepage .label{
+  font-size: 36px;
+  font-weight: 600;
+  color: blue;
+  margin: 10px 0 8px;
+  text-align: center;
+}
+
+.routepage .route-billing{
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  align-items: center;
+}
+
+.routepage .billing-text{
+  font-size: 36px;
+  font-weight: 400;
+  color: black;
+  text-align: center;
+}
+
+.routepage .map-wrap{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px 0 6px;
+}
+
+.routepage #routeImg{
+  display: block;
+  width: 100%;
+  max-height: 500px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: rgba(255,255,255,.25);
+}
+
+.routepage .key-list{
+  margin: 10px auto 0;
+  padding-left: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 40px;
+  justify-items: center;
+  align-items: start;
+  max-width: 900px;
+}
+
+.routepage .key-list li{
+  font-size: 30px;
+  font-weight: 400;
+  color: black;
+  text-align: center;
+  line-height: 1.4;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.routepage .route-news{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.routepage .news-head,
+.routepage .news-row{
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr .8fr 2fr;
+  gap: 12px;
+  align-items: center;
+  width: min(900px, 100%);
+}
+
+.routepage .news-head{
+  margin-top: 8px;
+  padding: 10px;
+  font-weight: 400;
+  color: blue;
+  text-align: center;
+  font-size: 30px;
+}
+
+.routepage .news-rows{
+  width: min(900px, 100%);
+  border-radius: 12px;
+  background: rgba(255,255,255,.15);
+  padding: 10px;
+  min-height: 56px;
+}
+
+.routepage .news-row{
+  padding: 10px;
+  font-weight: 400;
+  color: black;
+  text-align: center;
+  font-size: 30px;
+}
+
+.routepage .news-row + .news-row{
+  border-top: 1px solid rgba(0,0,0,.12);
+}
+
+.routepage .news-link{
+  color: black;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.routepage .news-link:hover{
+  text-decoration: underline;
+}
+
+.routepage .more-newsandbtnbacksearch-wrap{
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  width: min(900px, 100%);
+  margin-top: 10px;
+}
+
+.routepage .route-action{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,.45);
+  border: 2px solid rgba(255,255,255,.65);
+  font-size: 20px;
+  font-weight: 400;
+  color: purple;
+  cursor: pointer;
+  user-select: none;
+  transition: transform .1s ease, background-color .1s ease;
+}
+
+.routepage .route-action:hover{
+  background: rgba(255,255,255,.7);
+}
+
+.routepage .route-action:active{
+  transform: scale(.95);
+}
+
+/* --------------------------------------------------------------------------
+   路線簡圖預覽 Modal（遮罩 / X 同 member；下載按鈕同 scope）
+   -------------------------------------------------------------------------- */
+.routepage .route-img-btn{
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: min(760px, 100%);
+  padding: 0;
+  border: 2px solid rgba(255,255,255,.65);
+  border-radius: 16px;
+  background: rgba(255,255,255,.32);
+  box-shadow: 0 8px 18px rgba(0,0,0,.14);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform .18s ease, background-color .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+
+.routepage .route-img-btn:disabled{
+  cursor: default;
+}
+
+.routepage .route-img-btn:focus-visible{
+  outline: 3px solid rgba(255,255,255,.85);
+  outline-offset: 8px;
+  border-radius: 16px;
+}
+
+.routepage .route-img-btn::after{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.14) 45%, rgba(255,255,255,0) 100%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .18s ease;
+}
+
+.routepage .route-img-btn,
+.routepage .route-img-btn #routeImg{
+  cursor: pointer;
+}
+
+.routepage .route-img-btn #routeImg{
+  transition: transform .18s ease, filter .18s ease, opacity .18s ease;
+}
+
+.routepage .route-img-btn:hover{
+  transform: translateY(-2px);
+  background: rgba(255,255,255,.7);
+  border-color: rgba(255,255,255,.88);
+  box-shadow: 0 12px 22px rgba(0,0,0,.22);
+}
+
+.routepage .route-img-btn:hover::after{
+  opacity: 1;
+}
+
+.routepage .route-img-btn:hover #routeImg{
+  transform: scale(1.015);
+  filter: brightness(1.02);
+  opacity: .98;
+}
+
+.routepage .route-img-btn:active{
+  transform: scale(.98);
+}
+
+.routepage .route-modal{
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+}
+
+.routepage .route-modal.is-hidden{
+  display: none;
+}
+
+.routepage .route-backdrop{
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,.45);
+}
+
+.routepage .route-card{
+  position: relative;
+  width: min(1100px, 94%);
+  margin: 50px auto 0;
+  background: rgba(255,255,255,.88);
+  border-radius: 18px;
+  box-shadow: 0 18px 36px rgba(0,0,0,.35);
+  padding: 18px 18px 24px;
+}
+
+.routepage .route-close{
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(0,0,0,.15);
+  font-size: 20px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.routepage .route-modal-body{
+  padding-top: 12px;
+  display: grid;
+  justify-items: center;
+  gap: 20px;
+}
+
+.routepage .route-preview-img{
+  display: block;
+  width: min(980px, 100%);
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 18px;
+  background: rgba(255,255,255,.9);
+  box-shadow: 0 8px 18px rgba(0,0,0,.10);
+}
+
+.routepage .route-download{
+  display: flex;
+  justify-content: center;
+}
+
+.routepage .route-download-link{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 220px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, yellowgreen, yellow);
+  color: purple;
+  font-size: 25px;
+  font-weight: 400;
+  text-decoration: none;
+  box-shadow: 0 8px 16px rgba(0,0,0,.18);
+  transition: transform .18s ease, box-shadow .18s ease, opacity .18s ease;
+}
+
+.routepage .route-download-link:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 12px 22px rgba(0,0,0,.22);
+  opacity: .95;
+}
+
+.routepage .route-download-link:active{
+  transform: translateY(0);
+}
+
+@media (max-width: 720px){
+  .routepage .route-card{
+    width: 94%;
+    margin-top: 36px;
+    padding: 16px 14px 20px;
+  }
+
+  .routepage .route-preview-img{
+    max-height: 68vh;
+  }
+
+  .routepage .route-download-link{
+    width: 100%;
+    max-width: 320px;
+    font-size: 20px;
+  }
+
+  .routepage .route-main{
+    padding: 14px 14px 28px;
+  }
+
+  .routepage .page-title{
+    font-size: 45px;
+  }
+
+  .routepage .page-subtitle{
+    font-size: 30px;
+  }
+
+  .routepage .route-board{
+    width: 94%;
+    padding: 14px;
+  }
+
+  .routepage .news-head,
+  .routepage .news-row{
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .routepage .key-list{
+    grid-template-columns: 1fr;
+    max-width: 520px;
+  }
+}

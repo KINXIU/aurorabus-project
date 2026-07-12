@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阿偌亞客運企業資訊系統</title>
+
+  <link rel="icon" href="../../../輔助檔案/html圖片素材/auroralogo.png" type="image/png">
+
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenulogoanimation.css">
+  <link rel="stylesheet" href="../../../common-aurorabusmenu/aurorabusmenu.css">
+  <link rel="stylesheet" href="APTStimesearch.css">
+  <link rel="stylesheet" href="../../../aurorabustextstyle.css">
+
+  <script src="../../../common-aurorabusmenu/aurorabusmenulogoanimation.js" defer></script>
+  <script src="../../../aurorabusstate.js" defer></script>
+  <script src="../../APTSstate.js" defer></script>
+  <script src="../../../aurorabusgoback.js" defer></script>
+  <script src="../../../common-aurorabusmenu/aurorabusmenu.js" defer></script>
+  <script src="APTStimesearch.js" defer></script>
+</head>
+
+<body class="APTStimesearch-page" data-root="../../../" data-parent-href="../APTSpublicdata.html"> <!-- APTStimesearch 為第四層 -->
+  <div class="menubackgroundcolor-bg">
+    <div id="aurorabus-menu-root"></div>
+
+    <main>
+      <section class="APTStimesearch-section">
+        <div class="APTStimesearch-title-wrap">
+          <img src="../../../輔助檔案/html圖片素材/auroralogo.png" class="APTStimesearch-title-logo" alt="APTStimesearch-title-logo">
+
+          <div class="APTStimesearch-title-text-wrap">
+            <h1 class="APTStimesearch-title">阿偌亞客運企業資訊系統</h1>
+            <p class="APTStimesearch-title-en">Aurora Passenger Transportation System</p>
+          </div>
+        </div>
+
+        <div class="APTStimesearch-panel">
+          <h2 class="APTStimesearch-panel-title">時刻調整</h2>
+
+          <section class="APTStimesearch-selector" aria-label="時刻查詢條件">
+            <div class="APTStimesearch-field">
+              <label class="APTStimesearch-label" for="routeSelect">路線選擇</label>
+              <select id="routeSelect" class="APTStimesearch-select">
+                <option value="">請選擇路線</option>
+              </select>
+            </div>
+
+            <div class="APTStimesearch-field">
+              <label class="APTStimesearch-label" for="daySelect">發車日選擇</label>
+              <select id="daySelect" class="APTStimesearch-select">
+                <option value="">請選擇發車日</option>
+              </select>
+            </div>
+          </section>
+
+          <section id="editor" class="APTStimesearch-editor is-hidden" aria-label="時刻編輯區">
+            <div class="APTStimesearch-editor-head">
+              <h3 id="editorTitle" class="APTStimesearch-route-title"></h3>
+              <div id="editorSummary" class="APTStimesearch-summary"></div>
+            </div>
+
+            <div id="timeArea" class="APTStimesearch-time-area"></div>
+
+            <div class="APTStimesearch-actions">
+              <button id="btnAdd" class="APTStimesearch-btn" type="button">新增時間</button>
+              <button id="btnSave" class="APTStimesearch-btn" type="button" disabled>儲存</button>
+              <button id="btnReload" class="APTStimesearch-btn APTStimesearch-btn--sub" type="button" disabled>重新載入</button>
+              <button id="btnCancel" class="APTStimesearch-btn APTStimesearch-btn--sub" type="button" disabled>取消</button>
+            </div>
+          </section>
+
+          <div id="APTStimesearchMessage" class="APTStimesearch-message" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
